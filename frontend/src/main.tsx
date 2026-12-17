@@ -1,0 +1,674 @@
+import { createRoot } from "react-dom/client";
+import { useEffect, useRef, useState, lazy, Suspense } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import {
+  FileText,
+  Plus,
+  Upload,
+  Copy,
+  Trash2,
+  ArrowLeft,
+  Download,
+  ChevronUp,
+  ChevronDown,
+  Eye,
+  EyeOff,
+  GripVertical,
+  Check,
+  LockKeyhole,
+  ArrowUpRight,
+  X,
+} from "lucide-react";
+import {
+  blank,
+  section,
+  kinds,
+  put,
+  request,
+  uid,
+  type Resume,
+  type RecordData,
+} from "./model";
+import "./style.css";
+const Preview = lazy(() =>
+  import("./Preview").then((module) => ({ default: module.Preview })),
+);
+const brand = (
+  <div className="brand">
+    <i>V</i>VitaCraft
+  </div>
+);
+type Row = {
+  id: string;
+  revision: number;
+  name: string;
+  candidate: string;
+  updated: string;
+};
+function App() {
+  const [current, setCurrent] = useState<RecordData>();
+  const [rows, setRows] = useState<Row[]>();
+  const [error, setError] = useState("");
+  const [review, setReview] = useState("");
+  const [busy, setBusy] = useState(false);
+  const upload = useRef<HTMLInputElement>(null);
+  async function act(action: () => Promise<void>) {
+    setBusy(true);
+    setError("");
+    try {
+      await action();
+    } catch (e) {
+      setError(String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function refresh() {
+    setRows(await (await request("resumes")).json());
+  }
+  useEffect(() => {
+    if (!current) void act(refresh);
+  }, [current]);
+  async function create(document: Resume) {
+    const id = uid();
+    const revision = await put(id, document, 0);
+    setReview("");
+    setCurrent({ id, document, revision });
+  }
+  async function open(id: string, copy = false) {
+    const record = await (await request("resumes/" + id)).json();
+    if (copy)
+      await create({
+        ...record.document,
+        name: record.document.name + " copy",
+      });
+    else setCurrent({ ...record, id });
+  }
+  async function importFile(file: File) {
+    if (file.size > 5000000) throw Error("Choose a PDF under 5 MB.");
+    setReview((await (await request("extract", "POST", file)).json()).text);
+  }
+  function accept() {
+    const doc = blank();
+    doc.name = "Imported resume";
+    if (!review.trim() || review.trim().length > 40000)
+      throw Error("Enter between 1 and 40,000 characters.");
+    const imported = section("custom");
+    imported.title = "";
+    imported.text = review.trim();
+    doc.content.sections = [imported];
+    return create(doc);
+  }
+  if (current)
+    return (
+      <Editor
+        key={current.id}
+        record={current}
+        close={() => setCurrent(undefined)}
+        copy={create}
+      />
+    );
+  return (
+    <>
+      <header>
+        {brand}
+        <span className="ml-auto flex items-center gap-2">
+          <LockKeyhole />
+          Local workspace
+        </span>
+      </header>
+      <main className="dashboard">
+        <div className="heading">
+          <h1>Your resumes</h1>
+          <input
+            hidden
+            ref={upload}
+            type="file"
+            accept="application/pdf"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) void act(() => importFile(file));
+              e.target.value = "";
+            }}
+          />
+          <button
+            className="outline"
+            disabled={busy}
+            onClick={() => upload.current?.click()}
+          >
+            <Upload />
+            Import PDF
+          </button>
+          <button
+            className="primary"
+            disabled={busy}
+            onClick={() => act(() => create(blank()))}
+          >
+            <Plus />
+            New resume
+          </button>
+        </div>
+        {error && <p role="alert">{error}</p>}
+        {busy && <p role="status">Working…</p>}
+        {rows?.length === 0 && (
+          <div className="welcome">
+            <div>
+              <h2>Start with a blank resume</h2>
+              <p>
+                Write your first draft in Classic Professional, or bring in text
+                from an existing PDF.
+              </p>
+              <button
+                className="primary"
+                onClick={() => act(() => create(blank()))}
+                disabled={busy}
+              >
+                Create resume <ArrowUpRight />
+              </button>
+            </div>
+            <div className="art" aria-hidden="true">
+              <div className="sheet">
+                <strong>Alex Morgan</strong>
+                <small>Product Designer</small>
+                {["Profile", "Experience", "Education"].map((label) => (
+                  <div key={label}>
+                    <b>{label}</b>
+                    <hr />
+                    <hr />
+                    <hr />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {rows?.map((row) => (
+            <article key={row.id}>
+              <button
+                className="card"
+                disabled={busy}
+                onClick={() => act(() => open(row.id))}
+              >
+                <FileText />
+                <strong>{row.name || "Untitled resume"}</strong>
+                <span>{row.candidate || "Classic Professional"}</span>
+              </button>
+              <footer>
+                Edited {new Date(row.updated).toLocaleDateString()}
+                <button
+                  title="Duplicate"
+                  disabled={busy}
+                  onClick={() => act(() => open(row.id, true))}
+                >
+                  <Copy />
+                </button>
+                <button
+                  title="Delete"
+                  disabled={busy}
+                  onClick={() => {
+                    if (confirm("Delete " + row.name + "?"))
+                      void act(async () => {
+                        await request(
+                          "resumes/" + row.id,
+                          "DELETE",
+                          undefined,
+                          row.revision,
+                        );
+                        await refresh();
+                      });
+                  }}
+                >
+                  <Trash2 />
+                </button>
+              </footer>
+            </article>
+          ))}
+        </div>
+        <Dialog.Root
+          open={!!review}
+          onOpenChange={(open) => {
+            if (!open) setReview("");
+          }}
+        >
+          <Dialog.Portal>
+            <Dialog.Overlay className="overlay" />
+            <Dialog.Content className="modal">
+              <Dialog.Title>Review extracted text</Dialog.Title>
+              <Dialog.Description>
+                Correct the order or remove unwanted lines. Text stays editable in one custom section. Markdown syntax is interpreted. Formatting and links may
+                be lost.
+              </Dialog.Description>
+              <textarea
+                aria-label="Extracted text"
+                rows={14}
+                value={review}
+                onChange={(e) => setReview(e.target.value || " ")}
+              />
+              {error && <p role="alert">{error}</p>}
+              <div className="flex gap-2">
+                <Dialog.Close>Cancel</Dialog.Close>
+                <button
+                  disabled={busy}
+                  className="primary"
+                  onClick={() => act(accept)}
+                >
+                  Save and edit
+                </button>
+              </div>
+            </Dialog.Content>
+          </Dialog.Portal>
+        </Dialog.Root>
+      </main>
+    </>
+  );
+}
+function move<T>(items: T[], from: number, to: number) {
+  const [item] = items.splice(from, 1);
+  items.splice(to, 0, item);
+}
+function Editor({
+  record,
+  close,
+  copy,
+}: {
+  record: RecordData;
+  close: () => void;
+  copy: (doc: Resume) => Promise<void>;
+}) {
+  const [doc, setDoc] = useState(record.document);
+  const [active, setActive] = useState("");
+  const [mobile, setMobile] = useState(false);
+  const [ready, setReady] = useState<{ doc: Resume; blob: Blob }>();
+  const [error, setError] = useState("");
+  const [saved, setSaved] = useState(doc);
+  const revision = useRef(record.revision);
+  const pending = useRef<Promise<void> | null>(null);
+  const latest = useRef(doc);
+  const stored = useRef(doc);
+  const dirty = saved !== doc;
+  function edit(change: (draft: Resume) => void) {
+    const next = structuredClone(latest.current);
+    change(next);
+    latest.current = next;
+    setDoc(next);
+  }
+  function flush() {
+    if (pending.current) return pending.current;
+    pending.current = (async () => {
+      while (stored.current !== latest.current) {
+        const snapshot = latest.current;
+        revision.current = await put(record.id, snapshot, revision.current);
+        stored.current = snapshot;
+        setSaved(snapshot);
+      }
+      setError("");
+    })()
+      .catch((e) => {
+        setError(String(e));
+        throw e;
+      })
+      .finally(() => {
+        pending.current = null;
+      });
+    return pending.current;
+  }
+  useEffect(() => {
+    if (!dirty) return;
+    const timer = setTimeout(() => flush().catch(() => {}), 500);
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("beforeunload", warn);
+    };
+  }, [doc, dirty]);
+  const { basics, sections } = doc.content;
+  const index = sections.findIndex((item) => item.id === active);
+  const selected = sections[index];
+  function exportPdf() {
+    if (ready?.doc !== doc) return;
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(ready.blob);
+    link.download = (doc.name || "resume") + ".pdf";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  }
+  return (
+    <>
+      <header>
+        <button
+          title="Back to resumes"
+          onClick={() =>
+            flush()
+              .then(close)
+              .catch(() => {})
+          }
+        >
+          <ArrowLeft />
+        </button>
+        {brand}
+        <input
+          aria-label="Resume name"
+          className="title"
+          value={doc.name}
+          onChange={(e) => edit((d) => (d.name = e.target.value))}
+        />
+        <span className="save">
+          {error ? (
+            "Unsaved"
+          ) : dirty ? (
+            "Saving…"
+          ) : (
+            <>
+              <Check />
+              Saved locally
+            </>
+          )}
+        </span>
+        <button
+          className="primary"
+          disabled={dirty || ready?.doc !== doc}
+          onClick={exportPdf}
+        >
+          <Download />
+          Export PDF
+        </button>
+      </header>
+      {error && (
+        <div role="alert">
+          {error}
+          <button onClick={() => flush().catch(() => {})}>Retry</button>
+          <button
+            onClick={() =>
+              copy({ ...doc, name: doc.name + " copy" }).catch((e) =>
+                setError(String(e)),
+              )
+            }
+          >
+            Save copy
+          </button>
+          <button
+            onClick={() => {
+              if (confirm("Discard local changes?")) close();
+            }}
+          >
+            Discard
+          </button>
+        </div>
+      )}
+      <button className="switch" onClick={() => setMobile(!mobile)}>
+        {mobile ? "Edit content" : "PDF preview"}
+      </button>
+      <div className={"workspace " + (mobile ? "showPdf" : "")}>
+        <nav>
+          <h3>Sections</h3>
+          <button
+            className={!active ? "active" : ""}
+            onClick={() => setActive("")}
+          >
+            Personal information
+          </button>
+          {sections.map((s, i) => (
+            <button
+              key={s.id}
+              draggable
+              onDragStart={(e) => e.dataTransfer.setData("text/plain", s.id)}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault();
+                const from = sections.findIndex(
+                  (item) => item.id === e.dataTransfer.getData("text/plain"),
+                );
+                if (from >= 0) edit((d) => move(d.content.sections, from, i));
+              }}
+              className={s.id === active ? "active" : ""}
+              onClick={() => setActive(s.id)}
+            >
+              <GripVertical />
+              {s.title || "Custom section"}
+              {s.hidden && <EyeOff />}
+            </button>
+          ))}
+          <select
+            aria-label="Add section"
+            value=""
+            disabled={sections.length >= 24}
+            onChange={(e) => {
+              const added = section(e.target.value);
+              edit((d) => d.content.sections.push(added));
+              setActive(added.id);
+            }}
+          >
+            <option disabled value="">
+              ＋ Add section
+            </option>
+            {Object.entries(kinds).map(([key, title]) => (
+              <option key={key} value={key}>
+                {title}
+              </option>
+            ))}
+          </select>
+        </nav>
+        <div className="form">
+          {!selected ? (
+            <>
+              <h2>Personal information</h2>
+              {(["name", "label", "contact"] as const).map((key, i) => (
+                <label key={key}>
+                  {
+                    ["Full name", "Professional title", "Contact information"][
+                      i
+                    ]
+                  }
+                  <input
+                    maxLength={i ? 4000 : 150}
+                    placeholder={
+                      [
+                        "Alex Morgan",
+                        "Product Designer",
+                        "City · Email · Phone · Portfolio",
+                      ][i]
+                    }
+                    value={basics[key]}
+                    onChange={(e) =>
+                      edit((d) => (d.content.basics[key] = e.target.value))
+                    }
+                  />
+                </label>
+              ))}
+              <p>Use [Portfolio](https://example.com) for a clickable link.</p>
+              {sections[0] && (
+                <button
+                  className="outline"
+                  onClick={() => setActive(sections[0].id)}
+                >
+                  Continue to {sections[0].title}
+                </button>
+              )}
+            </>
+          ) : (
+            <>
+              <div className="flex items-center">
+                <h2 className="mr-auto">{selected.title || "Untitled"}</h2>
+                <button
+                  title="Move section up"
+                  disabled={!index}
+                  onClick={() =>
+                    edit((d) => move(d.content.sections, index, index - 1))
+                  }
+                >
+                  <ChevronUp />
+                </button>
+                <button
+                  title="Move section down"
+                  disabled={index === sections.length - 1}
+                  onClick={() =>
+                    edit((d) => move(d.content.sections, index, index + 1))
+                  }
+                >
+                  <ChevronDown />
+                </button>
+                <button
+                  title={selected.hidden ? "Show" : "Hide"}
+                  onClick={() =>
+                    edit(
+                      (d) =>
+                        (d.content.sections[index].hidden = !selected.hidden),
+                    )
+                  }
+                >
+                  {selected.hidden ? <EyeOff /> : <Eye />}
+                </button>
+                <button
+                  title="Delete section"
+                  onClick={() => {
+                    if (confirm("Remove this section?")) {
+                      edit((d) => d.content.sections.splice(index, 1));
+                      setActive("");
+                    }
+                  }}
+                >
+                  <Trash2 />
+                </button>
+              </div>
+              <label>
+                Section heading
+                <input
+                  value={selected.title}
+                  onChange={(e) =>
+                    edit(
+                      (d) => (d.content.sections[index].title = e.target.value),
+                    )
+                  }
+                />
+              </label>
+              <label>
+                Section text
+                <textarea
+                  rows={selected.kind === "summary" ? 6 : 2}
+                  value={selected.text}
+                  onChange={(e) =>
+                    edit(
+                      (d) => (d.content.sections[index].text = e.target.value),
+                    )
+                  }
+                />
+              </label>
+              <p>
+                Markdown supports **bold**, *italic* and
+                [links](https://example.com).
+              </p>
+              {selected.entries.map((entry, j) => (
+                <fieldset key={entry.id}>
+                  <div className="flex items-center">
+                    <strong className="mr-auto">
+                      {entry.title || "New entry"}
+                    </strong>
+                    <button
+                      title="Move up"
+                      disabled={!j}
+                      onClick={() =>
+                        edit((d) =>
+                          move(d.content.sections[index].entries, j, j - 1),
+                        )
+                      }
+                    >
+                      <ChevronUp />
+                    </button>
+                    <button
+                      title="Move down"
+                      disabled={j === selected.entries.length - 1}
+                      onClick={() =>
+                        edit((d) =>
+                          move(d.content.sections[index].entries, j, j + 1),
+                        )
+                      }
+                    >
+                      <ChevronDown />
+                    </button>
+                    <button
+                      title="Remove entry"
+                      onClick={() => {
+                        if (confirm("Remove entry?"))
+                          edit((d) =>
+                            d.content.sections[index].entries.splice(j, 1),
+                          );
+                      }}
+                    >
+                      <Trash2 />
+                    </button>
+                  </div>
+                  {(["title", "dates", "description"] as const).map(
+                    (key, i) => (
+                      <label key={key}>
+                        {
+                          [
+                            selected.kind === "work"
+                              ? "Job title and company"
+                              : "Title",
+                            "Dates and location",
+                            "Description",
+                          ][i]
+                        }
+                        <textarea
+                          rows={i === 2 ? 3 : 1}
+                          value={entry[key]}
+                          onChange={(e) =>
+                            edit(
+                              (d) =>
+                                (d.content.sections[index].entries[j][key] =
+                                  e.target.value),
+                            )
+                          }
+                        />
+                      </label>
+                    ),
+                  )}
+                  <label>
+                    Highlights · one bullet per line
+                    <textarea
+                      rows={4}
+                      value={entry.highlights.join("\n")}
+                      onChange={(e) =>
+                        edit(
+                          (d) =>
+                            (d.content.sections[index].entries[j].highlights = e
+                              .target.value
+                              ? e.target.value.split("\n")
+                              : []),
+                        )
+                      }
+                    />
+                  </label>
+                </fieldset>
+              ))}
+              <button
+                className="outline"
+                disabled={selected.entries.length >= 50}
+                onClick={() =>
+                  edit((d) =>
+                    d.content.sections[index].entries.push({
+                      id: uid(),
+                      title: "",
+                      dates: "",
+                      description: "",
+                      highlights: [],
+                    }),
+                  )
+                }
+              >
+                <Plus />
+                Add entry
+              </button>
+            </>
+          )}
+        </div>
+        <Suspense fallback={<p>Loading viewer…</p>}>
+          <Preview doc={doc} onReady={(doc, blob) => setReady({ doc, blob })} />
+        </Suspense>
+      </div>
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);

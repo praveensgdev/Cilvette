@@ -21,7 +21,7 @@ class Model(BaseModel):
 
 
 class Basics(Model):
-    name: str = Field(min_length=1, max_length=150)
+    name: str = Field(max_length=150)
     label: str
     contact: str
 
@@ -35,10 +35,11 @@ class Entry(Model):
 
 
 class Section(Model):
+    hidden: bool = False
     id: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,64}$")
     kind: Literal["summary", "work", "education", "skills", "projects", "custom"]
     title: str
-    text: str = ""
+    text: str = Field(default="", max_length=40000)
     entries: list[Entry] = Field(default_factory=list, max_length=50)
 
 

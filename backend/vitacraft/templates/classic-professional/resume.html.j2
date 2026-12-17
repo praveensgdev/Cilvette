@@ -25,10 +25,10 @@ h2 { font-size: {{ base.heading }}pt; margin-top: {{ base.gap }}pt; }
   <p class="role">{{ person.label }}</p>
   <p class="contact">{{ person.contact | md }}</p>
 </header>
-{% for section in doc.content.sections if section.entries or section.text %}
+{% for section in doc.content.sections if not section.hidden and (section.entries or section.text) %}
 <section style="--accent: {{ styles[section.id].color }}; font-size: {{ styles[section.id].body }}pt">
-  <h2>{{ section.title }}</h2>
-  {% if section.text %}<p>{{ section.text | md }}</p>{% endif %}
+  {% if section.title %}<h2>{{ section.title }}</h2>{% endif %}
+  {% if section.text %}<p style="white-space: pre-line">{{ section.text | md }}</p>{% endif %}
   {% for entry in section.entries %}
   <article>
     <h3>{{ entry.title }}</h3>

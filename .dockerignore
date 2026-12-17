@@ -21,3 +21,13 @@
 !fonts/SourceSans3-Italic.ttf
 !fonts/manifest.json
 !backend/fonts.conf
+!frontend/
+!frontend/package.json
+!frontend/pnpm-lock.yaml
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/index.html
+!frontend/src/
+!frontend/src/*.ts
+!frontend/src/*.tsx
+!frontend/src/*.css

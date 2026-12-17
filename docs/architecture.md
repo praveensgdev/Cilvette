@@ -2,6 +2,14 @@
 
 The owner approved the [architecture review](architecture-review.md) subject to [ADR 0002](decisions/0002-rendering-gate.md). The [roadmap](roadmap.md) controls scope.
 
-A validated JSON snapshot feeds style resolution, safe Markdown, trusted Jinja and paged CSS. WeasyPrint produces the only PDF. The CLI runs in a bounded Linux container for Phase 1. The later FastAPI service will launch bounded render jobs and serve static React assets. PDF.js displays returned bytes. Export reuses the current preview bytes.
+A validated JSON snapshot feeds style resolution, safe Markdown, trusted Jinja and paged CSS. WeasyPrint produces the only PDF. The CLI runs in a bounded Linux container for Phase 1. The FastAPI service launches bounded render jobs and serves static React assets. PDF.js displays returned bytes. Export reuses the current preview bytes.
 
 The editor uses TypeScript, Vite, pnpm, Tailwind and shadcn/ui. Separate revision-conditional SQLite autosaves from generation-tagged preview requests. Ignore obsolete results and retain the last good preview on failure. Ship one image and one application container with a named data volume. See the review for service boundaries and diagrams.
+
+## Phase 2 implementation
+
+The React app uses Vite, Tailwind and a Radix dialog primitive for import review. FastAPI serves static files and localhost API calls. The browser creates a UUID and PUTs the full snapshot with If-Match 0 for creation and the last saved revision thereafter. The SQLite adapter atomically checks revisions and accepts identical retries. Duplication creates a separate snapshot. The mounted /data volume holds SQLite. The current workflow discards uploaded PDF bytes after extracting text.
+
+Autosave runs after 500 ms idle and serializes pending changes. Preview requests start after 450 ms idle, abort superseded fetches and cancel obsolete PDF.js paints. Each accepted blob is tied to its source draft. Export is disabled while the draft is dirty or its preview is pending. The viewer paints pages to canvas. Selectable text and hyperlinks are in the exported PDF.
+
+The pinned frontend graph is in frontend/pnpm-lock.yaml. React, Vite, Tailwind and Radix use MIT licenses, Lucide uses ISC with inherited icon notices, and PDF.js and TypeScript use Apache-2.0. FastAPI and HTTPX use MIT, Uvicorn uses BSD-3-Clause. Retain full upstream notices in the release audit.

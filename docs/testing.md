@@ -1,10 +1,22 @@
-# Phase 1 verification
+# Phase 2 verification
 
-Follow the [root instructions](../README.md) in order. The Docker image is the reference environment. Local Python development uses uv sync --locked from backend with Python 3.13. Fontconfig paths target the container. The 60-second command deadline, 768 MiB RAM, two CPU allowance, isolated network and read-only root apply through Compose. Only output is mounted for exchange. Keep private input outside the build context.
+Run from the project root after building. Tests use a temporary SQLite database. The optional sample commands mount a local output folder writable by UID 10001.
+
+```sh
+docker compose run --rm app python -m unittest discover -s tests -v
+mkdir -p output
+docker compose run --rm -v "$PWD/output:/output" app timeout 60 python -m vitacraft.samples
+docker compose run --rm -v "$PWD/output:/output" app timeout 60 python -m vitacraft.extract
+docker compose run --rm -v "$PWD/output:/output" app timeout 60 python -m vitacraft.verify
+```
+
+For browser verification create a synthetic resume, edit several fields quickly, wait for Saved locally and preview completion, switch pages, export and compare with the preview. Duplicate it, edit the copy, and reopen both after container replacement. In two tabs confirm stale edits offer save as copy. Check cancellation of import leaves the list intact. Verify an oversized document reports a recoverable error.
+
+The web service caps each rendering or extraction job at 15 seconds and runs one at a time. Compose limits memory and CPU and mounts /data for persistence. Local development uses uv sync --locked in backend. The canonical font configuration targets the container.
 
 ## Review protocol
 
-Compare liberation-sans.pdf (control), source-sans-3.pdf, carlito.pdf, inter.pdf and liberation-serif.pdf at equal zoom in the same viewer. These use Standard A4 and identical text. Review accents, bold, italics, wrapping and comfort. Compare compact.pdf and spacious.pdf to the control. Check letter.pdf and both pages of long.pdf for overflow and awkward breaks. Check mail and web link targets without sending messages. Final font and density approval belongs to the owner.
+Compare liberation-sans.pdf (control), source-sans-3.pdf, carlito.pdf, inter.pdf and liberation-serif.pdf at equal zoom in the same viewer. These use Standard A4 and identical text. Review accents, bold, italics, wrapping and comfort. Compare compact.pdf and spacious.pdf to the control. Check letter.pdf and both pages of long.pdf for overflow and awkward breaks. Check mail and web link targets without sending messages. The owner selected Liberation Sans and Standard density as the current defaults.
 
 The Linux ARM64 [measurement record](../backend/tests/fixtures/linux-arm64.json) stores the actual PDF subset names, file SHA-256 and 120 dpi antialiased page hashes. The unit suite compares rendered pixels against that provisional record, inspects font streams, links, metadata, dimensions, type sizes, text order and bounds, exercises oversized entries, override precedence, invalid IDs and unsafe input, and compares repeated renders. Inspect intentional changes visually before replacing measured baselines. Viewer anti-aliasing can differ. Other architectures need their own checks.
 

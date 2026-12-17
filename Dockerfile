@@ -1,3 +1,10 @@
+FROM node:24-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS frontend
+WORKDIR /ui
+RUN npm install -g pnpm@12.4.2
+COPY frontend/package.json frontend/pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+COPY frontend .
+RUN pnpm build
 FROM ghcr.io/astral-sh/uv:0.13.8@sha256:5cc1805e2426484abca4ad46ea783bab281fdb225fd82d8ce6d66a81254bac85 AS uv
 FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 COPY --from=uv /uv /usr/local/bin/uv
@@ -10,6 +17,8 @@ COPY fonts /app/fonts
 COPY backend/vitacraft vitacraft
 COPY backend/tests tests
 COPY backend/fonts.conf .
+COPY --from=frontend /ui/dist static
+RUN mkdir /data && chown 10001 /data
+ENV VITACRAFT_DATA=/data
 USER 10001
-ENTRYPOINT ["timeout","60"]
-CMD ["python","-m","vitacraft.samples"]
+CMD ["uvicorn", "vitacraft.api:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]

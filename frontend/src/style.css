@@ -1,0 +1,435 @@
+@import "tailwindcss";
+:root {
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  color: #1b322b;
+  background: #f8faf8;
+  --line: #dbe4df;
+  --green: #155640;
+}
+body {
+  margin: 0;
+}
+button,
+select {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 550;
+  padding: 9px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+button:hover,
+nav .active {
+  background: #e1eee6;
+  color: var(--green);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.primary,
+.outline,
+select {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  background: white;
+}
+.primary {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.primary:hover {
+  background: #0e4331;
+  color: white;
+}
+header,
+.brand,
+.heading,
+.save,
+footer,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  height: 70px;
+  padding: 0 3%;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+header span,
+footer,
+p {
+  font-size: 13px;
+  color: #576b63;
+}
+.brand {
+  font-size: 21px;
+  font-weight: 730;
+  letter-spacing: -0.7px;
+  gap: 9px;
+}
+.brand i {
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: white;
+  border-radius: 9px;
+  width: 32px;
+  height: 32px;
+  font: bold italic 24px Georgia;
+}
+.dashboard {
+  max-width: 1160px;
+  padding: 0 32px;
+  margin: 64px auto;
+}
+.heading {
+  margin-bottom: 32px;
+}
+h1,
+h2,
+.modal h2 {
+  font-weight: 650;
+  letter-spacing: -1px;
+  font-size: 28px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: 36px;
+  margin-right: auto;
+}
+.welcome {
+  background: #e6efea;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 0 9%;
+  min-height: 380px;
+}
+.welcome h2 {
+  font: normal 42px/1.12 Georgia;
+  max-width: 340px;
+}
+.welcome p {
+  font-size: 16px;
+  margin: 18px 0 26px;
+  max-width: 370px;
+}
+.art {
+  width: 40%;
+  height: 380px;
+  position: relative;
+  background: radial-gradient(
+    circle at 50% 68%,
+    #c5dbcd 0 56%,
+    transparent 56.3%
+  );
+}
+.sheet,
+.art:before {
+  position: absolute;
+  top: 18%;
+  left: 20%;
+  background: white;
+  width: 67%;
+  padding: 28px;
+  min-height: 340px;
+  box-shadow: 0 8px 35px #1b442622;
+  transform: rotate(8deg);
+  color: #1e3c48;
+}
+.art:before {
+  content: "";
+  transform: rotate(-10deg);
+  background: #f9fcf9;
+  left: 10%;
+  top: 22%;
+}
+.sheet strong {
+  font: bold 21px Georgia;
+}
+.sheet small,
+.sheet b {
+  display: block;
+  font-size: 10px;
+}
+.sheet b {
+  margin-top: 16px;
+  border-bottom: 1px solid #7a9388;
+  padding-bottom: 3px;
+}
+hr {
+  border: 2px solid #dbe1df;
+  margin: 7px 0;
+}
+hr:last-child {
+  width: 65%;
+}
+article,
+fieldset,
+.modal {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+}
+.card {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  width: 100%;
+  padding: 26px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.card svg {
+  background: #e1eee6;
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+.card strong {
+  font-size: 20px;
+}
+.card span {
+  font-weight: 400;
+  color: #576b63;
+}
+footer {
+  padding: 8px 18px;
+  border-top: 1px solid var(--line);
+  gap: 3px;
+}
+footer button:first-of-type,
+footer span,
+.save {
+  margin-left: auto;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #13282060;
+}
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 600px);
+  max-height: 94vh;
+  overflow: auto;
+  padding: 28px;
+}
+.modal textarea {
+  margin: 16px 0;
+}
+.title {
+  padding: 7px 11px;
+  min-width: 0;
+  width: 30%;
+  border-left: 1px solid var(--line);
+  font-weight: 550;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: clamp(190px, 17%, 250px) minmax(340px, 36%) 1fr;
+  height: calc(100dvh - 70px);
+}
+nav,
+.form {
+  padding: 32px 20px;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+}
+nav h3 {
+  font-weight: 650;
+  margin: 0 10px 18px;
+}
+nav button {
+  width: 100%;
+  justify-content: start;
+  margin-bottom: 4px;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+nav select {
+  width: 100%;
+  margin-top: 16px;
+}
+.form {
+  background: white;
+  padding: 34px 7%;
+}
+label {
+  display: block;
+  margin-top: 20px;
+  font-weight: 550;
+  font-size: 14px;
+}
+label input,
+textarea {
+  display: block;
+  background: #fff;
+  width: 100%;
+  border: 1px solid #ccd8d1;
+  border-radius: 7px;
+  font-weight: 400;
+  margin-top: 6px;
+  padding: 11px;
+  resize: vertical;
+}
+:focus-visible {
+  outline: 2px solid #398361;
+  outline-offset: 2px;
+}
+.form p,
+.modal p {
+  margin: 10px 0 20px;
+}
+fieldset {
+  padding: 15px;
+  margin-bottom: 16px;
+  background: #f8faf8;
+}
+fieldset strong {
+  overflow-wrap: anywhere;
+}
+.viewer {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: #e6ebe8;
+}
+.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+}
+.tools {
+  justify-content: center;
+  padding: 9px;
+  background: white;
+  font-size: 13px;
+  gap: 5px;
+}
+.tools select {
+  padding: 6px;
+}
+.paper {
+  overflow: auto;
+  flex: 1;
+  padding: 24px;
+}
+canvas {
+  margin: auto;
+  box-shadow: 0 3px 14px #142e211c;
+}
+.viewer footer {
+  background: #f7faf8;
+  min-height: 42px;
+}
+.switch {
+  display: none;
+}
+[role="alert"] {
+  background: #fff0da;
+  color: #803115;
+  padding: 8px 16px;
+}
+@media (max-width: 920px) {
+  .workspace {
+    display: block;
+    height: calc(100dvh - 113px);
+  }
+  .viewer {
+    display: none;
+  }
+  .showPdf .viewer {
+    display: flex;
+    height: 100%;
+  }
+  .showPdf nav,
+  .showPdf .form {
+    display: none;
+  }
+  nav {
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+  }
+  nav button,
+  nav select {
+    width: auto;
+    white-space: nowrap;
+    margin: 0;
+  }
+  nav h3,
+  header:has(.title) .brand {
+    display: none;
+  }
+  .switch {
+    display: block;
+    margin: auto;
+  }
+  .form {
+    min-height: 100%;
+  }
+  .title {
+    flex: 1;
+  }
+  header {
+    gap: 4px;
+  }
+  header .primary {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .save {
+    font-size: 11px;
+    gap: 2px;
+  }
+  .heading {
+    flex-wrap: wrap;
+  }
+  h1 {
+    width: 100%;
+    margin-bottom: 14px;
+  }
+  .dashboard {
+    padding: 0 18px;
+    margin: 32px auto;
+  }
+  .welcome {
+    padding: 32px;
+    flex-direction: column;
+  }
+  .art {
+    width: 300px;
+    height: 280px;
+  }
+  .welcome h2 {
+    font-size: 34px;
+  }
+}

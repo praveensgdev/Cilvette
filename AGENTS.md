@@ -1,6 +1,6 @@
 # VitaCraft project guidance
 
-- Phase 1 only is authorized. Stop for owner review before Phase 2. Work through the approved phases in order.
+- Phase 1 is approved. Stop for owner review after Phase 2, before Phase 3. Work through the approved phases in order.
 - Use WeasyPrint for PDF generation. Display its output with PDF.js. Keep templates native to HTML, CSS and Jinja2.
 - Keep structured resume content independent of template selection, design overrides and PDF settings.
 - Use synthetic fixtures. Keep personal resumes, source references, local data, Docker backups and custom fonts outside version control.

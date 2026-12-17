@@ -1,8 +1,8 @@
 services:
-  render:
+  app:
     build: .
-    image: vitacraft:phase1
-    network_mode: none
+    image: vitacraft:phase2
+    ports: ["127.0.0.1:8080:8080"]
     read_only: true
     tmpfs:
       - /tmp:size=128m
@@ -12,4 +12,6 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     volumes:
-      - ./output:/output
+      - vitacraft-data:/data
+volumes:
+  vitacraft-data:

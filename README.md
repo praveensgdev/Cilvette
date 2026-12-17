@@ -1,24 +1,17 @@
 # VitaCraft
 
-Local-first resume builder. Phase 1 provides a Docker-based WeasyPrint CLI for reviewing Classic Professional. The editor awaits approval.
+Local-first resume editor with SQLite autosave, Classic Professional and WeasyPrint. Phase 2 is ready for review. New resumes use Liberation Sans, Standard density and A4.
 
-With Docker Compose available, run from the project root.
+Run `docker compose up -d --build`, then open [VitaCraft](http://localhost:8080). The first build requires network access. After installation the editor works offline. Compose stores documents in the vitacraft-data named volume. Stop with `docker compose down` to retain it.
 
-```sh
-mkdir -p output
-docker compose build
-docker compose run --rm render
-docker compose run --rm render python -m unittest discover -s tests -v
-docker compose run --rm render python -m vitacraft.extract
-docker compose run --rm render python -m vitacraft.verify
-```
+Choose **New resume** or **Import PDF**. Edit the resume name in the header and use the sections to add content. Drag sections or use their arrow buttons. In narrow windows switch between editing and PDF preview. **Export PDF** downloads the current preview after autosave and rendering finish.
 
-The mounted output directory must be writable by container UID 10001. The sample command writes nine synthetic PDFs there. To render a custom document, place a copy of [the short example](backend/tests/fixtures/short.json) in output/input.json, edit it and run the following command.
+Simple PDF import accepts text PDFs up to 5 MB, 10 pages and 40,000 characters. Check the extracted text before saving. It becomes one editable custom section. Markdown syntax is interpreted. Complex layouts, automatic section mapping, styling and link recovery are outside this import mode.
 
-```sh
-docker compose run --rm render python -m vitacraft.render /output/input.json /output/resume.pdf
-```
+## Development
 
-Use [testing and rendering verification](docs/testing.md) to compare results. See [requirements](docs/requirements.md), [architecture](docs/architecture.md), [roadmap](docs/roadmap.md), [design system](docs/design-system.md), [template contract](docs/template-spec.md) and [design boards](docs/design/README.md).
+From backend run `uv sync --locked` and `uv run uvicorn vitacraft.api:app --reload` with the native libraries and fonts installed. From frontend run `pnpm install --frozen-lockfile` and `pnpm dev`. Vite proxies /api to the backend. For canonical rendering use Docker.
+
+See [verification](docs/testing.md), [requirements](docs/requirements.md), [architecture](docs/architecture.md), [roadmap](docs/roadmap.md), [design system](docs/design-system.md), [template contract](docs/template-spec.md) and [design boards](docs/design/README.md).
 
 All rights reserved for original VitaCraft materials. Reuse and redistribution require permission where applicable. Third-party components retain their licenses.
