@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "name": "Sofía Müller — Product Design",
+  "content": {
+    "basics": {
+      "name": "Sofía Müller",
+      "label": "Senior Product Designer",
+      "contact": "Montréal, QC  ·  [sofia@example.com](mailto:sofia@example.com)  ·  [Portfolio](https://example.com/work)"
+    },
+    "sections": [
+      {
+        "id": "profile",
+        "kind": "summary",
+        "title": "Profile",
+        "text": "Product designer with eight years of experience making public services easier to use. I work with researchers and engineers to turn complex requirements into accessible forms and clear navigation."
+      },
+      {
+        "id": "roles",
+        "kind": "work",
+        "title": "Experience",
+        "entries": [
+          {
+            "id": "north",
+            "title": "Senior Product Designer  ·  Northline Transit",
+            "dates": "March 2022 – Present   /   Montréal",
+            "highlights": [
+              "Redesigned the reduced-fare application with riders and support staff. Completion rose from **64% to 82%** in the first quarter.",
+              "Led usability sessions in English and French to identify confusing fare rules and simplify ticket selection across three regional networks.",
+              "Built an accessible component library used by six delivery teams."
+            ]
+          },
+          {
+            "id": "bay",
+            "title": "Product Designer  ·  Bay Street Studio",
+            "dates": "June 2018 – February 2022   /   Toronto",
+            "highlights": [
+              "Mapped the permit renewal journey with city clerks and removed duplicate questions from eight application forms.",
+              "Tested mobile prototypes with 24 residents, including participants using screen readers and magnification."
+            ]
+          },
+          {
+            "id": "project-0",
+            "title": "Rider information",
+            "description": "Selected delivery notes from the service design archive.",
+            "highlights": [
+              "Rider information study 1 — Reviewed participant feedback and documented changes to the mobile experience.",
+              "Rider information study 2 — Reviewed participant feedback and documented changes to the mobile experience.",
+              "Rider information study 3 — Reviewed participant feedback and documented changes to the mobile experience."
+            ]
+          },
+          {
+            "id": "project-1",
+            "title": "Service alerts",
+            "description": "Selected delivery notes from the service design archive.",
+            "highlights": [
+              "Service alerts study 1 — Reviewed participant feedback and documented changes to the mobile experience.",
+              "Service alerts study 2 — Reviewed participant feedback and documented changes to the mobile experience.",
+              "Service alerts study 3 — Reviewed participant feedback and documented changes to the mobile experience."
+            ]
+          },
+          {
+            "id": "project-2",
+            "title": "Community research",
+            "description": "Selected delivery notes from the service design archive.",
+            "highlights": [
+              "Community research study 1 — Reviewed participant feedback and documented changes to the mobile experience.",
+              "Community research study 2 — Reviewed participant feedback and documented changes to the mobile experience.",
+              "Community research study 3 — Reviewed participant feedback and documented changes to the mobile experience."
+            ]
+          },
+          {
+            "id": "project-3",
+            "title": "Trip planning",
+            "description": "Selected delivery notes from the service design archive.",
+            "highlights": [
+              "Trip planning study 1 — Reviewed participant feedback and documented changes to the mobile experience.",
+              "Trip planning study 2 — Reviewed participant feedback and documented changes to the mobile experience.",
+              "Trip planning study 3 — Reviewed participant feedback and documented changes to the mobile experience."
+            ]
+          },
+          {
+            "id": "project-4",
+            "title": "Station wayfinding",
+            "description": "Selected delivery notes from the service design archive.",
+            "highlights": [
+              "Station wayfinding study 1 — Reviewed participant feedback and documented changes to the mobile experience.",
+              "Station wayfinding study 2 — Reviewed participant feedback and documented changes to the mobile experience.",
+              "Station wayfinding study 3 — Reviewed participant feedback and documented changes to the mobile experience."
+            ]
+          },
+          {
+            "id": "project-5",
+            "title": "Accessibility",
+            "description": "Selected delivery notes from the service design archive.",
+            "highlights": [
+              "Accessibility study 1 — Reviewed participant feedback and documented changes to the mobile experience.",
+              "Accessibility study 2 — Reviewed participant feedback and documented changes to the mobile experience.",
+              "Accessibility study 3 — Reviewed participant feedback and documented changes to the mobile experience."
+            ]
+          },
+          {
+            "id": "project-6",
+            "title": "Travel assistance",
+            "description": "Selected delivery notes from the service design archive.",
+            "highlights": [
+              "Travel assistance study 1 — Reviewed participant feedback and documented changes to the mobile experience.",
+              "Travel assistance study 2 — Reviewed participant feedback and documented changes to the mobile experience.",
+              "Travel assistance study 3 — Reviewed participant feedback and documented changes to the mobile experience."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "projects",
+        "kind": "projects",
+        "title": "Selected project",
+        "entries": [
+          {
+            "id": "atlas",
+            "title": "Neighbourhood Atlas",
+            "description": "Designed an *open data* guide to parks and public amenities. Published a [field guide](https://example.com/atlas) for volunteers who maintain the map."
+          }
+        ]
+      },
+      {
+        "id": "education",
+        "kind": "education",
+        "title": "Education",
+        "entries": [
+          {
+            "id": "school",
+            "title": "Bachelor of Design, Interaction Design",
+            "dates": "Lakeview College   /   2014 – 2018"
+          }
+        ]
+      },
+      {
+        "id": "skills",
+        "kind": "skills",
+        "title": "Skills",
+        "text": "**Research** — interviews, journey mapping, usability testing · **Design** — prototyping, design systems, inclusive content and accessibility audits"
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "liberation-sans": {
+    "pdf": "b2933a4aec80e34753d9de7e89ed6b2b30282c986cb61c9e898fc4017ae3a4ec",
+    "fonts": [
+      "NZDDWO+Liberation-Sans-Bold",
+      "OSDNAA+Liberation-Sans-Italic",
+      "VRMYHF+Liberation-Sans"
+    ],
+    "pages": [
+      "15dc8642850e1218dcf50b41f240a415ee4030ac0a82c4bb99e2668fc0eb2cad"
+    ]
+  },
+  "source-sans-3": {
+    "pdf": "88d2347a1e94b3acf9de9b1d1abbf3d525b1f905c09861b87276f112dde97cab",
+    "fonts": [
+      "EMGXAI+Source-Sans-3-Bold",
+      "SOQRSN+Source-Sans-3-Italic",
+      "UDKGVI+Source-Sans-3,"
+    ],
+    "pages": [
+      "61f3597e222f781b33213bbff103dafa83153b8e499fe4c44d8eb39da280960b"
+    ]
+  },
+  "carlito": {
+    "pdf": "bb0b7ebf53233ecfbf9efbfc4596bc17c3c47c7803b2db004eac52c810a039f4",
+    "fonts": [
+      "GICQRP+Carlito",
+      "KDNXFV+Carlito-Italic",
+      "PHVFWU+Carlito-Bold"
+    ],
+    "pages": [
+      "0b6bc58f3c62b29316c9984103d8ed57a85a913f6e001182e6d1f7f34417f117"
+    ]
+  },
+  "inter": {
+    "pdf": "f973b692e3091c12aa1510fe9fc8fbe80d988b971770e870c1dc26af2a4b09b3",
+    "fonts": [
+      "LKZHCF+Inter-Italic",
+      "LNXIQZ+Inter",
+      "OVXPSY+Inter-Bold",
+      "PRBYNM+Inter-Bold",
+      "SHBNIH+Inter",
+      "TQNXGP+Inter-Bold",
+      "UWAMJF+Inter"
+    ],
+    "pages": [
+      "2fcbfcab1fdf02c5a3dde95bc661742b3d1fe4e156a6ad47f019764e17297837"
+    ]
+  },
+  "liberation-serif": {
+    "pdf": "d13f0c7eca2b26c02b40b6d4e1171e6a4750754d8caf5c34893e41c21c982565",
+    "fonts": [
+      "DDTAJU+Liberation-Serif-Italic",
+      "KZUJSR+Liberation-Serif-Bold",
+      "SWSLVQ+Liberation-Serif"
+    ],
+    "pages": [
+      "699288e404dd95d5ece3165da5b0b303a5695aaf9e1df88dd441861efc84222e"
+    ]
+  },
+  "compact": {
+    "pdf": "467b304564e7a1fd21a81b2768364bc4894e53dbf8ae4c83506ddd2e48067053",
+    "fonts": [
+      "NZDDWO+Liberation-Sans-Bold",
+      "OSDNAA+Liberation-Sans-Italic",
+      "VRMYHF+Liberation-Sans"
+    ],
+    "pages": [
+      "fb740e4240ca93b156d44a9908b18b52780505165cf12ee01f73a00e1cc07aa9"
+    ]
+  },
+  "spacious": {
+    "pdf": "928424066b54eb715772c7c7d546ffa8cbfcadd821ff4f736c07c443cba95f5c",
+    "fonts": [
+      "NZDDWO+Liberation-Sans-Bold",
+      "OSDNAA+Liberation-Sans-Italic",
+      "VRMYHF+Liberation-Sans"
+    ],
+    "pages": [
+      "8311806b70cbf7d40a92257e821edd7a415826cf1ee6c8dc4b1c6c7ba735e680"
+    ]
+  },
+  "letter": {
+    "pdf": "13fa789849703484613a79bce3c844d4e6a6de825a985d948c9eddad05ac6408",
+    "fonts": [
+      "NZDDWO+Liberation-Sans-Bold",
+      "OSDNAA+Liberation-Sans-Italic",
+      "VRMYHF+Liberation-Sans"
+    ],
+    "pages": [
+      "64463d681f8dbec5769dd695058a55238ee12b2959d1dce307c0dc00822e7221"
+    ]
+  },
+  "long": {
+    "pdf": "2effd9a9964985aaabd795ed87d85624ba604d3029cd2e0bf0b08178c89c6599",
+    "fonts": [
+      "NZDDWO+Liberation-Sans-Bold",
+      "OSDNAA+Liberation-Sans-Italic",
+      "VRMYHF+Liberation-Sans"
+    ],
+    "pages": [
+      "101ac0b3e6a606c775f336f65935cfee43225e195f437dce7b2184040af5eeaa",
+      "a4450c4a0b86f9b8eac2545b55a3a61752b1d91f077ead704f6d740438a1d8e4"
+    ]
+  }
+}

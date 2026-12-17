@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#F5F8F4"/>
+<rect x="0" y="0" width="390" height="60" rx="0" fill="#FFFFFF"/>
+<rect x="18" y="13" width="28" height="28" rx="7" fill="#235442"/>
+<text x="32" y="32" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">V</text>
+<text x="56" y="34" fill="#192921" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="start">VitaCraft</text>
+<rect x="262" y="12" width="112" height="36" rx="8" fill="#235442"/>
+<text x="318.0" y="35" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Export PDF</text>
+<rect x="0" y="59" width="390" height="1" rx="0" fill="#D9E2DB"/>
+<text x="18" y="99" fill="#235442" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="start">‹  Your resumes</text>
+<text x="18" y="141" fill="#192921" font-family="Inter, sans-serif" font-size="28" font-weight="700" text-anchor="start">Product design</text>
+<text x="371" y="140" fill="#51635A" font-family="Inter, sans-serif" font-size="12" font-weight="500" text-anchor="end">Saved locally</text>
+<rect x="18" y="157" width="114" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="75.0" y="180" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Content</text>
+<rect x="137" y="157" width="114" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="194.0" y="180" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Design</text>
+<rect x="256" y="157" width="114" height="36" rx="8" fill="#E6F0E8"/>
+<text x="313.0" y="180" fill="#235442" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">PDF preview</text>
+<rect x="0" y="213" width="390" height="631" rx="0" fill="#E8EEE8"/>
+<rect x="0" y="214" width="390" height="52" rx="0" fill="#FFFFFF"/>
+<text x="18" y="245" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="start">1 / 1</text>
+<rect x="75" y="222" width="32" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="91.0" y="245" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">‹</text>
+<rect x="113" y="222" width="32" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="129.0" y="245" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">›</text>
+<rect x="156" y="222" width="32" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="172.0" y="245" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">−</text>
+<rect x="194" y="222" width="51" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="219.5" y="245" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">80%</text>
+<rect x="251" y="222" width="32" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="267.0" y="245" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">+</text>
+<rect x="293" y="222" width="79" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="332.5" y="245" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Fit width</text>
+<rect x="30" y="291" width="336" height="475" rx="2" fill="#D2DED4"/>
+<rect x="27" y="286" width="336" height="475" rx="2" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="51.36" y="322.12" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="20.16" font-weight="700" text-anchor="start">Maya Rios</text>
+<text x="51.36" y="340.6" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="10.92" font-weight="400" text-anchor="start">Product Designer</text>
+<text x="51.36" y="355.72" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="7.56" font-weight="400" text-anchor="start">maya@example.com   ·   Portland, OR   ·   maya.example</text>
+<text x="51.36" y="379.24" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="10.08" font-weight="700" text-anchor="start">Summary</text>
+<rect x="51.36" y="384.28" width="287.28" height="1" rx="0" fill="#D9E2DB"/>
+<text x="51.36" y="398.56" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="8.4" font-weight="400" text-anchor="start">Product designer focused on making complex workflows clear.</text>
+<text x="51.36" y="412.84" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="8.4" font-weight="400" text-anchor="start">Works across research, prototyping and accessible design.</text>
+<text x="51.36" y="443.91999999999996" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="10.08" font-weight="700" text-anchor="start">Experience</text>
+<rect x="51.36" y="448.96000000000004" width="287.28" height="1" rx="0" fill="#D9E2DB"/>
+<text x="51.36" y="463.24" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="8.4" font-weight="600" text-anchor="start">Northline Systems  ·  Senior Product Designer</text>
+<text x="51.36" y="477.52" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="8.4" font-weight="400" text-anchor="start">Portland, OR   |   Apr 2022 – Present</text>
+<text x="51.36" y="491.79999999999995" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="8.4" font-weight="400" text-anchor="start">• Simplified account setup across three product teams.</text>
+<text x="51.36" y="506.08" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="8.4" font-weight="400" text-anchor="start">• Led research and prototyping for a new reporting flow.</text>
+<text x="51.36" y="520.36" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="8.4" font-weight="600" text-anchor="start">Harbor Works  ·  Product Designer</text>
+<text x="51.36" y="534.64" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="8.4" font-weight="400" text-anchor="start">Jan 2019 – Mar 2022</text>
+<text x="51.36" y="548.9200000000001" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="8.4" font-weight="400" text-anchor="start">• Designed self-service tools for operations teams.</text>
+<text x="51.36" y="580.0" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="10.08" font-weight="700" text-anchor="start">Education</text>
+<rect x="51.36" y="585.04" width="287.28" height="1" rx="0" fill="#D9E2DB"/>
+<text x="51.36" y="599.3199999999999" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="8.4" font-weight="400" text-anchor="start">BFA, Interaction Design  ·  Lakeview College</text>
+<text x="51.36" y="630.4" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="10.08" font-weight="700" text-anchor="start">Skills</text>
+<rect x="51.36" y="635.44" width="287.28" height="1" rx="0" fill="#D9E2DB"/>
+<text x="51.36" y="649.72" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="8.4" font-weight="400" text-anchor="start">User research, interaction design, design systems, accessibility</text>
+<text x="24" y="805" fill="#51635A" font-family="Inter, sans-serif" font-size="12" font-weight="400" text-anchor="start">Classic Professional   ·   A4</text>
+<text x="371" y="805" fill="#235442" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="end">Up to date</text>
+</svg>

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8F4"/>
+<rect x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
+<rect x="32" y="13" width="28" height="28" rx="7" fill="#235442"/>
+<text x="46" y="32" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">V</text>
+<text x="70" y="34" fill="#192921" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="start">VitaCraft</text>
+<text x="150" y="38" fill="#51635A" font-family="Inter, sans-serif" font-size="14" font-weight="500" text-anchor="start">/   Your resumes   /   Product design</text>
+<text x="1168" y="38" fill="#235442" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="end">Saved locally</text>
+<rect x="1190" y="14" width="98" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="1239.0" y="37" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Export config</text>
+<rect x="1300" y="14" width="108" height="36" rx="8" fill="#235442"/>
+<text x="1354.0" y="37" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Export PDF</text>
+<rect x="0" y="63" width="1440" height="1" rx="0" fill="#D9E2DB"/>
+<rect x="0" y="64" width="220" height="836" rx="0" fill="#FBFCFA"/>
+<rect x="220" y="64" width="548" height="836" rx="0" fill="#FFFFFF"/>
+<rect x="769" y="64" width="671" height="836" rx="0" fill="#E8EEE8"/>
+<rect x="219" y="64" width="1" height="836" rx="0" fill="#D9E2DB"/>
+<rect x="768" y="64" width="1" height="836" rx="0" fill="#D9E2DB"/>
+<text x="24" y="111" fill="#192921" font-family="Inter, sans-serif" font-size="16" font-weight="700" text-anchor="start">Sections</text>
+<text x="24" y="152" fill="#51635A" font-family="Inter, sans-serif" font-size="14" font-weight="400" text-anchor="start">⋮⋮</text>
+<text x="47" y="152" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="400" text-anchor="start">Personal information</text>
+<text x="24" y="195" fill="#51635A" font-family="Inter, sans-serif" font-size="14" font-weight="400" text-anchor="start">⋮⋮</text>
+<text x="47" y="195" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="400" text-anchor="start">Summary</text>
+<rect x="12" y="215" width="196" height="36" rx="7" fill="#E6F0E8"/>
+<text x="24" y="238" fill="#51635A" font-family="Inter, sans-serif" font-size="14" font-weight="400" text-anchor="start">⋮⋮</text>
+<text x="47" y="238" fill="#235442" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="start">Experience</text>
+<text x="24" y="281" fill="#51635A" font-family="Inter, sans-serif" font-size="14" font-weight="400" text-anchor="start">⋮⋮</text>
+<text x="47" y="281" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="400" text-anchor="start">Education</text>
+<text x="24" y="324" fill="#51635A" font-family="Inter, sans-serif" font-size="14" font-weight="400" text-anchor="start">⋮⋮</text>
+<text x="47" y="324" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="400" text-anchor="start">Skills</text>
+<text x="24" y="367" fill="#51635A" font-family="Inter, sans-serif" font-size="14" font-weight="400" text-anchor="start">⋮⋮</text>
+<text x="47" y="367" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="400" text-anchor="start">Projects</text>
+<rect x="22" y="402" width="176" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="110.0" y="425" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">+ Add section</text>
+<rect x="241" y="83" width="203" height="42" rx="8" fill="#F5F8F4"/>
+<rect x="245" y="86" width="95" height="36" rx="8" fill="#E6F0E8"/>
+<text x="292.5" y="109" fill="#235442" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Content</text>
+<rect x="344" y="86" width="96" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="392.0" y="109" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Design</text>
+<rect x="769" y="64" width="671" height="53" rx="0" fill="#FFFFFF"/>
+<rect x="769" y="116" width="671" height="1" rx="0" fill="#D9E2DB"/>
+<text x="792" y="97" fill="#192921" font-family="Inter, sans-serif" font-size="14" font-weight="700" text-anchor="start">PDF preview</text>
+<text x="910" y="97" fill="#51635A" font-family="Inter, sans-serif" font-size="13" font-weight="400" text-anchor="start">1 / 1</text>
+<rect x="958" y="73" width="32" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="974.0" y="96" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">‹</text>
+<rect x="996" y="73" width="32" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="1012.0" y="96" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">›</text>
+<rect x="1042" y="73" width="32" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="1058.0" y="96" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">−</text>
+<rect x="1080" y="73" width="55" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="1107.5" y="96" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">85%</text>
+<rect x="1141" y="73" width="32" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="1157.0" y="96" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">+</text>
+<rect x="1187" y="73" width="103" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="1238.5" y="96" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Fit width</text>
+<rect x="1298" y="73" width="38" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="1317.0" y="96" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">⛶</text>
+<rect x="876" y="149" width="462" height="653" rx="2" fill="#D2DED4"/>
+<rect x="873" y="144" width="462" height="653" rx="2" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="906.495" y="193.665" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="27.72" font-weight="700" text-anchor="start">Maya Rios</text>
+<text x="906.495" y="219.075" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="15.015" font-weight="400" text-anchor="start">Product Designer</text>
+<text x="906.495" y="239.865" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="10.395" font-weight="400" text-anchor="start">maya@example.com   ·   Portland, OR   ·   maya.example</text>
+<text x="906.495" y="272.20500000000004" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="13.86" font-weight="700" text-anchor="start">Summary</text>
+<rect x="906.495" y="279.135" width="395.01" height="1" rx="0" fill="#D9E2DB"/>
+<text x="906.495" y="298.77" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="11.55" font-weight="400" text-anchor="start">Product designer focused on making complex workflows clear.</text>
+<text x="906.495" y="318.405" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="11.55" font-weight="400" text-anchor="start">Works across research, prototyping and accessible design.</text>
+<text x="906.495" y="361.14" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="13.86" font-weight="700" text-anchor="start">Experience</text>
+<rect x="906.495" y="368.07" width="395.01" height="1" rx="0" fill="#D9E2DB"/>
+<text x="906.495" y="387.70500000000004" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="11.55" font-weight="600" text-anchor="start">Northline Systems  ·  Senior Product Designer</text>
+<text x="906.495" y="407.34000000000003" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="11.55" font-weight="400" text-anchor="start">Portland, OR   |   Apr 2022 – Present</text>
+<text x="906.495" y="426.975" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="11.55" font-weight="400" text-anchor="start">• Simplified account setup across three product teams.</text>
+<text x="906.495" y="446.61" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="11.55" font-weight="400" text-anchor="start">• Led research and prototyping for a new reporting flow.</text>
+<text x="906.495" y="466.245" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="11.55" font-weight="600" text-anchor="start">Harbor Works  ·  Product Designer</text>
+<text x="906.495" y="485.88" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="11.55" font-weight="400" text-anchor="start">Jan 2019 – Mar 2022</text>
+<text x="906.495" y="505.515" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="11.55" font-weight="400" text-anchor="start">• Designed self-service tools for operations teams.</text>
+<text x="906.495" y="548.25" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="13.86" font-weight="700" text-anchor="start">Education</text>
+<rect x="906.495" y="555.1800000000001" width="395.01" height="1" rx="0" fill="#D9E2DB"/>
+<text x="906.495" y="574.815" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="11.55" font-weight="400" text-anchor="start">BFA, Interaction Design  ·  Lakeview College</text>
+<text x="906.495" y="617.55" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="13.86" font-weight="700" text-anchor="start">Skills</text>
+<rect x="906.495" y="624.48" width="395.01" height="1" rx="0" fill="#D9E2DB"/>
+<text x="906.495" y="644.115" fill="#25332B" font-family="Source Sans 3, sans-serif" font-size="11.55" font-weight="400" text-anchor="start">User research, interaction design, design systems, accessibility</text>
+<rect x="786" y="821" width="636" height="1" rx="0" fill="#D9E2DB"/>
+<text x="794" y="849" fill="#51635A" font-family="Inter, sans-serif" font-size="13" font-weight="400" text-anchor="start">Classic Professional   ·   A4</text>
+<text x="1411" y="849" fill="#235442" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="end">Preview up to date</text>
+<text x="242" y="172" fill="#192921" font-family="Inter, sans-serif" font-size="29" font-weight="700" text-anchor="start">Experience</text>
+<text x="242" y="199" fill="#51635A" font-family="Inter, sans-serif" font-size="14" font-weight="400" text-anchor="start">Add roles and describe your impact.</text>
+<rect x="242" y="222" width="504" height="533" rx="12" fill="#FBFCFA" stroke="#D9E2DB"/>
+<text x="262" y="254" fill="#192921" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="start">Senior Product Designer</text>
+<rect x="674" y="235" width="50" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="699.0" y="258" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">⋯</text>
+<rect x="242" y="271" width="504" height="1" rx="0" fill="#D9E2DB"/>
+<text x="262" y="302" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="start">Job title</text>
+<rect x="262" y="312" width="222" height="38" rx="7" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="273" y="336" fill="#192921" font-family="Inter, sans-serif" font-size="14" font-weight="400" text-anchor="start">Senior Product Designer</text>
+<text x="502" y="302" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="start">Company</text>
+<rect x="502" y="312" width="222" height="38" rx="7" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="513" y="336" fill="#192921" font-family="Inter, sans-serif" font-size="14" font-weight="400" text-anchor="start">Northline Systems</text>
+<text x="262" y="377" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="start">Start date</text>
+<rect x="262" y="387" width="222" height="38" rx="7" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="273" y="411" fill="#192921" font-family="Inter, sans-serif" font-size="14" font-weight="400" text-anchor="start">April 2022</text>
+<text x="502" y="377" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="start">End date</text>
+<rect x="502" y="387" width="222" height="38" rx="7" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="513" y="411" fill="#192921" font-family="Inter, sans-serif" font-size="14" font-weight="400" text-anchor="start">Present</text>
+<text x="262" y="452" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="start">Location</text>
+<rect x="262" y="462" width="462" height="38" rx="7" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="273" y="486" fill="#192921" font-family="Inter, sans-serif" font-size="14" font-weight="400" text-anchor="start">Portland, OR</text>
+<text x="262" y="538" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="start">Highlights</text>
+<rect x="262" y="551" width="462" height="177" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="277" y="577" fill="#235442" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="start">B     I     Link     • List</text>
+<text x="708" y="577" fill="#51635A" font-family="Inter, sans-serif" font-size="12" font-weight="500" text-anchor="end">Markdown</text>
+<rect x="262" y="589" width="462" height="1" rx="0" fill="#D9E2DB"/>
+<text x="277" y="620" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="400" text-anchor="start">- Simplified account setup across three product teams.</text>
+<text x="277" y="645" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="400" text-anchor="start">- Led research and prototyping for a new reporting flow.</text>
+<rect x="242" y="770" width="504" height="52" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="262" y="801" fill="#192921" font-family="Inter, sans-serif" font-size="14" font-weight="600" text-anchor="start">Product Designer  ·  Harbor Works</text>
+<text x="719" y="801" fill="#51635A" font-family="Inter, sans-serif" font-size="16" font-weight="500" text-anchor="end">⌄</text>
+<rect x="242" y="839" width="118" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>
+<text x="301.0" y="862" fill="#192921" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="middle">+ Add role</text>
+</svg>
