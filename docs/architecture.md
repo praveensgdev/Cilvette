@@ -31,3 +31,7 @@ The source and packaged Compose files use the same non-root app, read-only files
 ## Phase 6 reconstruction
 
 POST /api/reconstruct accepts raw PDF bytes and a bundled fallback family. The bounded job returns a base64 WeasyPrint PDF, family mappings, bundled choices, link targets and review warnings. PDF.js renders both files and the browser exports the same reconstructed bytes. No database or resume schema change is needed. See [ADR 0006](decisions/0006-reconstruction.md).
+
+## Section-specific formatting
+
+The content editor maps academic labels onto the existing entry fields with an optional grade. The three templates share education and skills macros in sections.j2. Education layout and skills alignment are section presentation settings, so switching templates keeps content intact. Skills pipe rows use the existing safe inline Markdown renderer for each cell. See [section formats](formats.md#education-and-skills).

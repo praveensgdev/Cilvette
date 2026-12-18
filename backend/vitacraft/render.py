@@ -1,5 +1,6 @@
 import argparse
 import json
+import re
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
@@ -28,6 +29,7 @@ class Entry(Model):
     company: str = ""
     location: str = ""
     dates: str = ""
+    grade: str = ""
     description: str = ""
     highlights: list[str] = Field(default_factory=list, max_length=60)
 
@@ -80,6 +82,33 @@ def safe_url(url):
 markdown.validateLink = safe_url
 env = Environment(loader=FileSystemLoader(ROOT), autoescape=True, undefined=StrictUndefined)
 env.filters["md"] = lambda source: Markup(markdown.renderInline(source))
+
+
+def skill_blocks(text):
+    """Recognize two-column pipe rows, leaving other text as inline Markdown."""
+    blocks = []
+    for line in text.splitlines():
+        row = line.strip()
+        cells = re.split(r"(?<!\\)\|", row[1:-1]) if row.startswith("|") and row.endswith("|") else []
+        if len(cells) != 2:
+            if blocks and "plain" in blocks[-1]:
+                blocks[-1]["plain"] += "\n" + line
+            else:
+                blocks.append({"plain": line})
+            continue
+        if not blocks or "rows" not in blocks[-1]:
+            blocks.append({"rows": [], "align": "left"})
+        block = blocks[-1]
+        left, right = (cell.strip() for cell in cells)
+        if len(block["rows"]) == 1 and all(re.fullmatch(r":?-{3,}:?", c) for c in (left, right)):
+            block["align"] = "right" if right.endswith(":") else "left"
+            block["header"] = block["rows"].pop()
+        else:
+            block["rows"].append((left, right))
+    return blocks
+
+
+env.filters["skill_blocks"] = skill_blocks
 
 
 def deny_fetch(url, **kwargs):

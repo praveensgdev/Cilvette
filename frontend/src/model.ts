@@ -2,6 +2,7 @@ export type Entry = {
   id: string;
   title: string;
   dates: string;
+  grade?: string;
   company: string;
   location: string;
   description: string;
@@ -20,6 +21,8 @@ export type Overrides = {
   roles: Record<string, Values>;
   color?: string;
   body?: number;
+  educationLayout?: string;
+  skillAlign?: string;
 };
 export type Design = {
   template: string;

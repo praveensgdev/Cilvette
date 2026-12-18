@@ -101,6 +101,11 @@ class Style(Model):
     roles: dict[Role, TypeStyle] = {}
 
 
+class SectionStyle(Style):
+    educationLayout: Literal["inline", "stacked", "institution"] | None = None
+    skillAlign: Literal["left", "right"] | None = None
+
+
 class Layout(Style):
     leading: float | None = Field(None, ge=1, le=2)
     margin: float | None = Field(None, ge=8, le=35)
@@ -127,7 +132,7 @@ class Presentation(Model):
     font: str = "Liberation Sans"
     fallback: str = "Liberation Sans"
     overrides: Layout = Layout()
-    sections: dict[str, Style] = {}
+    sections: dict[str, SectionStyle] = {}
     css: str = Field("", max_length=1200)
 
     def families(self):

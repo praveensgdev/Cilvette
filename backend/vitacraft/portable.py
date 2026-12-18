@@ -129,7 +129,7 @@ def markdown_text(doc):
             title = " · ".join(filter(None, [entry.title, entry.company]))
             if title:
                 lines.append("### " + title)
-            lines.extend([" · ".join(filter(None, [entry.dates, entry.location])), entry.description,
+            lines.extend([" · ".join(filter(None, [entry.dates, entry.location, entry.grade])), entry.description,
                           "\n".join("- " + text for text in entry.highlights)])
     return "\n\n".join(line for line in lines if line) + "\n"
 
@@ -192,10 +192,12 @@ def from_json_resume(raw, warnings):
             url = item.get("url")
             if url and safe_url(url):
                 url = f"[{url}]({url})"
-            description = joined(*(item.get(k) for k in ("summary","description","reference","fluency","score")),
+            description = joined(*(item.get(k) for k in ("summary","description","reference","fluency")),
+                                 item.get("score") if key != "education" else "",
                                  ", ".join(item.get("keywords", [])), ", ".join(item.get("roles", [])), url)
             block.entries.append(Entry(id=uuid4().hex, title=label, company=company, dates=dates or item.get("date",""),
                                       location=location(item.get("location")), description=description,
+                                      grade=item.get("score", "") if key == "education" else "",
                                       highlights=item.get("highlights", []) + item.get("courses", [])))
         doc.content.sections.append(block)
     for key in raw.keys() - set(groups) - {"basics", "$schema"}:

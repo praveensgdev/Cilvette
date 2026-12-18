@@ -1,0 +1,35 @@
+{% macro skills(text, style) %}
+  {% for block in text | skill_blocks %}
+    {% if block.plain is defined %}
+      <p style="white-space: pre-line">{{ block.plain | md }}</p>
+    {% else %}
+      <table class="skills" style="text-align: {{ style.get('skillAlign') or block.align }}">
+        {% if block.get('header') and (block.header[0] or block.header[1]) %}
+          <thead><tr><th>{{ block.header[0] | md }}</th><th>{{ block.header[1] | md }}</th></tr></thead>
+        {% endif %}
+        <tbody>
+        {% for label, value in block.rows %}
+          <tr><th scope="row">{{ label | md }}</th><td>{{ value | md }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  {% endfor %}
+{% endmacro %}
+
+{% macro education(entry, layout) %}
+<div class="academic {{ layout }}">
+  <div>
+    {% if layout == 'institution' %}
+      {% if entry.company or entry.location %}<h3 class="school"><span class="company">{{ entry.company }}</span>{% if entry.location %}<span class="location">{{ ', ' if entry.company }}{{ entry.location }}</span>{% endif %}</h3>{% endif %}
+      {{ entry.title }}
+    {% else %}
+      {% if entry.title %}<h3>{{ entry.title }}</h3>{% endif %}
+      {% if layout == 'stacked' and entry.title and (entry.company or entry.location or entry.grade) %}<br>{% elif entry.title and (entry.company or entry.location) %} — {% endif %}
+      {% if entry.company %}<span class="company">{{ entry.company }}</span>{% endif %}{% if entry.location %}<span class="location">{{ ', ' if entry.company }}{{ entry.location }}</span>{% endif %}
+    {% endif %}
+    {% if entry.grade %}{{ ' · ' if (entry.title if layout == 'institution' else entry.company or entry.location or (entry.title and layout == 'inline')) }}{{ entry.grade }}{% endif %}
+  </div>
+  {% if entry.dates %}<div class="date{% if entry.dates | length <= 4 %} year{% endif %}">{{ entry.dates }}</div>{% endif %}
+</div>
+{% endmacro %}

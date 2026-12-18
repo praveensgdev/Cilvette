@@ -60,3 +60,26 @@ Choose **Reconstruct PDF** on the dashboard and select a text PDF. The original 
 Use unrotated Latin-script PDFs up to 5 MB, 1–10 pages, 40,000 characters total and readable text on every page. Each page dimension must be 144–1440 pt. Very dense pages, unusual origins, rotated text and sizes outside 3–96 pt may be rejected. Scans need OCR separately.
 
 Expect approximations in spacing, font identity, decoration, color, glyphs and reading order. Fixed positions can cause overlap with wider replacements. Photos, backgrounds, complex paths, forms and internal navigation are omitted. Review links before sharing. A PDF with hidden or covered text may expose it in the reconstruction. Never rely on this tool for redaction.
+
+## Education and skills
+
+Set the section type in the content editor independently of the printed heading. Education uses the existing title, company, location and dates fields for degree, institution, location and graduation year or range. The optional grade field holds free text such as GPA or honors. JSON Resume education scores map to grade. Section notes print above the entries. Check for repeated imported text before keeping both.
+
+The default layout preserves existing entries. For a year on the right, choose a single line with degree first, degree above college, or college above degree. Longer content may wrap. The presentation section stores educationLayout as inline, stacked or institution.
+
+Skills supports headerless two-column rows with outer pipes. Use one row per line.
+
+```md
+| Languages | Python, SQL |
+| Frameworks | Django, FastAPI |
+```
+
+The first column is bold. Inline Markdown works in either cell. Escape a literal pipe with a backslash. To add a heading and right-align the values, use this form.
+
+```md
+| Category | Skills |
+| --- | ---: |
+| Languages | Python, SQL |
+```
+
+Skills column alignment overrides Markdown when explicitly set to left or right. The setting is stored as skillAlign in presentation.sections. Use native JSON or YAML for full fidelity. Plain Markdown carries the rows but omits design overrides.

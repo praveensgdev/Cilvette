@@ -36,3 +36,4 @@
 !backend/vitacraft/templates/*/thumbnail.png
 !frontend/notices.mjs
 !THIRD_PARTY_NOTICES.md
+!backend/vitacraft/templates/sections.j2

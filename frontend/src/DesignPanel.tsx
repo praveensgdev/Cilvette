@@ -27,7 +27,7 @@ const roles: Options = {
   heading: "Section headings",
   entry: "Entry titles",
   date: "Dates",
-  company: "Company",
+  company: "Company or college",
   location: "Location",
   text: "Body text",
 };

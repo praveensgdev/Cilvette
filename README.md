@@ -6,6 +6,8 @@ Run `docker compose up -d --build`, then open [VitaCraft](http://localhost:8080)
 
 Choose **New resume** or **Import resume**. Edit the resume name in the header and use the sections to add content. Drag sections or use their arrow buttons. In narrow windows switch between editing and PDF preview. **Export PDF** downloads the current preview after autosave and rendering finish.
 
+Use **Add degree** in Education and select a layout to place years on the right. In Skills, use **Add skill row** for a two-column list. See [education and skills formatting](docs/formats.md#education-and-skills).
+
 Open **Design** to choose Classic Professional, Technical or Modern Minimal. Adjust paper, density, typography, spacing, bullets and dividers. Under Typography, use **Apply to** to target a section. The reset arrows restore inherited settings. **Reset all** restores the initial design and paper size.
 
 Use **Reusable presets** to save a design locally and apply it to another resume. Fonts accepts static Latin TTF and OTF files up to 5 MB per face. Back up the whole data volume to retain uploaded faces and presets together with resumes.

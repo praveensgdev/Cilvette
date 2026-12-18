@@ -414,6 +414,28 @@ function Editor({
   const { basics, sections } = doc.content;
   const index = sections.findIndex((item) => item.id === active);
   const selected = sections[index];
+  const education = selected?.kind === "education";
+  const skills = selected?.kind === "skills";
+  const option = education ? "educationLayout" : "skillAlign";
+  const fields = education
+    ? {
+        title: "Degree or qualification",
+        company: "College or university",
+        location: "Location",
+        dates: "Graduation year or dates",
+        grade: "Grade or honors (optional)",
+        description: "Additional details",
+      }
+    : {
+        title: selected?.kind === "work" ? "Job title" : "Title",
+        company: "Company or organization",
+        dates: "Dates",
+        location: "Location",
+        description: "Description",
+        ...(selected?.entries.some((entry) => entry.grade)
+          ? { grade: "Grade or honors" }
+          : {}),
+      };
   function exportPdf() {
     if (ready?.doc !== doc) return;
     download(ready.blob, (doc.name || "resume") + ".pdf");
@@ -696,27 +718,25 @@ function Editor({
                     <Trash2 />
                   </button>
                 </div>
-                {review && (
-                  <label>
-                    Map section to
-                    <select
-                      className="block w-full"
-                      value={selected.kind}
-                      onChange={(e) =>
-                        edit(
-                          (d) =>
-                            (d.content.sections[index].kind = e.target.value),
-                        )
-                      }
-                    >
-                      {Object.entries(kinds).map(([key, title]) => (
-                        <option key={key} value={key}>
-                          {title}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                )}
+                <label>
+                  {review ? "Map section to" : "Section type"}
+                  <select
+                    className="block w-full"
+                    value={selected.kind}
+                    onChange={(e) =>
+                      edit(
+                        (d) =>
+                          (d.content.sections[index].kind = e.target.value),
+                      )
+                    }
+                  >
+                    {Object.entries(kinds).map(([key, title]) => (
+                      <option key={key} value={key}>
+                        {title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
                 <label>
                   Section heading
                   <input
@@ -730,14 +750,20 @@ function Editor({
                   />
                 </label>
                 <label>
-                  Section text
+                  {education
+                    ? "Education notes (optional)"
+                    : skills
+                      ? "Skills · Markdown"
+                      : "Section text"}
                   <textarea
                     rows={
-                      selected.kind === "custom"
-                        ? 12
-                        : selected.kind === "summary"
-                          ? 6
-                          : 2
+                      skills
+                        ? 7
+                        : selected.kind === "custom"
+                          ? 12
+                          : selected.kind === "summary"
+                            ? 6
+                            : 2
                     }
                     value={selected.text}
                     onChange={(e) =>
@@ -748,120 +774,193 @@ function Editor({
                     }
                   />
                 </label>
+                {(education || skills) && (
+                  <label>
+                    {education ? "Education layout" : "Skills column alignment"}
+                    <select
+                      className="block w-full"
+                      value={
+                        doc.presentation.sections[selected.id]?.[option] ?? ""
+                      }
+                      onChange={(e) =>
+                        edit((d) => {
+                          const style = (d.presentation.sections[
+                            selected.id
+                          ] ??= { roles: {} });
+                          if (e.target.value) style[option] = e.target.value;
+                          else delete style[option];
+                        })
+                      }
+                    >
+                      {education ? (
+                        <>
+                          <option value="">Template default</option>
+                          <option value="inline">
+                            Degree — college, location · year on right
+                          </option>
+                          <option value="stacked">
+                            Degree above college · year on right
+                          </option>
+                          <option value="institution">
+                            College above degree · year on right
+                          </option>
+                        </>
+                      ) : (
+                        <>
+                          <option value="">From Markdown (default left)</option>
+                          <option value="left">Left</option>
+                          <option value="right">Right</option>
+                        </>
+                      )}
+                    </select>
+                  </label>
+                )}
+                {education && (
+                  <p>
+                    Use one degree per entry. Notes print above the entries, so
+                    remove any repeated text after checking your preview.
+                  </p>
+                )}
+                {skills && (
+                  <p>
+                    Use one row per line, for example{" "}
+                    <code>| Languages | Python, SQL |</code>. The first column
+                    is bold.
+                  </p>
+                )}
                 <p>
                   Markdown supports **bold**, *italic* and
                   [links](https://example.com).
                 </p>
-                {selected.entries.map((entry, j) => (
-                  <fieldset key={entry.id}>
-                    <div className="flex items-center">
-                      <strong className="mr-auto">
-                        {entry.title || "New entry"}
-                      </strong>
-                      <button
-                        title="Move up"
-                        disabled={!j}
-                        onClick={() =>
-                          edit((d) =>
-                            move(d.content.sections[index].entries, j, j - 1),
-                          )
-                        }
-                      >
-                        <ChevronUp />
-                      </button>
-                      <button
-                        title="Move down"
-                        disabled={j === selected.entries.length - 1}
-                        onClick={() =>
-                          edit((d) =>
-                            move(d.content.sections[index].entries, j, j + 1),
-                          )
-                        }
-                      >
-                        <ChevronDown />
-                      </button>
-                      <button
-                        title="Remove entry"
-                        onClick={() => {
-                          if (confirm("Remove entry?"))
+                {skills && selected.entries.length > 0 && (
+                  <p>
+                    Previously saved entries still appear in the PDF. Change the
+                    section type to edit them.
+                  </p>
+                )}
+                {!skills &&
+                  selected.entries.map((entry, j) => (
+                    <fieldset key={entry.id}>
+                      <div className="flex items-center">
+                        <strong className="mr-auto">
+                          {entry.title ||
+                            (education ? "New degree" : "New entry")}
+                        </strong>
+                        <button
+                          title="Move up"
+                          disabled={!j}
+                          onClick={() =>
                             edit((d) =>
-                              d.content.sections[index].entries.splice(j, 1),
-                            );
-                        }}
-                      >
-                        <Trash2 />
-                      </button>
-                    </div>
-                    {(
-                      [
-                        "title",
-                        "company",
-                        "dates",
-                        "location",
-                        "description",
-                      ] as const
-                    ).map((key, i) => (
-                      <label key={key}>
-                        {
-                          [
-                            selected.kind === "work" ? "Job title" : "Title",
-                            "Company or organization",
-                            "Dates",
-                            "Location",
-                            "Description",
-                          ][i]
-                        }
+                              move(d.content.sections[index].entries, j, j - 1),
+                            )
+                          }
+                        >
+                          <ChevronUp />
+                        </button>
+                        <button
+                          title="Move down"
+                          disabled={j === selected.entries.length - 1}
+                          onClick={() =>
+                            edit((d) =>
+                              move(d.content.sections[index].entries, j, j + 1),
+                            )
+                          }
+                        >
+                          <ChevronDown />
+                        </button>
+                        <button
+                          title="Remove entry"
+                          onClick={() => {
+                            if (confirm("Remove entry?"))
+                              edit((d) =>
+                                d.content.sections[index].entries.splice(j, 1),
+                              );
+                          }}
+                        >
+                          <Trash2 />
+                        </button>
+                      </div>
+                      {(Object.keys(fields) as Array<keyof typeof fields>).map(
+                        (key) => (
+                          <label key={key}>
+                            {fields[key]}
+                            <textarea
+                              rows={key === "description" ? 3 : 1}
+                              placeholder={
+                                key === "grade"
+                                  ? "e.g. CGPA 9.1/10 or First Class Honors"
+                                  : undefined
+                              }
+                              value={entry[key] ?? ""}
+                              onChange={(e) =>
+                                edit(
+                                  (d) =>
+                                    (d.content.sections[index].entries[j][key] =
+                                      e.target.value),
+                                )
+                              }
+                            />
+                          </label>
+                        ),
+                      )}
+                      <label>
+                        {education ? "Coursework or awards" : "Highlights"} ·
+                        one bullet per line
                         <textarea
-                          rows={key === "description" ? 3 : 1}
-                          value={entry[key]}
+                          rows={education ? 2 : 4}
+                          value={entry.highlights.join("\n")}
                           onChange={(e) =>
                             edit(
                               (d) =>
-                                (d.content.sections[index].entries[j][key] =
-                                  e.target.value),
+                                (d.content.sections[index].entries[
+                                  j
+                                ].highlights = e.target.value
+                                  ? e.target.value.split("\n")
+                                  : []),
                             )
                           }
                         />
                       </label>
-                    ))}
-                    <label>
-                      Highlights · one bullet per line
-                      <textarea
-                        rows={4}
-                        value={entry.highlights.join("\n")}
-                        onChange={(e) =>
-                          edit(
-                            (d) =>
-                              (d.content.sections[index].entries[j].highlights =
-                                e.target.value
-                                  ? e.target.value.split("\n")
-                                  : []),
-                          )
-                        }
-                      />
-                    </label>
-                  </fieldset>
-                ))}
-                <button
-                  className="outline"
-                  disabled={selected.entries.length >= 50}
-                  onClick={() =>
-                    edit((d) =>
-                      d.content.sections[index].entries.push({
-                        id: uid(),
-                        title: "",
-                        dates: "",
-                        company: "",
-                        location: "",
-                        description: "",
-                        highlights: [],
-                      }),
-                    )
-                  }
-                >
-                  <Plus />
-                  Add entry
-                </button>
+                    </fieldset>
+                  ))}
+                {skills ? (
+                  <button
+                    className="outline"
+                    onClick={() =>
+                      edit((d) => {
+                        const block = d.content.sections[index];
+                        block.text +=
+                          (block.text && !block.text.endsWith("\n")
+                            ? "\n"
+                            : "") + "| Category | Skills |";
+                      })
+                    }
+                  >
+                    <Plus />
+                    Add skill row
+                  </button>
+                ) : (
+                  <button
+                    className="outline"
+                    disabled={selected.entries.length >= 50}
+                    onClick={() =>
+                      edit((d) =>
+                        d.content.sections[index].entries.push({
+                          id: uid(),
+                          title: "",
+                          dates: "",
+                          company: "",
+                          location: "",
+                          description: "",
+                          highlights: [],
+                        }),
+                      )
+                    }
+                  >
+                    <Plus />
+                    {education ? "Add degree" : "Add entry"}
+                  </button>
+                )}
               </>
             )}
           </div>
