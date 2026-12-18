@@ -23,3 +23,7 @@ The editor stores per-resume settings with the same revision as content. Named p
 ## Phase 4 portability
 
 POST /api/import/{kind} accepts a raw file, dispatches the selected adapter in the bounded job process and returns an uncommitted v1 document, warning list and review source. The frontend keeps these in memory, disables autosave and reuses the structured editor, Design panel and preview. Confirmation uses the same UUID across retries and the existing revision-zero creation contract. POST /api/export/{kind} serializes a validated snapshot directly. See [interchange formats](formats.md) and [ADR 0004](decisions/0004-portability.md).
+
+## Phase 5 deployment
+
+The source and packaged Compose files use the same non-root app, read-only filesystem, loopback binding, memory and process limits and writable temporary filesystem. GET /api/health checks both database tables without returning personal data. The first connection establishes database version 1 separately from document versions. See [ADR 0005](decisions/0005-distribution.md) and [operations](operations.md).

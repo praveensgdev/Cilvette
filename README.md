@@ -1,6 +1,6 @@
 # VitaCraft
 
-Local-first resume editor with SQLite autosave, three templates and WeasyPrint. Phase 4 is ready for review. New resumes use Liberation Sans, Standard density and A4.
+Local-first resume editor with SQLite autosave, three templates and WeasyPrint. Phase 5 distribution candidate 0.1.0-rc.1 is ready for local review. New resumes use Liberation Sans, Standard density and A4.
 
 Run `docker compose up -d --build`, then open [VitaCraft](http://localhost:8080). The first build requires network access. After installation the editor works offline. Compose stores documents in the vitacraft-data named volume. Stop with `docker compose down` to retain it.
 
@@ -11,6 +11,10 @@ Open **Design** to choose Classic Professional, Technical or Modern Minimal. Adj
 Use **Reusable presets** to save a design locally and apply it to another resume. Fonts accepts static Latin TTF and OTF files up to 5 MB per face. Back up the whole data volume to retain uploaded faces and presets together with resumes.
 
 Import VitaCraft JSON or YAML, JSON Resume, simple Markdown or text-based PDFs. Review and correct the draft before saving. Choose **Export file** for editable JSON, YAML or visible Markdown content. See [formats and mapping limits](docs/formats.md).
+
+## Installation and recovery
+
+See [operations](docs/operations.md) for offline installation, backups, restores, upgrades and rollback. Use the [prebuilt Compose file](distribution/compose.yaml) with an authorized image. No registry release is published. Read [third-party notices](THIRD_PARTY_NOTICES.md) and [release checks](docs/testing.md) before sharing.
 
 ## Development
 

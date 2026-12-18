@@ -39,3 +39,24 @@ In a fresh resume, check Classic Professional, Standard, Liberation Sans and A4.
 ## Phase 4 checks
 
 The portability suite exercises native document round trips including Unicode and hidden styling, invalid versions, unsafe YAML, malformed files, missing font references, JSON Resume mapping, Markdown visibility, and single-column, two-column, multipage and image-free blank PDFs. It also confirms that review writes no resume and that repeating the initial save with identical data creates a single record. Use the [format guide](formats.md) to exercise the source comparison, cancellation and corrections in the UI.
+
+## Phase 5 release checks
+
+Run from the repository root on a clean Docker engine.
+
+```sh
+docker compose build
+docker compose run --rm -e VITACRAFT_DATA=/tmp/check app python -m unittest discover -s tests -v
+sh tests/deployment/smoke.sh
+python3 distribution/package.py
+```
+
+The maintainer scripts need Python 3.11+ and a POSIX shell. The smoke test creates isolated containers and volumes with unique names and removes them on exit. It disables networking, uploads an installed test face, stores a preset and imported document, recreates the container, backs up, restores and verifies selectable PDF text. Packaging writes a fresh directory under output and refuses to overwrite a prior build. Verify its checksums and follow [operations](operations.md) on a separate host. Run the manual distribution workflow for native Linux runners where available. It does not upload or publish anything.
+
+| Platform | Local results for 0.1.0-rc.1 |
+| --- | --- |
+| macOS ARM64, OrbStack, Linux ARM64 | 25 passed including visual baseline. Offline recovery and packaged image save/load, Compose health and bind-mounted recovery passed on an alternate loopback port. |
+| Same host, emulated Linux AMD64 | 24 passed, ARM64 pixel baseline skipped. Offline recovery passed. Standalone tests without Compose tmpfs reported Fontconfig cache warnings. |
+| Native AMD64, Linux host, Windows Docker Desktop, hosted CI | Pending. Repeat clean installation, restart, upgrade on a copy, restore, preview and PDF export on each. |
+
+Before sharing, review the packaged notices, native and transitive source obligations and security advisories for each architecture. Obtain owner authorization for recipients and terms. A future registry release should use Buildx for linux/amd64 and linux/arm64, verify clean pulls on both architectures and record the multi-platform digest in the delivered configuration. Registry verification is pending.

@@ -1,7 +1,7 @@
 services:
   app:
     build: .
-    image: vitacraft:phase4
+    image: vitacraft:0.1.0-rc.1
     ports: ["127.0.0.1:8080:8080"]
     read_only: true
     tmpfs:
@@ -15,3 +15,4 @@ services:
       - vitacraft-data:/data
 volumes:
   vitacraft-data:
+    name: ${VITACRAFT_VOLUME:-${COMPOSE_PROJECT_NAME}_vitacraft-data}
