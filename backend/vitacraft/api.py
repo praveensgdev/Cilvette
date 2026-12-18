@@ -1,3 +1,7 @@
+import hashlib
+from pydantic import Field
+from fastapi.responses import FileResponse
+from .design import ROOT, TEMPLATES, Model, Paper, Presentation, catalog, font_root
 import asyncio
 import json
 import os
@@ -30,6 +34,7 @@ def database():
             connection.execute("""CREATE TABLE IF NOT EXISTS resumes (
                 id TEXT PRIMARY KEY, document TEXT NOT NULL, revision INTEGER NOT NULL,
                 updated TEXT NOT NULL)""")
+            connection.execute("CREATE TABLE IF NOT EXISTS presets (name TEXT PRIMARY KEY, body TEXT NOT NULL)")
             yield connection
     finally:
         connection.close()
@@ -43,7 +48,7 @@ async def guard(request: Request, call_next):
             return Response(status_code=403)
         if request.headers.get("x-vitacraft") != "1":
             return Response(status_code=403)
-        limit = 5000000 if request.url.path == "/api/extract" else 256000
+        limit = 5000000 if request.url.path in ("/api/extract", "/api/fonts") else 256000
         size = request.headers.get("content-length", "0" if request.method == "DELETE" else "")
         if not size.isdecimal() or len(size) > 9 or int(size) > limit:
             return JSONResponse({"detail": "File or document exceeds the size limit."}, 413)
@@ -79,7 +84,7 @@ def read(key: UUID):
         row = db.execute("SELECT * FROM resumes WHERE id=?", (str(key),)).fetchone()
         if not row:
             raise HTTPException(404, "Resume no longer exists.")
-        return {"revision": row["revision"], "document": json.loads(row["document"])}
+        return {"revision": row["revision"], "document": Resume.model_validate_json(row["document"]).model_dump(exclude_none=True)}
 
 
 @app.put("/api/resumes/{key}")
@@ -126,6 +131,8 @@ async def run_job(mode, data):
             if process.returncode is None:
                 process.kill()
                 await process.wait()
+        if process.returncode and mode == "font":
+            raise HTTPException(422, "Use a static, embeddable Latin TTF or OTF face.")
         if process.returncode:
             raise HTTPException(422, "Use a readable text PDF of 1–10 pages, up to 40,000 characters."
                                 if mode == "extract" else "Could not render this resume.")
@@ -142,6 +149,55 @@ async def preview(document: Resume):
 @app.post("/api/extract")
 async def extract(request: Request):
     return {"text": (await run_job("extract", await request.body())).decode()}
+
+
+class Preset(Model):
+    name: str = Field(min_length=1, max_length=80)
+    presentation: Presentation
+    pdf: Paper
+
+
+@app.get("/api/design")
+def design_catalog():
+    with database() as db:
+        presets = [json.loads(row["body"]) for row in db.execute("SELECT body FROM presets ORDER BY name")]
+    return {"templates": list(TEMPLATES.values()), "fonts": catalog(), "presets": presets}
+
+
+@app.get("/api/templates/{key}/thumbnail")
+def thumbnail(key: str):
+    if key not in TEMPLATES:
+        raise HTTPException(404)
+    return FileResponse(ROOT / key / "thumbnail.png")
+
+
+@app.post("/api/validate-design")
+def validate_design(design: Presentation):
+    return {"valid": True}
+
+
+@app.post("/api/presets")
+def save_preset(preset: Preset):
+    with database() as db:
+        try:
+            db.execute("INSERT INTO presets VALUES (?,?)", (preset.name, preset.model_dump_json(exclude_none=True)))
+        except sqlite3.IntegrityError:
+            raise HTTPException(409, "Choose another preset name.")
+
+
+@app.post("/api/fonts")
+async def upload_font(request: Request):
+    data = await request.body()
+    metadata = await run_job("font", data)
+    key = "vc-" + hashlib.sha256(data).hexdigest()
+    directory = font_root()
+    directory.mkdir(parents=True, exist_ok=True)
+    # Publish the catalog record last so readers never observe a partial face.
+    for suffix, payload in ((".font", data), (".json", metadata)):
+        staged = directory / (key + ".tmp")
+        staged.write_bytes(payload)
+        staged.replace(directory / (key + suffix))
+    return {"id": key}
 
 
 if Path("static").exists():

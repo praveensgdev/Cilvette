@@ -29,3 +29,9 @@ The extraction command reads the synthetic control and long PDFs and writes JSON
 ## License evidence
 
 See the [dependency review](research.md) for direct packages. fontTools 4.69.1 is MIT. The font [version and checksum manifest](../fonts/manifest.json) covers packaged files including bundled Debian faces. Inter and Source Sans 3 come from Google Fonts with their OFL texts in fonts. Debian fonts-liberation and fonts-crosextra-carlito retain copyright files in /usr/share/doc in the image. The font licenses are OFL 1.1. Debian packaging terms are separate. Include all runtime notices and audit the full image before distribution.
+
+## Phase 3 checks
+
+The Docker suite includes all 18 combinations of three templates, three densities and two page sizes. It checks content preservation, distinct page images, CSS rejection, role precedence, preset persistence and conflict handling, and a private test upload using an installed OFL monospace font. The latter checks both the internal font ID and equal advance widths. Classic keeps the original ARM64 pixel comparison. Technical and Modern Minimal await owner visual approval.
+
+In a fresh resume, check Classic Professional, Standard, Liberation Sans and A4. Switch to Modern Minimal, Spacious, Inter and Letter. Reopen and verify those choices. For presets with repeated custom sections verify destination order. Use the reset arrow on a section heading and confirm its global style returns.

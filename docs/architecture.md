@@ -13,3 +13,9 @@ The React app uses Vite, Tailwind and a Radix dialog primitive for import review
 Autosave runs after 500 ms idle and serializes pending changes. Preview requests start after 450 ms idle, abort superseded fetches and cancel obsolete PDF.js paints. Each accepted blob is tied to its source draft. Export is disabled while the draft is dirty or its preview is pending. The viewer paints pages to canvas. Selectable text and hyperlinks are in the exported PDF.
 
 The pinned frontend graph is in frontend/pnpm-lock.yaml. React, Vite, Tailwind and Radix use MIT licenses, Lucide uses ISC with inherited icon notices, and PDF.js and TypeScript use Apache-2.0. FastAPI and HTTPX use MIT, Uvicorn uses BSD-3-Clause. Retain full upstream notices in the release audit.
+
+## Phase 3 design system
+
+The [template contract](template-spec.md) defines package discovery and rendering. GET /api/design supplies template metadata, registered fonts and named presets. Existing schema v1 documents receive missing defaults on read. Optional company and location fields let authors style these independently. Legacy combined titles and dates stay intact.
+
+The editor stores per-resume settings with the same revision as content. Named presets store presentation and paper settings in SQLite. Uploads pass through the bounded job process and are stored by digest under /data/fonts. The renderer verifies the digest and serves only the faces selected for that job through an internal URL mapping. See [ADR 0003](decisions/0003-design.md).

@@ -168,7 +168,11 @@ export function Preview({
       </div>
       <div className="paper" ref={area} aria-label="PDF page" />
       <footer>
-        Classic Professional · A4{" "}
+        {doc.presentation.template
+          .split("-")
+          .map((word) => word[0].toUpperCase() + word.slice(1))
+          .join(" ")}{" "}
+        · {doc.pdf.pageSize}{" "}
         <span role="status">
           {status || "Preview up to date"}{" "}
           {status && !status.endsWith("…") && (

@@ -5,10 +5,10 @@
 !backend/vitacraft/
 !backend/vitacraft/*.py
 !backend/vitacraft/templates/
-!backend/vitacraft/templates/classic-professional/
-!backend/vitacraft/templates/classic-professional/*.json
-!backend/vitacraft/templates/classic-professional/*.css
-!backend/vitacraft/templates/classic-professional/*.j2
+!backend/vitacraft/templates/*/
+!backend/vitacraft/templates/*/*.json
+!backend/vitacraft/templates/*/*.css
+!backend/vitacraft/templates/*/*.j2
 !backend/tests/
 !backend/tests/*.py
 !backend/tests/fixtures/
@@ -31,3 +31,6 @@
 !frontend/src/*.ts
 !frontend/src/*.tsx
 !frontend/src/*.css
+!backend/vitacraft/templates/base.css
+!backend/vitacraft/templates/base.j2
+!backend/vitacraft/templates/*/thumbnail.png

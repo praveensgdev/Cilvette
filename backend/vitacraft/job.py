@@ -19,7 +19,12 @@ def extract_pdf(data):
 
 if __name__ == "__main__":
     data = sys.stdin.buffer.read()
-    if sys.argv[1] == "extract":
+    if sys.argv[1] == "font":
+        import json
+        from .design import inspect_font
+
+        result = json.dumps(inspect_font(data)).encode()
+    elif sys.argv[1] == "extract":
         result = extract_pdf(data)
     else:
         from .render import Resume, render

@@ -1,0 +1,9 @@
+# ADR 0003 — Reusable design settings
+
+Phase 3 implementation, pending owner review.
+
+Section IDs belong to each resume. To reuse an override across resumes, save it by section kind and occurrence within that kind. On application, bind matching slots to the destination IDs and skip missing slots. Users should check the order of repeated custom sections. Applying a preset copies values. Presets use unique names and contain no resume text.
+
+Each uploaded static face has an independent ID. The initial registry rejects variable font uploads, restricted embedding, bitmap-only embedding, disallowed subsetting and missing basic Latin coverage. The five bundled families remain available. Uploads and presets persist locally. Deletion of these assets requires reference management and is outside this first version.
+
+The advanced editor allows only validated text transforms, decoration and bounded letter spacing. Arbitrary CSS, remote resources and uploaded Jinja packages are excluded. The backend validates settings on preview, save and preset creation.

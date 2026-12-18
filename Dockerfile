@@ -20,5 +20,6 @@ COPY backend/fonts.conf .
 COPY --from=frontend /ui/dist static
 RUN mkdir /data && chown 10001 /data
 ENV VITACRAFT_DATA=/data
+RUN python -m vitacraft.gallery
 USER 10001
 CMD ["uvicorn", "vitacraft.api:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]

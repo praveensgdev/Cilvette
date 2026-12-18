@@ -1,3 +1,4 @@
+import { DesignPanel } from "./DesignPanel";
 import { createRoot } from "react-dom/client";
 import { useEffect, useRef, useState, lazy, Suspense } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -236,8 +237,9 @@ function App() {
             <Dialog.Content className="modal">
               <Dialog.Title>Review extracted text</Dialog.Title>
               <Dialog.Description>
-                Correct the order or remove unwanted lines. Text stays editable in one custom section. Markdown syntax is interpreted. Formatting and links may
-                be lost.
+                Correct the order or remove unwanted lines. Text stays editable
+                in one custom section. Markdown syntax is interpreted.
+                Formatting and links may be lost.
               </Dialog.Description>
               <textarea
                 aria-label="Extracted text"
@@ -277,6 +279,7 @@ function Editor({
   copy: (doc: Resume) => Promise<void>;
 }) {
   const [doc, setDoc] = useState(record.document);
+  const [designing, setDesigning] = useState(false);
   const [active, setActive] = useState("");
   const [mobile, setMobile] = useState(false);
   const [ready, setReady] = useState<{ doc: Resume; blob: Blob }>();
@@ -402,10 +405,24 @@ function Editor({
       </button>
       <div className={"workspace " + (mobile ? "showPdf" : "")}>
         <nav>
+          <div className="modes">
+            {["Content", "Design"].map((mode, i) => (
+              <button
+                key={mode}
+                aria-pressed={designing === !!i}
+                onClick={() => setDesigning(!!i)}
+              >
+                {mode}
+              </button>
+            ))}
+          </div>
           <h3>Sections</h3>
           <button
             className={!active ? "active" : ""}
-            onClick={() => setActive("")}
+            onClick={() => {
+              setActive("");
+              setDesigning(false);
+            }}
           >
             Personal information
           </button>
@@ -423,7 +440,10 @@ function Editor({
                 if (from >= 0) edit((d) => move(d.content.sections, from, i));
               }}
               className={s.id === active ? "active" : ""}
-              onClick={() => setActive(s.id)}
+              onClick={() => {
+                setActive(s.id);
+                setDesigning(false);
+              }}
             >
               <GripVertical />
               {s.title || "Custom section"}
@@ -438,6 +458,7 @@ function Editor({
               const added = section(e.target.value);
               edit((d) => d.content.sections.push(added));
               setActive(added.id);
+              setDesigning(false);
             }}
           >
             <option disabled value="">
@@ -450,169 +471,194 @@ function Editor({
             ))}
           </select>
         </nav>
-        <div className="form">
-          {!selected ? (
-            <>
-              <h2>Personal information</h2>
-              {(["name", "label", "contact"] as const).map((key, i) => (
-                <label key={key}>
-                  {
-                    ["Full name", "Professional title", "Contact information"][
-                      i
-                    ]
-                  }
-                  <input
-                    maxLength={i ? 4000 : 150}
-                    placeholder={
+        {designing ? (
+          <DesignPanel doc={doc} edit={edit} />
+        ) : (
+          <div className="form">
+            {!selected ? (
+              <>
+                <h2>Personal information</h2>
+                {(["name", "label", "contact"] as const).map((key, i) => (
+                  <label key={key}>
+                    {
                       [
-                        "Alex Morgan",
-                        "Product Designer",
-                        "City · Email · Phone · Portfolio",
+                        "Full name",
+                        "Professional title",
+                        "Contact information",
                       ][i]
                     }
-                    value={basics[key]}
+                    <input
+                      maxLength={i ? 4000 : 150}
+                      placeholder={
+                        [
+                          "Alex Morgan",
+                          "Product Designer",
+                          "City · Email · Phone · Portfolio",
+                        ][i]
+                      }
+                      value={basics[key]}
+                      onChange={(e) =>
+                        edit((d) => (d.content.basics[key] = e.target.value))
+                      }
+                    />
+                  </label>
+                ))}
+                <p>
+                  Use [Portfolio](https://example.com) for a clickable link.
+                </p>
+                {sections[0] && (
+                  <button
+                    className="outline"
+                    onClick={() => setActive(sections[0].id)}
+                  >
+                    Continue to {sections[0].title}
+                  </button>
+                )}
+              </>
+            ) : (
+              <>
+                <div className="flex items-center">
+                  <h2 className="mr-auto">{selected.title || "Untitled"}</h2>
+                  <button
+                    title="Move section up"
+                    disabled={!index}
+                    onClick={() =>
+                      edit((d) => move(d.content.sections, index, index - 1))
+                    }
+                  >
+                    <ChevronUp />
+                  </button>
+                  <button
+                    title="Move section down"
+                    disabled={index === sections.length - 1}
+                    onClick={() =>
+                      edit((d) => move(d.content.sections, index, index + 1))
+                    }
+                  >
+                    <ChevronDown />
+                  </button>
+                  <button
+                    title={selected.hidden ? "Show" : "Hide"}
+                    onClick={() =>
+                      edit(
+                        (d) =>
+                          (d.content.sections[index].hidden = !selected.hidden),
+                      )
+                    }
+                  >
+                    {selected.hidden ? <EyeOff /> : <Eye />}
+                  </button>
+                  <button
+                    title="Delete section"
+                    onClick={() => {
+                      if (confirm("Remove this section?")) {
+                        edit((d) => {
+                          delete d.presentation.sections[selected.id];
+                          d.content.sections.splice(index, 1);
+                        });
+                        setActive("");
+                      }
+                    }}
+                  >
+                    <Trash2 />
+                  </button>
+                </div>
+                <label>
+                  Section heading
+                  <input
+                    value={selected.title}
                     onChange={(e) =>
-                      edit((d) => (d.content.basics[key] = e.target.value))
+                      edit(
+                        (d) =>
+                          (d.content.sections[index].title = e.target.value),
+                      )
                     }
                   />
                 </label>
-              ))}
-              <p>Use [Portfolio](https://example.com) for a clickable link.</p>
-              {sections[0] && (
-                <button
-                  className="outline"
-                  onClick={() => setActive(sections[0].id)}
-                >
-                  Continue to {sections[0].title}
-                </button>
-              )}
-            </>
-          ) : (
-            <>
-              <div className="flex items-center">
-                <h2 className="mr-auto">{selected.title || "Untitled"}</h2>
-                <button
-                  title="Move section up"
-                  disabled={!index}
-                  onClick={() =>
-                    edit((d) => move(d.content.sections, index, index - 1))
-                  }
-                >
-                  <ChevronUp />
-                </button>
-                <button
-                  title="Move section down"
-                  disabled={index === sections.length - 1}
-                  onClick={() =>
-                    edit((d) => move(d.content.sections, index, index + 1))
-                  }
-                >
-                  <ChevronDown />
-                </button>
-                <button
-                  title={selected.hidden ? "Show" : "Hide"}
-                  onClick={() =>
-                    edit(
-                      (d) =>
-                        (d.content.sections[index].hidden = !selected.hidden),
-                    )
-                  }
-                >
-                  {selected.hidden ? <EyeOff /> : <Eye />}
-                </button>
-                <button
-                  title="Delete section"
-                  onClick={() => {
-                    if (confirm("Remove this section?")) {
-                      edit((d) => d.content.sections.splice(index, 1));
-                      setActive("");
+                <label>
+                  Section text
+                  <textarea
+                    rows={
+                      selected.kind === "custom"
+                        ? 12
+                        : selected.kind === "summary"
+                          ? 6
+                          : 2
                     }
-                  }}
-                >
-                  <Trash2 />
-                </button>
-              </div>
-              <label>
-                Section heading
-                <input
-                  value={selected.title}
-                  onChange={(e) =>
-                    edit(
-                      (d) => (d.content.sections[index].title = e.target.value),
-                    )
-                  }
-                />
-              </label>
-              <label>
-                Section text
-                <textarea
-                  rows={selected.kind === "summary" ? 6 : 2}
-                  value={selected.text}
-                  onChange={(e) =>
-                    edit(
-                      (d) => (d.content.sections[index].text = e.target.value),
-                    )
-                  }
-                />
-              </label>
-              <p>
-                Markdown supports **bold**, *italic* and
-                [links](https://example.com).
-              </p>
-              {selected.entries.map((entry, j) => (
-                <fieldset key={entry.id}>
-                  <div className="flex items-center">
-                    <strong className="mr-auto">
-                      {entry.title || "New entry"}
-                    </strong>
-                    <button
-                      title="Move up"
-                      disabled={!j}
-                      onClick={() =>
-                        edit((d) =>
-                          move(d.content.sections[index].entries, j, j - 1),
-                        )
-                      }
-                    >
-                      <ChevronUp />
-                    </button>
-                    <button
-                      title="Move down"
-                      disabled={j === selected.entries.length - 1}
-                      onClick={() =>
-                        edit((d) =>
-                          move(d.content.sections[index].entries, j, j + 1),
-                        )
-                      }
-                    >
-                      <ChevronDown />
-                    </button>
-                    <button
-                      title="Remove entry"
-                      onClick={() => {
-                        if (confirm("Remove entry?"))
+                    value={selected.text}
+                    onChange={(e) =>
+                      edit(
+                        (d) =>
+                          (d.content.sections[index].text = e.target.value),
+                      )
+                    }
+                  />
+                </label>
+                <p>
+                  Markdown supports **bold**, *italic* and
+                  [links](https://example.com).
+                </p>
+                {selected.entries.map((entry, j) => (
+                  <fieldset key={entry.id}>
+                    <div className="flex items-center">
+                      <strong className="mr-auto">
+                        {entry.title || "New entry"}
+                      </strong>
+                      <button
+                        title="Move up"
+                        disabled={!j}
+                        onClick={() =>
                           edit((d) =>
-                            d.content.sections[index].entries.splice(j, 1),
-                          );
-                      }}
-                    >
-                      <Trash2 />
-                    </button>
-                  </div>
-                  {(["title", "dates", "description"] as const).map(
-                    (key, i) => (
+                            move(d.content.sections[index].entries, j, j - 1),
+                          )
+                        }
+                      >
+                        <ChevronUp />
+                      </button>
+                      <button
+                        title="Move down"
+                        disabled={j === selected.entries.length - 1}
+                        onClick={() =>
+                          edit((d) =>
+                            move(d.content.sections[index].entries, j, j + 1),
+                          )
+                        }
+                      >
+                        <ChevronDown />
+                      </button>
+                      <button
+                        title="Remove entry"
+                        onClick={() => {
+                          if (confirm("Remove entry?"))
+                            edit((d) =>
+                              d.content.sections[index].entries.splice(j, 1),
+                            );
+                        }}
+                      >
+                        <Trash2 />
+                      </button>
+                    </div>
+                    {(
+                      [
+                        "title",
+                        "company",
+                        "dates",
+                        "location",
+                        "description",
+                      ] as const
+                    ).map((key, i) => (
                       <label key={key}>
                         {
                           [
-                            selected.kind === "work"
-                              ? "Job title and company"
-                              : "Title",
-                            "Dates and location",
+                            selected.kind === "work" ? "Job title" : "Title",
+                            "Company or organization",
+                            "Dates",
+                            "Location",
                             "Description",
                           ][i]
                         }
                         <textarea
-                          rows={i === 2 ? 3 : 1}
+                          rows={key === "description" ? 3 : 1}
                           value={entry[key]}
                           onChange={(e) =>
                             edit(
@@ -623,47 +669,49 @@ function Editor({
                           }
                         />
                       </label>
-                    ),
-                  )}
-                  <label>
-                    Highlights · one bullet per line
-                    <textarea
-                      rows={4}
-                      value={entry.highlights.join("\n")}
-                      onChange={(e) =>
-                        edit(
-                          (d) =>
-                            (d.content.sections[index].entries[j].highlights = e
-                              .target.value
-                              ? e.target.value.split("\n")
-                              : []),
-                        )
-                      }
-                    />
-                  </label>
-                </fieldset>
-              ))}
-              <button
-                className="outline"
-                disabled={selected.entries.length >= 50}
-                onClick={() =>
-                  edit((d) =>
-                    d.content.sections[index].entries.push({
-                      id: uid(),
-                      title: "",
-                      dates: "",
-                      description: "",
-                      highlights: [],
-                    }),
-                  )
-                }
-              >
-                <Plus />
-                Add entry
-              </button>
-            </>
-          )}
-        </div>
+                    ))}
+                    <label>
+                      Highlights · one bullet per line
+                      <textarea
+                        rows={4}
+                        value={entry.highlights.join("\n")}
+                        onChange={(e) =>
+                          edit(
+                            (d) =>
+                              (d.content.sections[index].entries[j].highlights =
+                                e.target.value
+                                  ? e.target.value.split("\n")
+                                  : []),
+                          )
+                        }
+                      />
+                    </label>
+                  </fieldset>
+                ))}
+                <button
+                  className="outline"
+                  disabled={selected.entries.length >= 50}
+                  onClick={() =>
+                    edit((d) =>
+                      d.content.sections[index].entries.push({
+                        id: uid(),
+                        title: "",
+                        dates: "",
+                        company: "",
+                        location: "",
+                        description: "",
+                        highlights: [],
+                      }),
+                    )
+                  }
+                >
+                  <Plus />
+                  Add entry
+                </button>
+              </>
+            )}
+          </div>
+        )}
         <Suspense fallback={<p>Loading viewer…</p>}>
           <Preview doc={doc} onReady={(doc, blob) => setReady({ doc, blob })} />
         </Suspense>

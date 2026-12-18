@@ -1,0 +1,7 @@
+header { text-align: center; padding-bottom: 6pt; }
+h1 { font-weight: normal; letter-spacing: 1pt; }
+.role { color: #43515a; }
+h2 { border-bottom-width: 0; letter-spacing: 0.5pt; }
+h3 { font-weight: bold; }
+article + article { margin-top: 11pt; }
+ul { list-style-type: circle; }

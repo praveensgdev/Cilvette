@@ -1,7 +1,7 @@
 services:
   app:
     build: .
-    image: vitacraft:phase2
+    image: vitacraft:phase3
     ports: ["127.0.0.1:8080:8080"]
     read_only: true
     tmpfs:

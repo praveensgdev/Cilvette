@@ -2,6 +2,8 @@ export type Entry = {
   id: string;
   title: string;
   dates: string;
+  company: string;
+  location: string;
   description: string;
   highlights: string[];
 };
@@ -13,7 +15,37 @@ export type Section = {
   hidden: boolean;
   entries: Entry[];
 };
+export type Values = Record<string, string | number>;
+export type Overrides = {
+  roles: Record<string, Values>;
+  color?: string;
+  body?: number;
+};
+export type Design = {
+  template: string;
+  version: 1;
+  density: string;
+  font: string;
+  fallback: string;
+  overrides: Overrides & { margin?: number; leading?: number; gap?: number };
+  sections: Record<string, Overrides>;
+  css: string;
+};
+export function defaults(): Design {
+  return {
+    template: "classic-professional",
+    version: 1,
+    density: "standard",
+    font: "Liberation Sans",
+    fallback: "Liberation Sans",
+    overrides: { roles: {} },
+    sections: {},
+    css: "",
+  };
+}
 export type Resume = {
+  presentation: Design;
+  pdf: { pageSize: string };
   schemaVersion: 1;
   name: string;
   content: {
@@ -42,6 +74,8 @@ export const section = (kind: string): Section => ({
 export function blank(): Resume {
   return {
     schemaVersion: 1,
+    presentation: defaults(),
+    pdf: { pageSize: "A4" },
     name: "Untitled resume",
     content: {
       basics: { name: "", label: "", contact: "" },

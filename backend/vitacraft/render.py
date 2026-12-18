@@ -1,6 +1,5 @@
 import argparse
 import json
-import re
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
@@ -8,16 +7,13 @@ from urllib.parse import urlsplit
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markdown_it import MarkdownIt
 from markupsafe import Markup
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import Field, model_validator
 from weasyprint import HTML
 
-PACKAGE = Path(__file__).parent / "templates" / "classic-professional"
-MANIFEST = json.loads((PACKAGE / "manifest.json").read_text())
-FONTS = ["Liberation Sans", "Source Sans 3", "Carlito", "Inter", "Liberation Serif"]
+from .design import (FONTS, ROOT, TEMPLATES, Model, Paper, Presentation, Style,
+                     font_resources, style_rules)
 
-
-class Model(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True, str_max_length=4000)
+MANIFEST = TEMPLATES["classic-professional"]
 
 
 class Basics(Model):
@@ -29,6 +25,8 @@ class Basics(Model):
 class Entry(Model):
     id: str
     title: str
+    company: str = ""
+    location: str = ""
     dates: str = ""
     description: str = ""
     highlights: list[str] = Field(default_factory=list, max_length=60)
@@ -48,24 +46,6 @@ class Content(Model):
     sections: list[Section] = Field(max_length=24)
 
 
-class Style(Model):
-    color: str | None = Field(default=None, pattern=r"^#[0-9a-fA-F]{6}$")
-    body: float | None = Field(default=None, ge=8, le=18)
-
-
-class Presentation(Model):
-    template: Literal["classic-professional"] = "classic-professional"
-    version: Literal[1] = 1
-    density: Literal["compact", "standard", "spacious"] = "standard"
-    font: str = "Liberation Sans"
-    overrides: Style = Style()
-    sections: dict[str, Style] = {}
-
-
-class Paper(Model):
-    pageSize: Literal["A4", "Letter"] = "A4"
-
-
 class Resume(Model):
     schemaVersion: Literal[1]
     name: str
@@ -81,8 +61,6 @@ class Resume(Model):
             raise ValueError("Duplicate IDs")
         if self.presentation.sections.keys() - set(ids):
             raise ValueError("Unknown section")
-        if self.presentation.font not in FONTS:
-            raise ValueError("Unregistered font")
         return self
 
 
@@ -100,7 +78,7 @@ def safe_url(url):
 
 
 markdown.validateLink = safe_url
-env = Environment(loader=FileSystemLoader(PACKAGE), autoescape=True, undefined=StrictUndefined)
+env = Environment(loader=FileSystemLoader(ROOT), autoescape=True, undefined=StrictUndefined)
 env.filters["md"] = lambda source: Markup(markdown.renderInline(source))
 
 
@@ -110,16 +88,20 @@ def deny_fetch(url, **kwargs):
 
 def render(document):
     design = document.presentation
-    base = MANIFEST["defaults"] | MANIFEST["density"][design.density]
+    manifest = TEMPLATES[design.template]
+    base = manifest["defaults"] | manifest["density"][design.density]
     base.update(design.overrides.model_dump(exclude_none=True))
     styles = {
         section.id: base | design.sections.get(section.id, Style()).model_dump(exclude_none=True)
         for section in document.content.sections
     }
-    markup = env.get_template("resume.html.j2").render(
-        doc=document, base=base, styles=styles, css=(PACKAGE / "print.css").read_text()
+    faces, fetch = font_resources(design.families())
+    css = "\n".join([faces, (ROOT / "base.css").read_text(),
+                     (ROOT / design.template / "print.css").read_text(), style_rules(design)])
+    markup = env.get_template(f"{design.template}/resume.html.j2").render(
+        doc=document, base=base, styles=styles, css=css
     )
-    return HTML(string=markup, url_fetcher=deny_fetch).write_pdf()
+    return HTML(string=markup, url_fetcher=fetch).write_pdf()
 
 
 def load(path):

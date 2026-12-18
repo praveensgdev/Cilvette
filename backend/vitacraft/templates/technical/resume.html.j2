@@ -1,0 +1,8 @@
+{% extends "base.j2" %}
+{% block header %}
+<header>
+  <h1>{{ person.name }}</h1>
+  <p class="role">{{ person.label }}</p>
+  <p class="contact">{{ person.contact | md }}</p>
+</header>
+{% endblock %}
