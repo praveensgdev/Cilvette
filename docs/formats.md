@@ -1,0 +1,54 @@
+# Portable resumes and review
+
+Use **Import resume** on the dashboard. Compare source shows the original text file or extracted PDF text and detected link targets. Review notes flag uncertain mappings. Correct personal information, edit and reorder sections, choose a different section type with **Map section to**, and check the generated PDF. Design settings can be changed before saving. **Save as new** creates a separate local resume. Cancel discards the review. The editor disables resume autosave during review.
+
+Use **Export file** in the editor for an editable file. Export PDF downloads the current WeasyPrint preview separately.
+
+## Native JSON and YAML
+
+The same v1 document carries the dashboard name, contact details, ordered sections, stable IDs, entries, hidden flags, template version, density, typography, layout, validated CSS and paper size. Hidden content is included. The file omits local row IDs, revisions, unrelated saved presets and font binaries. Install the same private font files before import to recover custom faces. Otherwise review the reported Liberation Sans substitutions. The original file remains intact.
+
+Use UTF-8, a single object, unique field names and a numeric schemaVersion of 1. Older v1 files receive current defaults for missing optional fields. Unknown versions and unsupported fields fail validation. YAML requires ordinary mappings and lists without tags, anchors or aliases. Quote dates and strings like "yes" when editing YAML by hand. See the [synthetic JSON example](../backend/tests/fixtures/short.json).
+
+## JSON Resume
+
+Import standard JSON Resume through the same JSON picker. Basics maps to the candidate header and summary. Work, education, skills and projects become typed sections. Certificates, awards, publications, languages, volunteer work, interests and references use editable custom sections. Dates retain their supplied precision. Keywords and roles become description text. Unrecognized fields, images, profile metadata and extension objects may require manual copying from the source pane. Native JSON is the export format. [JSON Resume schema](https://jsonresume.org/schema)
+
+## Markdown
+
+Use a UTF-8 .md or .markdown file. For example,
+
+```markdown
+# Alex Morgan
+
+Product Designer
+
+Montréal · [Portfolio](https://example.com)
+
+## Summary
+
+I design **accessible** public services.
+
+## Experience
+
+### Designer · Example Studio
+
+2022 – 2025
+
+- Simplified application forms.
+- Tested prototypes with *screen reader* users.
+
+## Skills
+
+Research, prototyping and accessibility
+```
+
+The first level-one heading supplies the name. The next nonempty line is the title. Further header lines become contact text. Level two starts a section. Common English headings map to built-in types. Other headings create custom sections. Level three starts an entry. Paragraphs supply text or descriptions. Single-line lists use a dash, star or plus and a space. A list directly under a section creates an untitled entry.
+
+Markdown exports visible content only. It combines company with title and location with dates. It loses IDs, design settings, hidden sections, exact spacing and some entry boundaries. Missing header fields, wrapped bullets, nested lists and heading-like prose may need manual correction. Raw HTML is escaped during rendering.
+
+## PDF
+
+The importer uses pdfplumber word positions, font sizes and face names to suggest reading order, headings, dates and bullet grouping. Repeated horizontal gaps can indicate two columns. Check sidebars, right-aligned dates, running headers, split entries, ligatures and link placement. The source pane lists recognized link targets for manual reattachment. Original styling and exact geometry are not recovered. PDFs without readable text require OCR outside this phase.
+
+Limits are 5 MB, 10 pages and 40,000 extracted characters for PDFs, 1 MB for text uploads, and 256 KB for a validated resume. Parsing runs locally in a short-lived process with a 15-second deadline.

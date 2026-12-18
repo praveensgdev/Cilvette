@@ -566,3 +566,72 @@ canvas {
     max-height: 165px;
   }
 }
+.exportOptions .outline {
+  display: flex;
+  width: 100%;
+  justify-content: start;
+  margin: 12px 0;
+  padding: 16px;
+}
+.exportOptions small {
+  margin-left: auto;
+  color: #576b63;
+}
+.reviewBar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 3%;
+  background: #edf4ef;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.reviewBar summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.reviewBar details[open] {
+  flex-basis: 100%;
+}
+.reviewBar p {
+  margin-top: 6px;
+}
+.reviewing {
+  height: calc(100dvh - 130px);
+}
+.source {
+  padding: 24px;
+  overflow: auto;
+}
+.source pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  background: white;
+  padding: 20px;
+  margin-top: 12px;
+  border-radius: 8px;
+}
+@media (max-width: 920px) {
+  .fileLabel,
+  .reviewBar span {
+    display: none;
+  }
+  .reviewBar {
+    gap: 8px;
+  }
+  .reviewBar button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  header .outline {
+    padding: 7px;
+  }
+  .reviewing {
+    height: calc(100dvh - 175px);
+  }
+}
+.importHint {
+  margin: -15px 0 24px;
+}

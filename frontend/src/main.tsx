@@ -50,7 +50,7 @@ function App() {
   const [current, setCurrent] = useState<RecordData>();
   const [rows, setRows] = useState<Row[]>();
   const [error, setError] = useState("");
-  const [review, setReview] = useState("");
+  const [review, setReview] = useState<Review>();
   const [busy, setBusy] = useState(false);
   const upload = useRef<HTMLInputElement>(null);
   async function act(action: () => Promise<void>) {
@@ -70,10 +70,9 @@ function App() {
   useEffect(() => {
     if (!current) void act(refresh);
   }, [current]);
-  async function create(document: Resume) {
-    const id = uid();
+  async function create(document: Resume, id: string = uid()) {
     const revision = await put(id, document, 0);
-    setReview("");
+    setReview(undefined);
     setCurrent({ id, document, revision });
   }
   async function open(id: string, copy = false) {
@@ -86,27 +85,29 @@ function App() {
     else setCurrent({ ...record, id });
   }
   async function importFile(file: File) {
-    if (file.size > 5000000) throw Error("Choose a PDF under 5 MB.");
-    setReview((await (await request("extract", "POST", file)).json()).text);
-  }
-  function accept() {
-    const doc = blank();
-    doc.name = "Imported resume";
-    if (!review.trim() || review.trim().length > 40000)
-      throw Error("Enter between 1 and 40,000 characters.");
-    const imported = section("custom");
-    imported.title = "";
-    imported.text = review.trim();
-    doc.content.sections = [imported];
-    return create(doc);
+    const ext = file.name.split(".").pop()?.toLowerCase();
+    const format = ext === "yml" ? "yaml" : ext === "markdown" ? "md" : ext;
+    if (!format || !["json", "yaml", "md", "pdf"].includes(format))
+      throw Error("Choose JSON, YAML, Markdown or PDF.");
+    if (file.size > (format === "pdf" ? 5000000 : 1000000))
+      throw Error("Limit PDF files to 5 MB and text files to 1 MB.");
+    const draft: Review = await (
+      await request("import/" + format, "POST", file)
+    ).json();
+    setReview(draft);
+    setCurrent({ document: draft.document, id: uid(), revision: 0 });
   }
   if (current)
     return (
       <Editor
-        key={current.id}
+        key={current.id + (review ? "-review" : "")}
         record={current}
-        close={() => setCurrent(undefined)}
-        copy={create}
+        review={review}
+        close={() => {
+          setReview(undefined);
+          setCurrent(undefined);
+        }}
+        copy={(doc) => create(doc, review ? current.id : uid())}
       />
     );
   return (
@@ -125,7 +126,7 @@ function App() {
             hidden
             ref={upload}
             type="file"
-            accept="application/pdf"
+            accept=".pdf,.json,.yaml,.yml,.md,.markdown"
             onChange={(e) => {
               const file = e.target.files?.[0];
               if (file) void act(() => importFile(file));
@@ -138,7 +139,7 @@ function App() {
             onClick={() => upload.current?.click()}
           >
             <Upload />
-            Import PDF
+            Import resume
           </button>
           <button
             className="primary"
@@ -149,6 +150,9 @@ function App() {
             New resume
           </button>
         </div>
+        <p className="importHint">
+          Import VitaCraft JSON or YAML, JSON Resume, Markdown or a text PDF.
+        </p>
         {error && <p role="alert">{error}</p>}
         {busy && <p role="status">Working…</p>}
         {rows?.length === 0 && (
@@ -156,8 +160,8 @@ function App() {
             <div>
               <h2>Start with a blank resume</h2>
               <p>
-                Write your first draft in Classic Professional, or bring in text
-                from an existing PDF.
+                Start in Classic Professional or import PDF, JSON, YAML or
+                Markdown.
               </p>
               <button
                 className="primary"
@@ -226,41 +230,6 @@ function App() {
             </article>
           ))}
         </div>
-        <Dialog.Root
-          open={!!review}
-          onOpenChange={(open) => {
-            if (!open) setReview("");
-          }}
-        >
-          <Dialog.Portal>
-            <Dialog.Overlay className="overlay" />
-            <Dialog.Content className="modal">
-              <Dialog.Title>Review extracted text</Dialog.Title>
-              <Dialog.Description>
-                Correct the order or remove unwanted lines. Text stays editable
-                in one custom section. Markdown syntax is interpreted.
-                Formatting and links may be lost.
-              </Dialog.Description>
-              <textarea
-                aria-label="Extracted text"
-                rows={14}
-                value={review}
-                onChange={(e) => setReview(e.target.value || " ")}
-              />
-              {error && <p role="alert">{error}</p>}
-              <div className="flex gap-2">
-                <Dialog.Close>Cancel</Dialog.Close>
-                <button
-                  disabled={busy}
-                  className="primary"
-                  onClick={() => act(accept)}
-                >
-                  Save and edit
-                </button>
-              </div>
-            </Dialog.Content>
-          </Dialog.Portal>
-        </Dialog.Root>
       </main>
     </>
   );
@@ -269,16 +238,88 @@ function move<T>(items: T[], from: number, to: number) {
   const [item] = items.splice(from, 1);
   items.splice(to, 0, item);
 }
+type Review = { document: Resume; source: string; warnings: string[] };
+
+function download(blob: Blob, name: string) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+}
+
+function FileExport({ doc }: { doc: Resume }) {
+  const [error, setError] = useState("");
+  const [open, setOpen] = useState(false);
+  async function save(kind: string) {
+    try {
+      const file = await (await request("export/" + kind, "POST", doc)).blob();
+      download(file, (doc.name || "resume") + "." + kind);
+      setOpen(false);
+    } catch (e) {
+      setError(String(e));
+    }
+  }
+  return (
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Trigger asChild>
+        <button
+          className="outline"
+          title="Export configuration"
+          aria-label="Export configuration"
+        >
+          <FileText />
+          <span className="fileLabel">Export file</span>
+        </button>
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay className="overlay" />
+        <Dialog.Content className="modal exportOptions">
+          <Dialog.Title>Export editable resume</Dialog.Title>
+          <Dialog.Description>
+            JSON and YAML include all content, hidden sections and design
+            settings. Private fonts must be installed separately.
+          </Dialog.Description>
+          {error && <p role="alert">{error}</p>}
+          {["json", "yaml", "md"].map((kind, i) => (
+            <button className="outline" key={kind} onClick={() => save(kind)}>
+              <Download />
+              {["VitaCraft JSON", "VitaCraft YAML", "Markdown"][i]}
+              <small>
+                {i === 2 ? "Visible content only" : "Full configuration"}
+              </small>
+            </button>
+          ))}
+          <Dialog.Close>Close</Dialog.Close>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
 function Editor({
+  review,
   record,
   close,
   copy,
 }: {
+  review?: Review;
   record: RecordData;
   close: () => void;
   copy: (doc: Resume) => Promise<void>;
 }) {
   const [doc, setDoc] = useState(record.document);
+  const [source, setSource] = useState(false);
+  const [committing, setCommitting] = useState(false);
+  async function accept() {
+    setCommitting(true);
+    try {
+      await copy(doc);
+    } catch (e) {
+      setError(String(e));
+      setCommitting(false);
+    }
+  }
   const [designing, setDesigning] = useState(false);
   const [active, setActive] = useState("");
   const [mobile, setMobile] = useState(false);
@@ -318,7 +359,9 @@ function Editor({
   }
   useEffect(() => {
     if (!dirty) return;
-    const timer = setTimeout(() => flush().catch(() => {}), 500);
+    const timer = review
+      ? undefined
+      : setTimeout(() => flush().catch(() => {}), 500);
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
     window.addEventListener("beforeunload", warn);
     return () => {
@@ -331,54 +374,95 @@ function Editor({
   const selected = sections[index];
   function exportPdf() {
     if (ready?.doc !== doc) return;
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(ready.blob);
-    link.download = (doc.name || "resume") + ".pdf";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    download(ready.blob, (doc.name || "resume") + ".pdf");
   }
   return (
     <>
       <header>
         <button
-          title="Back to resumes"
+          disabled={committing}
+          title={review ? "Cancel import" : "Back to resumes"}
           onClick={() =>
-            flush()
-              .then(close)
-              .catch(() => {})
+            review
+              ? close()
+              : flush()
+                  .then(close)
+                  .catch(() => {})
           }
         >
           <ArrowLeft />
         </button>
         {brand}
         <input
+          disabled={committing}
           aria-label="Resume name"
           className="title"
           value={doc.name}
           onChange={(e) => edit((d) => (d.name = e.target.value))}
         />
-        <span className="save">
-          {error ? (
-            "Unsaved"
-          ) : dirty ? (
-            "Saving…"
-          ) : (
-            <>
-              <Check />
-              Saved locally
-            </>
-          )}
-        </span>
-        <button
-          className="primary"
-          disabled={dirty || ready?.doc !== doc}
-          onClick={exportPdf}
-        >
-          <Download />
-          Export PDF
-        </button>
+        {review ? (
+          <div className="ml-auto flex items-center gap-2">
+            <button disabled={committing} onClick={close}>
+              Cancel
+            </button>
+            <button disabled={committing} className="primary" onClick={accept}>
+              Save as new
+            </button>
+          </div>
+        ) : (
+          <>
+            <span className="save">
+              {error ? (
+                "Unsaved"
+              ) : dirty ? (
+                "Saving…"
+              ) : (
+                <>
+                  <Check />
+                  Saved locally
+                </>
+              )}
+            </span>
+            <FileExport doc={doc} />
+            <button
+              className="primary"
+              disabled={dirty || ready?.doc !== doc}
+              onClick={exportPdf}
+            >
+              <Download />
+              Export PDF
+            </button>
+          </>
+        )}
       </header>
-      {error && (
+      {review && (
+        <div className="reviewBar">
+          <strong>Review import</strong>
+          <span>Autosave is off</span>
+          <button
+            className="outline"
+            onClick={() => {
+              setSource(!source);
+              setMobile(true);
+            }}
+          >
+            {source ? "Show preview" : "Compare source"}
+          </button>
+          {review.warnings.length > 0 && (
+            <details>
+              <summary>
+                {review.warnings.length}{" "}
+                {review.warnings.length === 1 ? "review note" : "review notes"}
+              </summary>
+              {review.warnings.map((w) => (
+                <p key={w}>{w}</p>
+              ))}
+            </details>
+          )}
+          {error && <p role="alert">{error}</p>}
+        </div>
+      )}
+      {!review && error && (
         <div role="alert">
           {error}
           <button onClick={() => flush().catch(() => {})}>Retry</button>
@@ -401,9 +485,16 @@ function Editor({
         </div>
       )}
       <button className="switch" onClick={() => setMobile(!mobile)}>
-        {mobile ? "Edit content" : "PDF preview"}
+        {mobile ? "Edit content" : source ? "Original text" : "PDF preview"}
       </button>
-      <div className={"workspace " + (mobile ? "showPdf" : "")}>
+      <div
+        inert={committing}
+        className={
+          "workspace " +
+          (review ? "reviewing " : "") +
+          (mobile ? "showPdf" : "")
+        }
+      >
         <nav>
           <div className="modes">
             {["Content", "Design"].map((mode, i) => (
@@ -563,6 +654,27 @@ function Editor({
                     <Trash2 />
                   </button>
                 </div>
+                {review && (
+                  <label>
+                    Map section to
+                    <select
+                      className="block w-full"
+                      value={selected.kind}
+                      onChange={(e) =>
+                        edit(
+                          (d) =>
+                            (d.content.sections[index].kind = e.target.value),
+                        )
+                      }
+                    >
+                      {Object.entries(kinds).map(([key, title]) => (
+                        <option key={key} value={key}>
+                          {title}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
                 <label>
                   Section heading
                   <input
@@ -712,9 +824,19 @@ function Editor({
             )}
           </div>
         )}
-        <Suspense fallback={<p>Loading viewer…</p>}>
-          <Preview doc={doc} onReady={(doc, blob) => setReady({ doc, blob })} />
-        </Suspense>
+        {review && source ? (
+          <aside className="viewer source">
+            <strong>Original text</strong>
+            <pre>{review.source}</pre>
+          </aside>
+        ) : (
+          <Suspense fallback={<p>Loading viewer…</p>}>
+            <Preview
+              doc={doc}
+              onReady={(doc, blob) => setReady({ doc, blob })}
+            />
+          </Suspense>
+        )}
       </div>
     </>
   );

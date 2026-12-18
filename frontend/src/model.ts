@@ -93,7 +93,7 @@ export async function request(
   const headers: Record<string, string> = {
     "X-VitaCraft": "1",
     "Content-Type":
-      data instanceof File ? "application/pdf" : "application/json",
+      data instanceof File ? "application/octet-stream" : "application/json",
   };
   if (revision !== undefined) headers["If-Match"] = String(revision);
   const response = await fetch("/api/" + path, {

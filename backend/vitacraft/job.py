@@ -19,7 +19,12 @@ def extract_pdf(data):
 
 if __name__ == "__main__":
     data = sys.stdin.buffer.read()
-    if sys.argv[1] == "font":
+    if sys.argv[1].startswith("import-"):
+        import json
+        from .portable import import_result
+
+        result = json.dumps(import_result(data, sys.argv[1][7:])).encode()
+    elif sys.argv[1] == "font":
         import json
         from .design import inspect_font
 

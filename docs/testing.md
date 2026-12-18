@@ -35,3 +35,7 @@ See the [dependency review](research.md) for direct packages. fontTools 4.69.1 i
 The Docker suite includes all 18 combinations of three templates, three densities and two page sizes. It checks content preservation, distinct page images, CSS rejection, role precedence, preset persistence and conflict handling, and a private test upload using an installed OFL monospace font. The latter checks both the internal font ID and equal advance widths. Classic keeps the original ARM64 pixel comparison. Technical and Modern Minimal await owner visual approval.
 
 In a fresh resume, check Classic Professional, Standard, Liberation Sans and A4. Switch to Modern Minimal, Spacious, Inter and Letter. Reopen and verify those choices. For presets with repeated custom sections verify destination order. Use the reset arrow on a section heading and confirm its global style returns.
+
+## Phase 4 checks
+
+The portability suite exercises native document round trips including Unicode and hidden styling, invalid versions, unsafe YAML, malformed files, missing font references, JSON Resume mapping, Markdown visibility, and single-column, two-column, multipage and image-free blank PDFs. It also confirms that review writes no resume and that repeating the initial save with identical data creates a single record. Use the [format guide](formats.md) to exercise the source comparison, cancellation and corrections in the UI.

@@ -1,4 +1,7 @@
 import hashlib
+from typing import Literal
+import yaml
+from .portable import markdown_text
 from pydantic import Field
 from fastapi.responses import FileResponse
 from .design import ROOT, TEMPLATES, Model, Paper, Presentation, catalog, font_root
@@ -48,7 +51,7 @@ async def guard(request: Request, call_next):
             return Response(status_code=403)
         if request.headers.get("x-vitacraft") != "1":
             return Response(status_code=403)
-        limit = 5000000 if request.url.path in ("/api/extract", "/api/fonts") else 256000
+        limit = 5000000 if request.url.path in ("/api/extract", "/api/fonts", "/api/import/pdf") else 1000000 if request.url.path.startswith("/api/import/") else 256000
         size = request.headers.get("content-length", "0" if request.method == "DELETE" else "")
         if not size.isdecimal() or len(size) > 9 or int(size) > limit:
             return JSONResponse({"detail": "File or document exceeds the size limit."}, 413)
@@ -131,6 +134,8 @@ async def run_job(mode, data):
             if process.returncode is None:
                 process.kill()
                 await process.wait()
+        if process.returncode and mode.startswith("import-"):
+            raise HTTPException(422, "Could not read this file. Check for damage or encryption.")
         if process.returncode and mode == "font":
             raise HTTPException(422, "Use a static, embeddable Latin TTF or OTF face.")
         if process.returncode:
@@ -149,6 +154,24 @@ async def preview(document: Resume):
 @app.post("/api/extract")
 async def extract(request: Request):
     return {"text": (await run_job("extract", await request.body())).decode()}
+
+
+@app.post("/api/import/{kind}")
+async def import_file(kind: Literal["json", "yaml", "md", "pdf"], request: Request):
+    result = json.loads(await run_job("import-" + kind, await request.body()))
+    if "error" in result:
+        raise HTTPException(422, result["error"])
+    return result
+
+
+@app.post("/api/export/{kind}")
+def export_file(kind: Literal["json", "yaml", "md"], document: Resume):
+    if kind == "md":
+        return Response(markdown_text(document), media_type="text/markdown")
+    if kind == "yaml":
+        return Response(yaml.safe_dump(document.model_dump(exclude_none=True), allow_unicode=True,
+                                       sort_keys=False), media_type="application/yaml")
+    return Response(document.model_dump_json(exclude_none=True, indent=2), media_type="application/json")
 
 
 class Preset(Model):

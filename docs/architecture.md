@@ -19,3 +19,7 @@ The pinned frontend graph is in frontend/pnpm-lock.yaml. React, Vite, Tailwind a
 The [template contract](template-spec.md) defines package discovery and rendering. GET /api/design supplies template metadata, registered fonts and named presets. Existing schema v1 documents receive missing defaults on read. Optional company and location fields let authors style these independently. Legacy combined titles and dates stay intact.
 
 The editor stores per-resume settings with the same revision as content. Named presets store presentation and paper settings in SQLite. Uploads pass through the bounded job process and are stored by digest under /data/fonts. The renderer verifies the digest and serves only the faces selected for that job through an internal URL mapping. See [ADR 0003](decisions/0003-design.md).
+
+## Phase 4 portability
+
+POST /api/import/{kind} accepts a raw file, dispatches the selected adapter in the bounded job process and returns an uncommitted v1 document, warning list and review source. The frontend keeps these in memory, disables autosave and reuses the structured editor, Design panel and preview. Confirmation uses the same UUID across retries and the existing revision-zero creation contract. POST /api/export/{kind} serializes a validated snapshot directly. See [interchange formats](formats.md) and [ADR 0004](decisions/0004-portability.md).
