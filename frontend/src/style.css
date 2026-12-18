@@ -635,3 +635,96 @@ canvas {
 .importHint {
   margin: -15px 0 24px;
 }
+.rebuild {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.rebuild header {
+  flex-shrink: 0;
+}
+.comparisonInfo,
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+}
+.comparisonInfo {
+  padding: 14px 3%;
+  gap: 20px;
+  max-height: 30dvh;
+  overflow: auto;
+  font-size: 14px;
+}
+.comparisonInfo ul {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  margin-top: 6px;
+}
+.comparisonInfo label {
+  margin: 4px 0;
+}
+.comparisonInfo input {
+  display: inline;
+  width: auto;
+  margin: 0;
+  accent-color: var(--green);
+}
+.comparisonInfo select {
+  padding: 5px;
+}
+.comparisonInfo .warning {
+  color: #904810;
+}
+.comparison {
+  flex: 1;
+  min-height: 0;
+  background: var(--line);
+}
+.comparison section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.comparison section > strong {
+  text-align: center;
+  background: #eff4f0;
+  padding: 6px;
+  font-size: 14px;
+}
+.comparison .viewer {
+  display: flex;
+  flex: 1;
+}
+.comparison .tools {
+  flex-wrap: wrap;
+}
+@media (max-width: 920px) {
+  .comparison,
+  .comparisonInfo {
+    grid-template-columns: 1fr;
+  }
+  .comparison {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    min-height: 110dvh;
+  }
+  .rebuild {
+    height: auto;
+  }
+  .comparisonInfo {
+    max-height: none;
+  }
+  .rebuild header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    font-size: 13px;
+  }
+  .heading:has(h1) {
+    gap: 6px;
+  }
+  .heading:has(h1) button {
+    font-size: 12px;
+    padding: 8px;
+  }
+}

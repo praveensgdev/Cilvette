@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-image=${1:-vitacraft:0.1.0-rc.1}
+image=${1:-vitacraft:0.1.0-rc.2}
 name="vc-test-$(python3 -c 'import uuid;print(uuid.uuid4().hex)')"
 cleanup() {
   docker rm -f "$name" >/dev/null 2>&1 || true

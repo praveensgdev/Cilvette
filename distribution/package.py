@@ -4,7 +4,7 @@ from pathlib import Path
 import shutil
 import subprocess
 
-IMAGE = "vitacraft:0.1.0-rc.1"
+IMAGE = "vitacraft:0.1.0-rc.2"
 ROOT = Path(__file__).resolve().parents[1]
 
 

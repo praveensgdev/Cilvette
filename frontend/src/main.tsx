@@ -34,6 +34,7 @@ import "./style.css";
 const Preview = lazy(() =>
   import("./Preview").then((module) => ({ default: module.Preview })),
 );
+const Reconstruction = lazy(() => import("./Reconstruction"));
 const brand = (
   <div className="brand">
     <i>V</i>VitaCraft
@@ -52,6 +53,8 @@ function App() {
   const [error, setError] = useState("");
   const [review, setReview] = useState<Review>();
   const [busy, setBusy] = useState(false);
+  const [source, setSource] = useState<File>();
+  const layoutInput = useRef<HTMLInputElement>(null);
   const upload = useRef<HTMLInputElement>(null);
   async function act(action: () => Promise<void>) {
     setBusy(true);
@@ -97,6 +100,16 @@ function App() {
     setReview(draft);
     setCurrent({ document: draft.document, id: uid(), revision: 0 });
   }
+  if (source)
+    return (
+      <Suspense fallback={<p>Opening comparison…</p>}>
+        <Reconstruction
+          source={source}
+          close={() => setSource(undefined)}
+          download={download}
+        />
+      </Suspense>
+    );
   if (current)
     return (
       <Editor
@@ -122,6 +135,34 @@ function App() {
       <main className="dashboard">
         <div className="heading">
           <h1>Your resumes</h1>
+          <input
+            hidden
+            ref={layoutInput}
+            type="file"
+            accept=".pdf"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              e.target.value = "";
+              if (!file) return;
+              if (
+                file.size > 5000000 ||
+                !file.name.toLowerCase().endsWith(".pdf")
+              ) {
+                setError("Choose a PDF up to 5 MB.");
+                return;
+              }
+              setError("");
+              setSource(file);
+            }}
+          />
+          <button
+            className="outline"
+            disabled={busy}
+            onClick={() => layoutInput.current?.click()}
+          >
+            <FileText />
+            Reconstruct PDF
+          </button>
           <input
             hidden
             ref={upload}
@@ -151,7 +192,8 @@ function App() {
           </button>
         </div>
         <p className="importHint">
-          Import VitaCraft JSON or YAML, JSON Resume, Markdown or a text PDF.
+          Import JSON, YAML, Markdown or a text PDF to edit. Reconstruct PDF
+          keeps an approximate layout for export only.
         </p>
         {error && <p role="alert">{error}</p>}
         {busy && <p role="status">Working…</p>}

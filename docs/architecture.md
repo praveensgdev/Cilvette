@@ -27,3 +27,7 @@ POST /api/import/{kind} accepts a raw file, dispatches the selected adapter in t
 ## Phase 5 deployment
 
 The source and packaged Compose files use the same non-root app, read-only filesystem, loopback binding, memory and process limits and writable temporary filesystem. GET /api/health checks both database tables without returning personal data. The first connection establishes database version 1 separately from document versions. See [ADR 0005](decisions/0005-distribution.md) and [operations](operations.md).
+
+## Phase 6 reconstruction
+
+POST /api/reconstruct accepts raw PDF bytes and a bundled fallback family. The bounded job returns a base64 WeasyPrint PDF, family mappings, bundled choices, link targets and review warnings. PDF.js renders both files and the browser exports the same reconstructed bytes. No database or resume schema change is needed. See [ADR 0006](decisions/0006-reconstruction.md).

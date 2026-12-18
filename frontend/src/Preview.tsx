@@ -16,15 +16,27 @@ import {
 import { request, type Resume } from "./model";
 GlobalWorkerOptions.workerSrc = worker;
 
-export function Preview({
-  doc,
-  onReady,
-}: {
-  doc: Resume;
-  onReady: (doc: Resume, blob: Blob) => void;
-}) {
+type PreviewProps =
+  | {
+      doc: Resume;
+      onReady: (doc: Resume, blob: Blob) => void;
+    }
+  | {
+      file: Blob;
+      label: string;
+      page: number;
+      setPage: (n: number) => void;
+    };
+
+export function Preview(props: PreviewProps) {
+  const doc = "doc" in props ? props.doc : undefined;
+  const file = "file" in props ? props.file : undefined;
   const [pdf, setPdf] = useState<PDFDocumentProxy>();
-  const [page, setPage] = useState(1);
+  const [localPage, setLocalPage] = useState(1);
+  const [page, setPage] =
+    "file" in props
+      ? ([props.page, props.setPage] as const)
+      : ([localPage, setLocalPage] as const);
   const [zoom, setZoom] = useState<number | "width" | "page">("width");
   const [scale, setScale] = useState(1);
   const [full, setFull] = useState(false);
@@ -50,32 +62,38 @@ export function Preview({
   useEffect(() => {
     const controller = new AbortController();
     setStatus("Updating…");
-    const timer = setTimeout(async () => {
-      try {
-        const blob = await (
-          await request("render", "POST", doc, undefined, controller.signal)
-        ).blob();
-        const next = await getDocument({
-          data: await blob.arrayBuffer(),
-          useSystemFonts: false,
-        }).promise;
-        if (controller.signal.aborted) {
-          next.loadingTask.destroy();
-          return;
+    const timer = setTimeout(
+      async () => {
+        try {
+          const blob =
+            file ??
+            (await (
+              await request("render", "POST", doc, undefined, controller.signal)
+            ).blob());
+          const next = await getDocument({
+            data: await blob.arrayBuffer(),
+            useSystemFonts: false,
+            maxImageSize: 16000000,
+          }).promise;
+          if (controller.signal.aborted) {
+            next.loadingTask.destroy();
+            return;
+          }
+          setPdf(next);
+          setLocalPage((n) => Math.min(n, next.numPages));
+          setStatus("");
+          if ("doc" in props) props.onReady(props.doc, blob);
+        } catch (error) {
+          if (!controller.signal.aborted) setStatus(String(error));
         }
-        setPdf(next);
-        setPage((n) => Math.min(n, next.numPages));
-        setStatus("");
-        onReady(doc, blob);
-      } catch (error) {
-        if (!controller.signal.aborted) setStatus(String(error));
-      }
-    }, 450);
+      },
+      file ? 0 : 450,
+    );
     return () => {
       controller.abort();
       clearTimeout(timer);
     };
-  }, [doc, retry]);
+  }, [doc, file, retry]);
   useEffect(
     () => () => {
       void pdf?.loadingTask.destroy();
@@ -99,7 +117,11 @@ export function Preview({
             : Math.min(width, (size[1] - 48) / natural.height);
       const factor = Math.max(0.25, Math.min(3, ratio));
       const viewport = sheet.getViewport({ scale: factor });
-      const pixelRatio = Math.min(devicePixelRatio, 2);
+      const pixelRatio = Math.min(
+        devicePixelRatio,
+        2,
+        4500 / Math.max(viewport.width, viewport.height),
+      );
       const canvas = document.createElement("canvas");
       canvas.width = viewport.width * pixelRatio;
       canvas.height = viewport.height * pixelRatio;
@@ -168,11 +190,13 @@ export function Preview({
       </div>
       <div className="paper" ref={area} aria-label="PDF page" />
       <footer>
-        {doc.presentation.template
-          .split("-")
-          .map((word) => word[0].toUpperCase() + word.slice(1))
-          .join(" ")}{" "}
-        · {doc.pdf.pageSize}{" "}
+        {"label" in props
+          ? props.label
+          : props.doc.presentation.template
+              .split("-")
+              .map((word) => word[0].toUpperCase() + word.slice(1))
+              .join(" ")}{" "}
+        {doc && "· " + doc.pdf.pageSize}{" "}
         <span role="status">
           {status || "Preview up to date"}{" "}
           {status && !status.endsWith("…") && (

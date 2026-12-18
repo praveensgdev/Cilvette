@@ -52,3 +52,11 @@ Markdown exports visible content only. It combines company with title and locati
 The importer uses pdfplumber word positions, font sizes and face names to suggest reading order, headings, dates and bullet grouping. Repeated horizontal gaps can indicate two columns. Check sidebars, right-aligned dates, running headers, split entries, ligatures and link placement. The source pane lists recognized link targets for manual reattachment. Original styling and exact geometry are not recovered. PDFs without readable text require OCR outside this phase.
 
 Limits are 5 MB, 10 pages and 40,000 extracted characters for PDFs, 1 MB for text uploads, and 256 KB for a validated resume. Parsing runs locally in a short-lived process with a 15-second deadline.
+
+## PDF reconstruction
+
+Choose **Reconstruct PDF** on the dashboard and select a text PDF. The original and WeasyPrint output share a page number. Zoom independently to inspect small text. Review all pages, the exported link list and the mapping from PDF face names to bundled families. Choose a replacement for unmatched faces if needed. Changing the fallback regenerates the result and clears approval. Check the review box to enable **Export PDF**. Back discards the comparison. No library record or editable configuration is created.
+
+Use unrotated Latin-script PDFs up to 5 MB, 1–10 pages, 40,000 characters total and readable text on every page. Each page dimension must be 144–1440 pt. Very dense pages, unusual origins, rotated text and sizes outside 3–96 pt may be rejected. Scans need OCR separately.
+
+Expect approximations in spacing, font identity, decoration, color, glyphs and reading order. Fixed positions can cause overlap with wider replacements. Photos, backgrounds, complex paths, forms and internal navigation are omitted. Review links before sharing. A PDF with hidden or covered text may expose it in the reconstruction. Never rely on this tool for redaction.

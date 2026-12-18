@@ -57,7 +57,7 @@ async def guard(request: Request, call_next):
             return Response(status_code=403)
         if request.headers.get("x-vitacraft") != "1":
             return Response(status_code=403)
-        limit = 5000000 if request.url.path in ("/api/extract", "/api/fonts", "/api/import/pdf") else 1000000 if request.url.path.startswith("/api/import/") else 256000
+        limit = 5000000 if request.url.path in ("/api/reconstruct", "/api/extract", "/api/fonts", "/api/import/pdf") else 1000000 if request.url.path.startswith("/api/import/") else 256000
         size = request.headers.get("content-length", "0" if request.method == "DELETE" else "")
         if not size.isdecimal() or len(size) > 9 or int(size) > limit:
             return JSONResponse({"detail": "File or document exceeds the size limit."}, 413)
@@ -150,6 +150,8 @@ async def run_job(mode, data):
                 await process.wait()
         if process.returncode and mode.startswith("import-"):
             raise HTTPException(422, "Could not read this file. Check for damage or encryption.")
+        if process.returncode and mode.startswith("layout:"):
+            raise HTTPException(422, "Use a simple unrotated text PDF with readable text on each page (1–10 pages, up to 40,000 characters). Try Import resume for complex layouts.")
         if process.returncode and mode == "font":
             raise HTTPException(422, "Use a static, embeddable Latin TTF or OTF face.")
         if process.returncode:
@@ -163,6 +165,14 @@ async def run_job(mode, data):
 @app.post("/api/render")
 async def preview(document: Resume):
     return Response(await run_job("render", document.model_dump_json().encode()), media_type="application/pdf")
+
+
+@app.post("/api/reconstruct")
+async def reconstruct(request: Request, fallback: str = "Liberation Sans"):
+    from .design import FONTS
+    if fallback not in FONTS:
+        raise HTTPException(422, "Select a bundled typeface.")
+    return Response(await run_job("layout:" + fallback, await request.body()), media_type="application/json")
 
 
 @app.post("/api/extract")

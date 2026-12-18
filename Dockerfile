@@ -24,6 +24,6 @@ USER 10001
 CMD ["uvicorn", "vitacraft.api:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]
 COPY --from=frontend /ui/frontend-notices.txt .
 COPY THIRD_PARTY_NOTICES.md .
-LABEL org.opencontainers.image.title="VitaCraft" org.opencontainers.image.version="0.1.0-rc.1"
+LABEL org.opencontainers.image.title="VitaCraft" org.opencontainers.image.version="0.1.0-rc.2"
 EXPOSE 8080
 HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 CMD ["python", "-c", "from urllib.request import urlopen;urlopen('http://127.0.0.1:8080/api/health',timeout=3)"]

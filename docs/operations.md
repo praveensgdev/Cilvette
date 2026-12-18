@@ -1,11 +1,11 @@
-# VitaCraft local operations · 0.1.0-rc.1
+# VitaCraft local operations · 0.1.0-rc.2
 
 Use Docker with Linux containers and Compose v2 or newer. Use PowerShell on Windows with Docker Desktop in Linux mode, Terminal on macOS, or a shell on Linux. Choose the image matching the Docker engine architecture (AMD64 or ARM64). Keep installation files in a private, stable directory. Run commands there. No separate language runtimes are required.
 
 ## Install
 
 - Source checkout users run `docker compose up -d --build` from the repository root. The initial build requires internet access.
-- Offline recipients with permission should verify SHA256SUMS against a trusted copy (`sha256sum -c SHA256SUMS` on Linux, `shasum -a 256 -c SHA256SUMS` on macOS, or compare `Get-FileHash .\image.tar` with its entry on Windows). Run `docker load -i image.tar` beside the packaged compose.yaml. Compare `docker image inspect vitacraft:0.1.0-rc.1 --format '{{.Id}}'` with image-id.txt. Run `docker compose up -d`.
+- Offline recipients with permission should verify SHA256SUMS against a trusted copy (`sha256sum -c SHA256SUMS` on Linux, `shasum -a 256 -c SHA256SUMS` on macOS, or compare `Get-FileHash .\image.tar` with its entry on Windows). Run `docker load -i image.tar` beside the packaged compose.yaml. Compare `docker image inspect vitacraft:0.1.0-rc.2 --format '{{.Id}}'` with image-id.txt. Run `docker compose up -d`.
 - For future private registry delivery use the packaged Compose file and set VITACRAFT_IMAGE in .env to the owner-supplied repository and immutable index digest. Authenticate with Docker before the first pull. No registry image has been published.
 
 Check `docker compose ps` for healthy status and 127.0.0.1:8080. Visit http://localhost:8080 and export a synthetic resume. If startup fails, check port conflicts, free space and `docker compose logs --tail 40 app` locally. Keep logs private. Never expose this single-user installation publicly. Anyone with local access to the port can use it. Protect the host and Docker daemon.
@@ -14,7 +14,7 @@ Check `docker compose ps` for healthy status and 127.0.0.1:8080. Visit http://lo
 
 The volume defaults to PROJECT_vitacraft-data where PROJECT usually comes from the folder name. Record its actual name with `docker compose config`. Changing the directory or project name can open an empty library. Set VITACRAFT_VOLUME in .env to select a specific volume. Only one installation should use a volume at a time. Ordinary `docker compose down` keeps it. Avoid down -v and volume pruning.
 
-Wait for Saved, close editor tabs, and stop every writer. Keep the old Compose file and image alongside the backup. Record the running image ID with `docker compose images` and retain its digest or local image archive. For example, run `docker image save -o old-image.tar vitacraft:0.1.0-rc.1` for this build. Use the actual old tag when upgrading.
+Wait for Saved, close editor tabs, and stop every writer. Keep the old Compose file and image alongside the backup. Record the running image ID with `docker compose images` and retain its digest or local image archive. For example, run `docker image save -o old-image.tar vitacraft:0.1.0-rc.2` for this build. Use the actual old tag when upgrading.
 
 Create a private backups folder with `mkdir backups` the first time. Ensure container UID 10001 can write there. On a Linux host with standard UID mapping, use a dedicated empty directory with `chmod 700 backups` and `setfacl -m u:10001:rwx backups` where ACLs are supported. Backup files are private to the container UID. On Linux use administrator access to copy them securely if necessary and retain UID 10001 read access for restore. Use a unique archive name each time.
 

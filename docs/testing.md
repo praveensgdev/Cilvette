@@ -60,3 +60,9 @@ The maintainer scripts need Python 3.11+ and a POSIX shell. The smoke test creat
 | Native AMD64, Linux host, Windows Docker Desktop, hosted CI | Pending. Repeat clean installation, restart, upgrade on a copy, restore, preview and PDF export on each. |
 
 Before sharing, review the packaged notices, native and transitive source obligations and security advisories for each architecture. Obtain owner authorization for recipients and terms. A future registry release should use Buildx for linux/amd64 and linux/arm64, verify clean pulls on both architectures and record the multi-platform digest in the delivered configuration. Registry verification is pending.
+
+## Phase 6 reconstruction
+
+The Linux ARM64 0.1.0-rc.2 build passed 29 tests and the offline replacement and recovery drill. The Classic synthetic fixture checks extracted words, link targets, five dividers, dimensions and word positions (2 pt horizontal and 0.3 pt vertical tolerance). Additional synthetic files exercise a two-column layout, blocked file links, escaped markup, fallback selection, two pages, blank input and invalid data. These bounds describe the fixture only.
+
+For manual review, export a synthetic resume and select Reconstruct PDF. Compare both canvases, check links and enable export. Change the fallback and confirm approval resets. Verify a download in the target browser and compare longer resumes page by page. Check the editor preview separately after changes to the shared PDF.js viewer. Repeat platform checks before distribution.
