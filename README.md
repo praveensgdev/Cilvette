@@ -2,7 +2,28 @@
 
 Local-first resume editor with SQLite autosave, three templates and WeasyPrint. Phase 6 candidate 0.1.0-rc.2 is ready for local review. New resumes use Liberation Sans, Standard density and A4.
 
-Run `docker compose up -d --build`, then open [VitaCraft](http://localhost:8080). The first build requires network access. After installation the editor works offline. Compose stores documents in the vitacraft-data named volume. Stop with `docker compose down` to retain it.
+## Why I built VitaCraft
+
+I used LaTeX for my resumes, but the text looked jagged on screen. I tried different fonts, colors, and font sizes, and the PDFs still looked rough to me. Switching PDF rendering engines made a noticeable difference in how the text looked on screen. That experiment led me to build VitaCraft, a resume editor that uses HTML and CSS templates and WeasyPrint for both preview and export. PDF.js displays the generated PDF in the editor.
+
+## Install and run locally
+
+You’ll need Git, access to this repository, and a running Docker engine with Linux containers and Docker Compose v2. The first build needs internet access. After that, the editor works offline.
+
+If you already have a checkout, run the Docker commands from the repository root. For a fresh checkout, run the whole block.
+
+```sh
+git clone https://github.com/praveensgdev/VitaCraft.git
+cd VitaCraft
+docker compose up -d --build --wait
+docker compose ps
+```
+
+Once the `app` service shows as healthy, open [VitaCraft](http://localhost:8080). The single app container serves the editor and uses embedded SQLite. A named Docker volume holds your resumes, presets, and uploaded fonts.
+
+From the same checkout, use `docker compose down` to stop VitaCraft and retain the volume. Run `docker compose up -d --wait` to start it again. If startup fails, check `docker compose logs --tail 40 app`.
+
+## Using VitaCraft
 
 Choose **New resume** or **Import resume**. Edit the resume name in the header and use the sections to add content. Drag sections or use their arrow buttons. In narrow windows switch between editing and PDF preview. **Export PDF** downloads the current preview after autosave and rendering finish.
 
@@ -16,7 +37,7 @@ Import VitaCraft JSON or YAML, JSON Resume, simple Markdown or text-based PDFs. 
 
 Choose **Reconstruct PDF** to approximate the original page layout of a text PDF with WeasyPrint. Compare both previews and review font mappings and links before exporting. Reconstruction is temporary. Use **Import resume** to create an editable document. [Reconstruction limits](docs/formats.md#pdf-reconstruction)
 
-## Installation and recovery
+## Offline installation and recovery
 
 See [operations](docs/operations.md) for offline installation, backups, restores, upgrades and rollback. Use the [prebuilt Compose file](distribution/compose.yaml) with an authorized image. No registry release is published. Read [third-party notices](THIRD_PARTY_NOTICES.md) and [release checks](docs/testing.md) before sharing.
 

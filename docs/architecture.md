@@ -10,6 +10,8 @@ The editor uses TypeScript, Vite, pnpm, Tailwind and shadcn/ui. Separate revisio
 
 The React app uses Vite, Tailwind and a Radix dialog primitive for import review. FastAPI serves static files and localhost API calls. The browser creates a UUID and PUTs the full snapshot with If-Match 0 for creation and the last saved revision thereafter. The SQLite adapter atomically checks revisions and accepts identical retries. Duplication creates a separate snapshot. The mounted /data volume holds SQLite. The current workflow discards uploaded PDF bytes after extracting text.
 
+The FastAPI routes validate requests and translate storage results into HTTP responses. `vitacraft.storage` owns the SQLite connection, schema version, revision-conditional resume writes and preset queries. Import, export and rendering use their existing modules inside the same app container. The storage module accepts serialized snapshots and has no dependency on templates, rendering or FastAPI.
+
 Autosave runs after 500 ms idle and serializes pending changes. Preview requests start after 450 ms idle, abort superseded fetches and cancel obsolete PDF.js paints. Each accepted blob is tied to its source draft. Export is disabled while the draft is dirty or its preview is pending. The viewer paints pages to canvas. Selectable text and hyperlinks are in the exported PDF.
 
 The pinned frontend graph is in frontend/pnpm-lock.yaml. React, Vite, Tailwind and Radix use MIT licenses, Lucide uses ISC with inherited icon notices, and PDF.js and TypeScript use Apache-2.0. FastAPI and HTTPX use MIT, Uvicorn uses BSD-3-Clause. Retain full upstream notices in the release audit.

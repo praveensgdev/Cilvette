@@ -8,6 +8,8 @@ import shutil
 import sqlite3
 from zipfile import ZipFile
 
+from .storage import DATABASE_FILE, DATABASE_VERSION
+
 
 def digest(path):
     with path.open("rb") as stream:
@@ -15,7 +17,7 @@ def digest(path):
 
 
 def check(root):
-    db = root / "resumes.sqlite"
+    db = root / DATABASE_FILE
     if not db.is_file():
         raise ValueError("No VitaCraft database in volume")
     with closing(sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)) as conn:
@@ -23,7 +25,7 @@ def check(root):
             raise ValueError("SQLite integrity check failed")
         if conn.execute("PRAGMA foreign_key_check").fetchone():
             raise ValueError("Broken foreign key")
-        if conn.execute("PRAGMA user_version").fetchone()[0] > 1:
+        if conn.execute("PRAGMA user_version").fetchone()[0] > DATABASE_VERSION:
             raise ValueError("Use a newer VitaCraft image")
         conn.execute("SELECT id, revision, updated, document FROM resumes LIMIT 0")
         conn.execute("SELECT body FROM presets LIMIT 0")

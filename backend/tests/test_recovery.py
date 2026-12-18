@@ -4,7 +4,8 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from vitacraft.api import database, health
+from vitacraft.api import health
+from vitacraft.storage import database
 from vitacraft.recovery import transfer
 
 
