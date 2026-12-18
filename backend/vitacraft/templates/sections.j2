@@ -17,19 +17,14 @@
   {% endfor %}
 {% endmacro %}
 
-{% macro education(entry, layout) %}
-<div class="academic {{ layout }}">
-  <div>
-    {% if layout == 'institution' %}
-      {% if entry.company or entry.location %}<h3 class="school"><span class="company">{{ entry.company }}</span>{% if entry.location %}<span class="location">{{ ', ' if entry.company }}{{ entry.location }}</span>{% endif %}</h3>{% endif %}
-      {{ entry.title }}
-    {% else %}
-      {% if entry.title %}<h3>{{ entry.title }}</h3>{% endif %}
-      {% if layout == 'stacked' and entry.title and (entry.company or entry.location or entry.grade) %}<br>{% elif entry.title and (entry.company or entry.location) %} — {% endif %}
-      {% if entry.company %}<span class="company">{{ entry.company }}</span>{% endif %}{% if entry.location %}<span class="location">{{ ', ' if entry.company }}{{ entry.location }}</span>{% endif %}
-    {% endif %}
-    {% if entry.grade %}{{ ' · ' if (entry.title if layout == 'institution' else entry.company or entry.location or (entry.title and layout == 'inline')) }}{{ entry.grade }}{% endif %}
-  </div>
-  {% if entry.dates %}<div class="date{% if entry.dates | length <= 4 %} year{% endif %}">{{ entry.dates }}</div>{% endif %}
+{% macro education(entry) %}
+<div class="academic">
+  <div><h3>{{ entry.title }}</h3></div>
+  {% if entry.dates %}<div class="date">{{ entry.dates }}</div>{% endif %}
 </div>
+{% if entry.company or entry.location or entry.grade %}
+<div class="education-details">
+  {% if entry.company %}<span class="company">{{ entry.company }}</span>{% endif %}{% if entry.location %}<span class="location">{{ ', ' if entry.company }}{{ entry.location }}</span>{% endif %}{% if entry.grade %}{{ ' · ' if entry.company or entry.location }}<span class="grade">{{ entry.grade }}</span>{% endif %}
+</div>
+{% endif %}
 {% endmacro %}

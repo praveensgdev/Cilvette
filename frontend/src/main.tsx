@@ -416,7 +416,6 @@ function Editor({
   const selected = sections[index];
   const education = selected?.kind === "education";
   const skills = selected?.kind === "skills";
-  const option = education ? "educationLayout" : "skillAlign";
   const fields = education
     ? {
         title: "Degree or qualification",
@@ -774,44 +773,27 @@ function Editor({
                     }
                   />
                 </label>
-                {(education || skills) && (
+                {skills && (
                   <label>
-                    {education ? "Education layout" : "Skills column alignment"}
+                    Skills column alignment
                     <select
                       className="block w-full"
                       value={
-                        doc.presentation.sections[selected.id]?.[option] ?? ""
+                        doc.presentation.sections[selected.id]?.skillAlign ?? ""
                       }
                       onChange={(e) =>
                         edit((d) => {
                           const style = (d.presentation.sections[
                             selected.id
                           ] ??= { roles: {} });
-                          if (e.target.value) style[option] = e.target.value;
-                          else delete style[option];
+                          if (e.target.value) style.skillAlign = e.target.value;
+                          else delete style.skillAlign;
                         })
                       }
                     >
-                      {education ? (
-                        <>
-                          <option value="">Template default</option>
-                          <option value="inline">
-                            Degree — college, location · year on right
-                          </option>
-                          <option value="stacked">
-                            Degree above college · year on right
-                          </option>
-                          <option value="institution">
-                            College above degree · year on right
-                          </option>
-                        </>
-                      ) : (
-                        <>
-                          <option value="">From Markdown (default left)</option>
-                          <option value="left">Left</option>
-                          <option value="right">Right</option>
-                        </>
-                      )}
+                      <option value="">From Markdown (default left)</option>
+                      <option value="left">Left</option>
+                      <option value="right">Right</option>
                     </select>
                   </label>
                 )}

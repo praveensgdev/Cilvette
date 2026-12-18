@@ -20,8 +20,5 @@ p, li { orphans: 2; widows: 2; }
 .academic { display: table; }
 .academic > div { display: table-cell; vertical-align: top; }
 .academic h3 { display: inline; font-size: inherit; }
-.academic h3.school { display: block; }
-.academic .date { width: 21%; padding-left: 6pt; text-align: right; font-weight: bold; font-size: inherit; }
+:where(.academic) .date { width: 21%; padding-left: 6pt; text-align: right; font-weight: bold; font-size: inherit; }
 article.degree + article.degree { margin-top: 3pt; }
-.academic.inline { font-weight: bold; }
-.academic .year { width: 10%; }

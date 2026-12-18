@@ -728,3 +728,24 @@ canvas {
     padding: 8px;
   }
 }
+
+.color-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.design .color-field input[type="text"] {
+  width: 10ch;
+  min-width: 10ch;
+  padding: 5px;
+  font-family: monospace;
+}
+.setting .color-field input[type="color"] {
+  width: 26px;
+  flex: 0 0 26px;
+}
+
+.setting:has(.color-field) {
+  grid-template-columns: minmax(0, 1fr) max-content 27px;
+}

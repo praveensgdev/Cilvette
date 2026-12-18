@@ -29,6 +29,7 @@ const roles: Options = {
   date: "Dates",
   company: "Company or college",
   location: "Location",
+  grade: "Grade or honors",
   text: "Body text",
 };
 const ranges: [string, string, number, number, number, number][] = [
@@ -117,6 +118,43 @@ function Numeric({
     />
   );
 }
+function ColorField({
+  label,
+  value,
+  change,
+}: {
+  label: string;
+  value: string;
+  change: (value: string) => void;
+}) {
+  const [draft, setDraft] = useState(value);
+  useEffect(() => setDraft(value), [value]);
+
+  return (
+    <div className="color-field">
+      <input
+        type="color"
+        aria-label={label + " picker"}
+        value={value}
+        onChange={(e) => change(e.target.value)}
+      />
+      <input
+        type="text"
+        aria-label={label + " hex value"}
+        value={draft}
+        spellCheck={false}
+        onChange={(e) => {
+          const text = e.target.value;
+          setDraft(text);
+          const match = /^#?([0-9a-f]{6})$/i.exec(text.trim());
+          if (match) change("#" + match[1].toLowerCase());
+        }}
+        onBlur={() => setDraft(value)}
+      />
+    </div>
+  );
+}
+
 export function DesignPanel({
   doc,
   edit,
@@ -217,11 +255,11 @@ export function DesignPanel({
     return setting(
       key,
       label,
-      <input
-        aria-label={label}
-        type="color"
+      <ColorField
+        key={scope + ":" + role + ":" + key}
+        label={label}
         value={String((global ? layout : values)[key] ?? base)}
-        onChange={(e) => change(key, e.target.value, global)}
+        change={(value) => change(key, value, global)}
       />,
       global,
     );
@@ -231,6 +269,7 @@ export function DesignPanel({
     entry: 11,
     company: 11,
     location: 10,
+    grade: 11,
     date: 10,
     contact: 10,
     text: local?.body ?? overrides.body ?? density.body,
@@ -381,12 +420,13 @@ export function DesignPanel({
         )}
         {choose("weight", "Weight", { normal: "Regular", bold: "Bold" })}
         {choose("style", "Style", { normal: "Upright", italic: "Italic" })}
-        {choose("align", "Alignment", {
-          left: "Left",
-          center: "Center",
-          right: "Right",
-          justify: "Justify",
-        })}
+        {role !== "grade" &&
+          choose("align", "Alignment", {
+            left: "Left",
+            center: "Center",
+            right: "Right",
+            justify: "Justify",
+          })}
         {color(
           "color",
           "Text color",

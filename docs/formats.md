@@ -65,7 +65,7 @@ Expect approximations in spacing, font identity, decoration, color, glyphs and r
 
 Set the section type in the content editor independently of the printed heading. Education uses the existing title, company, location and dates fields for degree, institution, location and graduation year or range. The optional grade field holds free text such as GPA or honors. JSON Resume education scores map to grade. Section notes print above the entries. Check for repeated imported text before keeping both.
 
-The default layout preserves existing entries. For a year on the right, choose a single line with degree first, degree above college, or college above degree. Longer content may wrap. The presentation section stores educationLayout as inline, stacked or institution.
+Education prints the degree and right-aligned year above the university, location and grade. Older files with an Education layout setting still load. Older entries with combined institution and date text retain that text.
 
 Skills supports headerless two-column rows with outer pipes. Use one row per line.
 
@@ -83,3 +83,7 @@ The first column is bold. Inline Markdown works in either cell. Escape a literal
 ```
 
 Skills column alignment overrides Markdown when explicitly set to left or right. The setting is stored as skillAlign in presentation.sections. Use native JSON or YAML for full fidelity. Plain Markdown carries the rows but omits design overrides.
+
+## Classic Professional experience
+
+Use separate Job title, Dates, Company or organization, and Location fields. Classic places the title on the left and dates on the right, with company and location together in italics underneath. Older entries with both company and location fields empty retain the original layout for their combined text.

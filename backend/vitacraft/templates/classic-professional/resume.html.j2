@@ -1,1 +1,14 @@
 {% extends "base.j2" %}
+{% block entry_heading %}
+  {% if section.kind == "work" and (entry.company or entry.location) %}
+    <div class="job-heading">
+      <div>{% if entry.title %}<h3>{{ entry.title }}</h3>{% endif %}</div>
+      {% if entry.dates %}<div class="date">{{ entry.dates }}</div>{% endif %}
+    </div>
+    <div class="employer">
+      {% if entry.company %}<span class="company">{{ entry.company }}</span>{% endif %}{% if entry.location %}<span class="location">{{ ' · ' if entry.company }}{{ entry.location }}</span>{% endif %}
+    </div>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

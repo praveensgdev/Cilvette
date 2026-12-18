@@ -1,1 +1,11 @@
-/* Classic uses the shared single-column print rules. */
+.job-heading { display: table; table-layout: fixed; width: 100%; }
+.job-heading > div { display: table-cell; vertical-align: top; }
+.job-heading > .date { width: 29%; padding-left: 8pt; text-align: right; }
+.employer { font-style: italic; font-weight: normal; break-after: avoid; }
+:where(.academic, .job-heading) .date {
+  font-size: 10pt;
+  font-weight: normal;
+  color: #43515a;
+  text-align: right;
+}
+.employer + ul { margin-top: 3pt; }

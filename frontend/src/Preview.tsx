@@ -37,7 +37,7 @@ export function Preview(props: PreviewProps) {
     "file" in props
       ? ([props.page, props.setPage] as const)
       : ([localPage, setLocalPage] as const);
-  const [zoom, setZoom] = useState<number | "width" | "page">("width");
+  const [zoom, setZoom] = useState<number | "width" | "page">("page");
   const [scale, setScale] = useState(1);
   const [full, setFull] = useState(false);
   const [status, setStatus] = useState("Rendering…");

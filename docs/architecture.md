@@ -34,4 +34,4 @@ POST /api/reconstruct accepts raw PDF bytes and a bundled fallback family. The b
 
 ## Section-specific formatting
 
-The content editor maps academic labels onto the existing entry fields with an optional grade. The three templates share education and skills macros in sections.j2. Education layout and skills alignment are section presentation settings, so switching templates keeps content intact. Skills pipe rows use the existing safe inline Markdown renderer for each cell. See [section formats](formats.md#education-and-skills).
+The content editor maps academic labels onto the existing entry fields with an optional grade. The three templates share education and skills macros in sections.j2. Skills alignment is a section presentation setting. Education uses a shared layout based on the structured fields. Skills pipe rows use the existing safe inline Markdown renderer for each cell. See [section formats](formats.md#education-and-skills).

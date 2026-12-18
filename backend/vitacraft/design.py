@@ -14,9 +14,9 @@ from weasyprint.urls import URLFetcherResponse
 ROOT = Path(__file__).parent / "templates"
 FONTS = ["Liberation Sans", "Source Sans 3", "Carlito", "Inter", "Liberation Serif"]
 COLOR = Annotated[str, Field(pattern=r"^#[0-9a-fA-F]{6}$")]
-Role = Literal["name", "title", "contact", "heading", "entry", "date", "text", "company", "location"]
+Role = Literal["name", "title", "contact", "heading", "entry", "date", "text", "company", "location", "grade"]
 SELECTORS = {"name": "h1", "title": ".role", "contact": ".contact", "heading": "h2",
-             "entry": "h3", "company": ".company", "location": ".location", "date": ".date", "text": ":is(p:not(.role,.contact),li)"}
+             "entry": ":is(h3,.degree-title)", "company": ".company", "location": ".location", "grade": ".grade", "date": ".date", "text": ":is(p:not(.role,.contact),li,.skills th,.skills td)"}
 
 
 def packages():
@@ -102,7 +102,7 @@ class Style(Model):
 
 
 class SectionStyle(Style):
-    educationLayout: Literal["inline", "stacked", "institution"] | None = None
+    educationLayout: Literal["inline", "stacked", "institution", "grade-column"] | None = None
     skillAlign: Literal["left", "right"] | None = None
 
 
@@ -180,6 +180,18 @@ def style_rules(design):
                 "font-style": tokens.style, "font-size": f"{tokens.size}pt" if tokens.size else None,
                 "font-family": f'"{tokens.font}", "{design.fallback}"' if tokens.font else None,
             }
+            if tokens.size:
+                if role == "company":
+                    rules.append(f"{prefix}.education-details {{font-size:{tokens.size}pt}}")
+                elif role == "location":
+                    rules.append(f"{prefix}.education-details .location {{font-size:inherit}}")
+                elif role == "grade":
+                    rules.append(f"{prefix}.education-details .grade {{font-size:inherit}}")
+            if design.template == "classic-professional" and tokens.size:
+                if role == "company":
+                    rules.append(f"{prefix}.employer {{font-size:{tokens.size}pt}}")
+                elif role == "location":
+                    rules.append(f"{prefix}.employer .location {{font-size:inherit}}")
             declarations = ";".join(f"{key}:{value}" for key, value in properties.items() if value)
             rules.append(f"{prefix}{SELECTORS[role]} {{{declarations}}}")
     return "\n".join([*rules, design.css])

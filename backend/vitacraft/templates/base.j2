@@ -32,18 +32,20 @@ h2 { font-size: {{ base.heading }}pt; margin-top: {{ base.gap }}pt; }
 <section id="s-{{ section.id }}" style="--accent: {{ styles[section.id].color }}; font-size: {{ styles[section.id].body }}pt">
   {% if section.title %}<h2>{{ section.title }}</h2>{% endif %}
   {% set style = styles[section.id] %}
-  {% set academic = section.kind == "education" and style.get("educationLayout") %}
   {% if section.kind == "skills" and section.text %}
     {{ formats.skills(section.text, style) }}
   {% elif section.text %}<p style="white-space: pre-line">{{ section.text | md }}</p>{% endif %}
   {% for entry in section.entries %}
+  {% set academic = section.kind == "education" and (entry.company or entry.location or entry.grade or entry.dates | length == 4) %}
   <article{% if academic %} class="degree"{% endif %}>
     {% if academic %}
-      {{ formats.education(entry, academic) }}
+      {{ formats.education(entry) }}
     {% else %}
+    {% block entry_heading scoped %}
     <h3>{{ entry.title }}{% if entry.company %}<span class="company">{% if entry.title %} · {% endif %}{{ entry.company }}</span>{% endif %}</h3>
     {% if entry.dates or entry.location %}<div class="date">{{ entry.dates }}{% if entry.location %}<span class="location">{% if entry.dates %} · {% endif %}{{ entry.location }}</span>{% endif %}</div>{% endif %}
-    {% if entry.grade %}<div>{{ entry.grade }}</div>{% endif %}
+    {% endblock %}
+    {% if entry.grade %}<div class="grade">{{ entry.grade }}</div>{% endif %}
     {% endif %}
     {% if entry.description %}<p>{{ entry.description | md }}</p>{% endif %}
     {% if entry.highlights %}
