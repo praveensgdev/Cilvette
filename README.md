@@ -1,6 +1,10 @@
 # VitaCraft
 
-Local-first resume editor with SQLite autosave, four templates and WeasyPrint. New resumes use Liberation Sans, Standard density and A4.
+VitaCraft is a highly configurable, local-first resume builder with SQLite autosave and PDF export powered by WeasyPrint.
+
+Choose from four templates, add and reorder sections, and adjust fonts, colors, spacing, bullets, dividers, and paper size. Fine-tune typography for the whole resume or individual sections, upload custom fonts, and save reusable design presets. Your resume content carries over when you switch templates. See [Using VitaCraft](#using-vitacraft).
+
+New resumes use Liberation Sans, Standard density and A4.
 
 ## Why I built VitaCraft
 
@@ -51,4 +55,4 @@ From backend run `uv sync --locked` and `uv run uvicorn vitacraft.api:app --relo
 
 See [verification](docs/testing.md), [requirements](docs/requirements.md), [architecture](docs/architecture.md), [roadmap](docs/roadmap.md), [design system](docs/design-system.md), [template contract](docs/template-spec.md) and [design boards](docs/design/README.md).
 
-All rights reserved for original VitaCraft materials. Reuse and redistribution require permission where applicable. Third-party components retain their licenses.
+Use of VitaCraft's original materials requires prior written permission as described in the [LICENSE](LICENSE). Third-party components retain their own licenses. See [third-party notices](THIRD_PARTY_NOTICES.md).
