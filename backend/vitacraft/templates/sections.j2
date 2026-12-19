@@ -28,3 +28,28 @@
 </div>
 {% endif %}
 {% endmacro %}
+
+{% macro resume_section(section, style) %}
+<section id="s-{{ section.id }}" style="--accent: {{ style.color }}; font-size: {{ style.body }}pt">
+  {% if section.title %}<h2>{{ section.title }}</h2>{% endif %}
+  {% if section.kind == "skills" and section.text %}
+    {{ skills(section.text, style) }}
+  {% elif section.text %}<p style="white-space: pre-line">{{ section.text | md }}</p>{% endif %}
+  {% for entry in section.entries %}
+  {% set academic = section.kind == "education" and (entry.company or entry.location or entry.grade or entry.dates | length == 4) %}
+  <article{% if academic %} class="degree"{% endif %}>
+    {% if academic %}
+      {{ education(entry) }}
+    {% else %}
+    <h3>{{ entry.title }}{% if entry.company %}<span class="company">{% if entry.title %} · {% endif %}{{ entry.company }}</span>{% endif %}</h3>
+    {% if entry.dates or entry.location %}<div class="date">{{ entry.dates }}{% if entry.location %}<span class="location">{% if entry.dates %} · {% endif %}{{ entry.location }}</span>{% endif %}</div>{% endif %}
+    {% if entry.grade %}<div class="grade">{{ entry.grade }}</div>{% endif %}
+    {% endif %}
+    {% if entry.description %}<p>{{ entry.description | md }}</p>{% endif %}
+    {% if entry.highlights %}
+    <ul>{% for highlight in entry.highlights %}<li>{{ highlight | md }}</li>{% endfor %}</ul>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endmacro %}

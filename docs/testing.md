@@ -34,9 +34,11 @@ See the [dependency review](research.md) for direct packages. fontTools 4.69.1 i
 
 ## Phase 3 checks
 
-The Docker suite includes all 18 combinations of three templates, three densities and two page sizes. It checks content preservation, distinct page images, CSS rejection, role precedence, preset persistence and conflict handling, and a private test upload using an installed OFL monospace font. The latter checks both the internal font ID and equal advance widths. Classic keeps the original ARM64 pixel comparison. Technical and Modern Minimal await owner visual approval.
+The Docker suite includes all 24 combinations of four templates, three densities and two page sizes. It checks content preservation, distinct page images, CSS rejection, role precedence, preset persistence and conflict handling, and a private test upload using an installed OFL monospace font. The latter checks both the internal font ID and equal advance widths. Classic keeps the original ARM64 pixel comparison. Technical, Modern Minimal and Navy Sidebar await owner visual approval.
 
 In a fresh resume, check Classic Professional, Standard, Liberation Sans and A4. Switch to Modern Minimal, Spacious, Inter and Letter. Reopen and verify those choices. For presets with repeated custom sections verify destination order. Use the reset arrow on a section heading and confirm its global style returns.
+
+For Navy Sidebar, the synthetic pagination test checks both columns across pages, contact links, and hidden sections. Continuation pages keep the same column widths, so a sidebar with no remaining content leaves an empty navy stripe. Text extraction order depends on how the external reader interprets the two columns. Review imported text and saved color overrides after switching to the dark sidebar.
 
 ## Phase 4 checks
 

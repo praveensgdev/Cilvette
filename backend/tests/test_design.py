@@ -35,11 +35,19 @@ class DesignTests(unittest.TestCase):
                         self.resume.pdf.pageSize = size
                         with pdfplumber.open(io.BytesIO(render(self.resume))) as pdf:
                             self.assertAlmostEqual(pdf.pages[0].width, 612 if size == "Letter" else 595.28, delta=.1)
-                            self.assertIn("accessibility audits", " ".join(" ".join(p.extract_text() for p in pdf.pages).split()))
+                            skills_pages = pdf.pages
+                            if key == "navy-sidebar":
+                                margin = TEMPLATES[key]["density"][density]["margin"] * 72 / 25.4
+                                skills_pages = [
+                                    page.crop((0, 0, margin + 0.32 * (page.width - 2 * margin), page.height))
+                                    for page in pdf.pages
+                                ]
+                            text = " ".join(page.extract_text() for page in skills_pages)
+                            self.assertIn("accessibility audits", " ".join(text.split()))
                             if density == "standard" and size == "A4":
                                 fingerprints.add(pdf.pages[0].to_image(resolution=48).original.tobytes())
                         self.assertEqual(self.resume.content.model_dump_json(), original)
-        self.assertEqual(len(fingerprints), 3)
+        self.assertEqual(len(fingerprints), len(TEMPLATES))
 
     def test_safe_styles(self):
         for css in ["@import 'x';", "p {color:url(file:///x);}", "</style>", "h2 { letter-spacing: 900pt; }"]:

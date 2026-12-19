@@ -1,0 +1,50 @@
+@page {
+  background: linear-gradient(to right, #1b324d 32%, #fff 32%);
+  background-repeat: no-repeat;
+  background-origin: content-box;
+  background-clip: content-box;
+}
+
+.sidebar-layout {
+  display: grid;
+  grid-template-columns: 32% 68%;
+}
+.sidebar {
+  padding: 16pt 12pt;
+  color: var(--sidebar-text);
+}
+.sidebar-layout main {
+  grid-column: 2;
+  padding: 16pt 0 0 16pt;
+}
+.sidebar-layout header {
+  border-bottom: 1.5pt solid var(--accent);
+  padding-bottom: 7pt;
+}
+.sidebar-layout h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.8pt;
+}
+:where(.sidebar) h2, :where(.sidebar) h3, :where(.sidebar) .contact, :where(.sidebar) .date {
+  color: var(--sidebar-text);
+}
+:where(.sidebar) h2 { border-bottom-color: #71879f; }
+:where(.sidebar) a {
+  color: #c5e4ff;
+  text-decoration: underline;
+}
+.sidebar-contact { break-inside: avoid; }
+.sidebar-contact .contact { white-space: pre-line; }
+.sidebar .skills th:first-child { width: 42%; padding-right: 5pt; }
+
+/* Keep the heading with its own entry and allow a break after a short entry. */
+.sidebar-layout :is(h3, .date):last-child { break-after: auto; }
+
+/* Dates have the full sidebar width available beneath the degree title. */
+.sidebar-layout .academic, .sidebar-layout .academic > div { display: block; }
+:where(.sidebar-layout .academic) .date {
+  width: auto;
+  padding-left: 0;
+  text-align: left;
+  font-weight: normal;
+}

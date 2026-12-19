@@ -1,6 +1,6 @@
 # VitaCraft
 
-Local-first resume editor with SQLite autosave, three templates and WeasyPrint. New resumes use Liberation Sans, Standard density and A4.
+Local-first resume editor with SQLite autosave, four templates and WeasyPrint. New resumes use Liberation Sans, Standard density and A4.
 
 ## Why I built VitaCraft
 
@@ -29,9 +29,11 @@ Choose **New resume** or **Import resume**. Edit the resume name in the header a
 
 Use **Add degree** in Education to enter the university, graduation year and grade. In Skills, use **Add skill row** for a two-column list. See [education and skills formatting](docs/formats.md#education-and-skills).
 
-Open **Design** to choose Classic Professional, Technical or Modern Minimal. Adjust paper, density, typography, spacing, bullets and dividers. Under Typography, choose an element to adjust its text case and letter spacing. Use **Apply to** to target a section. The reset arrows restore inherited settings. **Reset all** restores the initial design and paper size.
+Open **Design** to choose Classic Professional, Modern Minimal, Navy Sidebar or Technical. Adjust paper, density, typography, spacing, bullets and dividers. Under Typography, choose an element to adjust its text case and letter spacing. Use **Apply to** to target a section. The reset arrows restore inherited settings. **Reset all** restores the initial design and paper size.
 
 Classic Professional uses subtle section rules and left-aligned experience dates. Technical uses a centered header, uppercase section headings, and square bullets.
+
+Navy Sidebar places contact details, Education and Skills sections on the left. The name, professional title, summary, experience, projects and custom sections appear on the right. Add separate contact lines in **Personal information**, or add a Skills section titled Languages or Tools to give it a separate heading in the sidebar.
 
 Use **Reusable presets** to save a design locally and apply it to another resume. **Design → Font family** includes Latin Modern Roman, Lato, and Open Sans. The Fonts panel accepts static Latin TTF and OTF files up to 5 MB per face. Back up the whole data volume to retain uploaded faces and presets together with resumes.
 

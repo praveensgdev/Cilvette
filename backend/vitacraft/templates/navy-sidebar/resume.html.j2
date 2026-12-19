@@ -1,0 +1,28 @@
+{% extends "base.j2" %}
+{% block content %}
+{% set sidebar_kinds = ("education", "skills") %}
+<div class="sidebar-layout" style="--sidebar-text: {{ base.sidebarColor }}">
+  <aside class="sidebar">
+    {% if person.contact.strip() %}
+    <div class="sidebar-contact">
+      <h2>Contact</h2>
+      <p class="contact">{{ person.contact | md }}</p>
+    </div>
+    {% endif %}
+    {% for section in doc.content.sections if section.kind in sidebar_kinds and not section.hidden and (section.entries or section.text) %}
+      {{ formats.resume_section(section, styles[section.id]) }}
+    {% endfor %}
+  </aside>
+  <main>
+    {% if person.name.strip() or person.label.strip() %}
+    <header>
+      {% if person.name.strip() %}<h1>{{ person.name }}</h1>{% endif %}
+      {% if person.label.strip() %}<p class="role">{{ person.label }}</p>{% endif %}
+    </header>
+    {% endif %}
+    {% for section in doc.content.sections if section.kind not in sidebar_kinds and not section.hidden and (section.entries or section.text) %}
+      {{ formats.resume_section(section, styles[section.id]) }}
+    {% endfor %}
+  </main>
+</div>
+{% endblock %}

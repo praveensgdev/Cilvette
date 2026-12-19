@@ -33,8 +33,14 @@ class SectionTests(unittest.TestCase):
                 with self.subTest(template=template, layout=layout), pdfplumber.open(BytesIO(render(restored))) as pdf:
                     page = pdf.pages[-1]
                     words = {w["text"]: w for w in page.extract_words()}
-                    self.assertAlmostEqual(words["2021"]["x1"], words["2019"]["x1"], delta=0.5)
-                    self.assertGreater(words["2021"]["x0"], page.width * 0.8)
+                    if template == "navy-sidebar":
+                        self.assertAlmostEqual(words["2021"]["x0"], words["Master"]["x0"], delta=0.5)
+                        self.assertAlmostEqual(words["2019"]["x0"], words["Bachelor"]["x0"], delta=0.5)
+                        self.assertLess(words["Master"]["x0"], words["Sofía"]["x0"])
+                        self.assertAlmostEqual(words["Master"]["x0"], words["Languages"]["x0"], delta=0.5)
+                    else:
+                        self.assertAlmostEqual(words["2021"]["x1"], words["2019"]["x1"], delta=0.5)
+                        self.assertGreater(words["2021"]["x0"], page.width * 0.8)
                     self.assertIn("GPA", words)
                     delta = words["Lakeview"]["top"] - words["Master"]["top"]
                     self.assertGreater(delta, 5)
@@ -90,8 +96,12 @@ class SectionTests(unittest.TestCase):
             doc.presentation.template = template
             with pdfplumber.open(BytesIO(render(doc))) as pdf:
                 words = {w["text"]: w for w in pdf.pages[-1].extract_words(extra_attrs=["fontname", "size"])}
-                self.assertAlmostEqual(words["GPA"]["top"], words["Ottawa"]["top"], delta=1)
-                self.assertAlmostEqual(words["Bachelor"]["top"], words["2019"]["top"], delta=1)
+                if template == "navy-sidebar":
+                    self.assertAlmostEqual(words["GPA"]["top"], words["Ottawa"]["top"], delta=15)
+                    self.assertGreater(words["2019"]["top"], words["Bachelor"]["top"])
+                else:
+                    self.assertAlmostEqual(words["GPA"]["top"], words["Ottawa"]["top"], delta=1)
+                    self.assertAlmostEqual(words["Bachelor"]["top"], words["2019"]["top"], delta=1)
                 self.assertGreater(words["GPA"]["top"], words["2019"]["top"])
                 self.assertNotIn("Bold", words["GPA"]["fontname"])
                 for word in ("North", "Ottawa", "GPA"):
@@ -134,3 +144,44 @@ class SectionTests(unittest.TestCase):
             self.assertGreater(education["x1"], page.width * 0.9)
             self.assertNotIn("Bold", experience["fontname"])
             self.assertIn("Bold", education["fontname"])
+
+    def test_navy_sidebar_keeps_columns_and_content_on_continuation_pages(self):
+        doc = example()
+        doc.presentation.template = "navy-sidebar"
+        work = doc.content.sections[1]
+        skills = doc.content.sections[-1]
+        work.entries = [
+            Entry(id=f"job-{i}", title=f"Role{i:02}", company="Example Studio", dates="2020–2021")
+            for i in range(30)
+        ]
+        skills.text = "\n".join(
+            f"Skill{i:02} — Evaluation and design tools" for i in range(40)
+        )
+        doc.content.sections[0].hidden = True
+        with pdfplumber.open(BytesIO(render(doc))) as pdf:
+            pages = [page.extract_words() for page in pdf.pages]
+            first = {word["text"]: word for word in pages[0]}
+            self.assertLess(first["CONTACT"]["x0"], first["Sofía"]["x0"])
+            self.assertEqual(
+                {link["uri"] for link in pdf.pages[0].hyperlinks},
+                {"mailto:sofia@example.com", "https://example.com/work"},
+            )
+            self.assertGreater(len(pages), 1)
+            for prefix, count in (("Role", 30), ("Skill", 40)):
+                matches = [
+                    word for page in pages for word in page
+                    if word["text"].startswith(prefix) and word["text"][len(prefix):].isdigit()
+                ]
+                self.assertEqual([word["text"] for word in matches],
+                                 [f"{prefix}{i:02}" for i in range(count)])
+                self.assertTrue(any(word in pages[1] for word in matches))
+                for word in matches:
+                    self.assertAlmostEqual(word["x0"], first[f"{prefix}00"]["x0"], delta=0.5)
+            for page in pages:
+                self.assertNotIn("PROFILE", {word["text"] for word in page})
+            for page in pdf.pages:
+                self.assertTrue(all(0 <= char["top"] <= char["bottom"] <= page.height
+                                    for char in page.chars))
+                image = page.to_image(resolution=48).original
+                self.assertEqual(image.getpixel((round(image.width * 0.05), image.height // 2)),
+                                 (27, 50, 77))

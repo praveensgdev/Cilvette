@@ -11,7 +11,7 @@ import {
 type Template = {
   id: string;
   title: string;
-  defaults: { color: string };
+  defaults: { color: string; sidebarColor?: string };
   density: Record<string, Values>;
 };
 type Catalog = {
@@ -211,6 +211,14 @@ export function DesignPanel({
     ),
   );
   const accent = local?.color ?? overrides.color ?? template.defaults.color;
+  const sidebarScope = doc.content.sections.some(
+    (section) =>
+      section.id === scope && ["education", "skills"].includes(section.kind),
+  );
+  const sidebarColor =
+    role === "contact" || sidebarScope
+      ? template.defaults.sidebarColor
+      : undefined;
   function change(key: string, value?: string | number, global = false) {
     edit((d) => {
       const p = d.presentation;
@@ -320,8 +328,8 @@ export function DesignPanel({
           {message}
         </div>
       )}
-      <h3>Template</h3>
-      <div className="gallery">
+      <h3 id="template-gallery-heading">Template</h3>
+      <section className="gallery" aria-labelledby="template-gallery-heading">
         {catalog.templates.map((item) => (
           <button
             key={item.id}
@@ -333,7 +341,7 @@ export function DesignPanel({
             {item.title}
           </button>
         ))}
-      </div>
+      </section>
       <h3>Density</h3>
       <div className="modes">
         {Object.keys(template.density).map((key) => (
@@ -459,6 +467,7 @@ export function DesignPanel({
           "Text color",
           String(
             inherited.color ??
+              sidebarColor ??
               (["name", "heading", "title"].includes(role)
                 ? accent
                 : ["date", "contact", "location"].includes(role)
