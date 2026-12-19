@@ -1,0 +1,12 @@
+header { text-align: center; }
+h2 { text-transform: uppercase; letter-spacing: 1pt; border-bottom-color: var(--accent); }
+h3 { color: var(--accent); }
+ul { list-style-type: square; }
+li + li { margin-top: 0; }
+
+.work-heading { margin-bottom: 3pt; break-inside: avoid; break-after: avoid; }
+.work-heading:last-child { margin-bottom: 0; break-after: auto; }
+.work-heading-row { display: flex; align-items: baseline; gap: 10pt; }
+.work-heading-row > * { min-width: 0; }
+.work-heading-right { margin: 0 0 0 auto; max-width: 34%; text-align: right; }
+:where(.work-heading) .location { color: #43515a; }

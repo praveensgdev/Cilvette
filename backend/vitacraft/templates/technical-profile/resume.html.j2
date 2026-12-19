@@ -1,0 +1,24 @@
+{% extends "technical/resume.html.j2" %}
+
+{% macro work_heading(entry) %}
+{% if entry.title | trim or entry.dates | trim or entry.company | trim or entry.location | trim %}
+<div class="work-heading">
+  {% if entry.title | trim or entry.dates | trim %}
+  <div class="work-heading-row">
+    {% if entry.title | trim %}<h3>{{ entry.title }}</h3>{% endif %}
+    {% if entry.dates | trim %}<div class="date work-heading-right">{{ entry.dates }}</div>{% endif %}
+  </div>
+  {% endif %}
+  {% if entry.company | trim or entry.location | trim %}
+  <div class="work-heading-row">
+    {% if entry.company | trim %}<div class="company">{{ entry.company }}</div>{% endif %}
+    {% if entry.location | trim %}<div class="location work-heading-right">{{ entry.location }}</div>{% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+{% endmacro %}
+
+{% block section_content %}
+  {{ formats.resume_section(section, styles[section.id], work_heading) }}
+{% endblock %}

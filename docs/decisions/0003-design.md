@@ -11,3 +11,5 @@ The advanced editor allows only validated text transforms, decoration and bounde
 Typography exposes text case and bounded letter spacing as typed element settings. A reset removes the value from the selected scope. Template defaults stay in print CSS, and a section can inherit a document-wide override.
 
 Navy Sidebar derives column placement at render time from the existing section kinds. A second Skills section can carry a label such as Languages. The template sets light text defaults for the navy column. Existing typography overrides still apply when changing templates.
+
+Technical Profile is a separate template package. It reuses the Technical page header and the shared section renderer, supplies a two-row Experience heading, and sets its own density and bullet defaults.

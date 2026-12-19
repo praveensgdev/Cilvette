@@ -30,7 +30,7 @@ h2 { font-size: {{ base.heading }}pt; margin-top: {{ base.gap }}pt; }
 </header>
 {% endblock %}
 {% for section in doc.content.sections if not section.hidden and (section.entries or section.text) %}
-  {{ formats.resume_section(section, styles[section.id]) }}
+  {% block section_content scoped %}{{ formats.resume_section(section, styles[section.id]) }}{% endblock %}
 {% endfor %}
 {% endblock %}
 </body>

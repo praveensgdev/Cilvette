@@ -23,6 +23,44 @@ def example():
 
 
 class SectionTests(unittest.TestCase):
+    def test_technical_profile_experience_layout_and_spacing(self):
+        doc = example()
+        job = Entry(
+            id="job", title="Engineer", company="Fieldwork", dates="2022–2024",
+            location="Kelowna", highlights=["Recorded observations", "Published findings"],
+        )
+        job_without_metadata = Entry(
+            id="legacy", title="Consultant", company=" ", location=" ",
+            highlights=["Reviewed datasets"],
+        )
+        doc.content.sections[0].text = "Designs accessible services."
+        doc.content.sections[1].entries = [job, job_without_metadata]
+
+        def positions(template):
+            doc.presentation.template = template
+            with pdfplumber.open(BytesIO(render(doc))) as pdf:
+                return {word["text"]: word for word in pdf.pages[0].extract_words()}
+
+        technical = positions("technical")
+        profile = positions("technical-profile")
+        role, company = profile["Engineer"], profile["Fieldwork"]
+        date, location = profile["2022–2024"], profile["Kelowna"]
+        self.assertAlmostEqual(role["bottom"], date["bottom"], delta=2)
+        self.assertAlmostEqual(company["bottom"], location["bottom"], delta=1)
+        self.assertAlmostEqual(role["x0"], company["x0"], delta=0.1)
+        self.assertAlmostEqual(date["x1"], location["x1"], delta=0.1)
+        self.assertGreater(date["x0"], role["x1"])
+        self.assertGreater(company["top"], role["bottom"])
+        self.assertAlmostEqual(technical["Engineer"]["top"], technical["Fieldwork"]["top"], delta=0.1)
+
+        job_without_metadata.company = job_without_metadata.location = ""
+        without_metadata = positions("technical-profile")
+        self.assertAlmostEqual(profile["Reviewed"]["top"], without_metadata["Reviewed"]["top"], delta=0.1)
+        self.assertLess(profile["Published"]["top"] - profile["Recorded"]["top"],
+                        technical["Published"]["top"] - technical["Recorded"]["top"])
+        self.assertGreater(profile["EXPERIENCE"]["top"] - profile["services."]["bottom"],
+                           technical["EXPERIENCE"]["top"] - technical["services."]["bottom"])
+
     def test_layouts(self):
         doc = example()
         for template in TEMPLATES:

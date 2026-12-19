@@ -1,0 +1,49 @@
+{
+  "id": "technical-profile",
+  "version": 1,
+  "contract": 1,
+  "author": "VitaCraft",
+  "license": "All rights reserved",
+  "defaults": {
+    "color": "#174679"
+  },
+  "density": {
+    "compact": {
+      "name": 22,
+      "title": 12,
+      "heading": 11,
+      "body": 9.5,
+      "leading": 1.15,
+      "margin": 12.7,
+      "gap": 12
+    },
+    "standard": {
+      "name": 24,
+      "title": 14,
+      "heading": 12,
+      "body": 10,
+      "leading": 1.2,
+      "margin": 15,
+      "gap": 16
+    },
+    "spacious": {
+      "name": 26,
+      "title": 14,
+      "heading": 13,
+      "body": 11,
+      "leading": 1.25,
+      "margin": 20,
+      "gap": 18
+    }
+  },
+  "title": "Technical Profile",
+  "layout": "single-column",
+  "capabilities": [
+    "typography",
+    "spacing",
+    "sections",
+    "dividers",
+    "bullets",
+    "css"
+  ]
+}

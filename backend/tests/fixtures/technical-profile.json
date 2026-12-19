@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "name": "Amira Patel — Systems Engineering",
+  "content": {
+    "basics": {
+      "name": "Amira Patel",
+      "label": "Systems Engineer",
+      "contact": "amira@example.com · [Portfolio](https://example.com/amira)"
+    },
+    "sections": [
+      {"id": "summary", "kind": "summary", "title": "Summary", "text": "Systems engineer building reliable tools for environmental monitoring and field research."},
+      {"id": "experience", "kind": "work", "title": "Experience", "entries": [
+        {"id": "north", "title": "Senior Systems Engineer", "dates": "May 2022 – Present",
+          "company": "Northline Research", "location": "Montréal, QC",
+          "highlights": ["Built monitoring tools for remote air quality stations across three provinces.", "Reduced the time to diagnose sensor faults by **35%** through automated checks and weekly calibration reports."]},
+        {"id": "lake", "title": "Software Developer", "dates": "Jun 2018 – Apr 2022",
+          "company": "Lakefront Labs", "location": "Toronto, ON",
+          "highlights": ["Designed a dashboard for reviewing field measurements and tracking maintenance requests.", "Introduced a shared test suite for data imports and validation rules."]}
+      ]},
+      {"id": "projects", "kind": "projects", "title": "Projects", "entries": [
+        {"id": "fieldnotes", "title": "Fieldnotes", "company": "Independent Project", "description": "Python, SQLite, QGIS",
+          "highlights": ["Built a local catalogue of field observations with search and map export."]}
+      ]},
+      {"id": "education", "kind": "education", "title": "Education", "entries": [
+        {"id": "degree", "title": "Bachelor of Engineering", "company": "Lakeview University", "dates": "2018"}
+      ]}
+    ]
+  },
+  "presentation": {"template": "technical-profile"}
+}

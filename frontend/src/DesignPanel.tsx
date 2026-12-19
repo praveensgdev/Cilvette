@@ -513,7 +513,9 @@ export function DesignPanel({
         {color(
           "divider",
           "Divider color",
-          template.id === "technical" ? accent : "#8fa3ab",
+          ["technical", "technical-profile"].includes(template.id)
+            ? accent
+            : "#8fa3ab",
           true,
         )}
         <p>Set divider thickness to zero to hide it.</p>

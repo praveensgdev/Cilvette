@@ -2,7 +2,7 @@
 
 VitaCraft is a highly configurable, local-first resume builder with SQLite autosave and PDF export powered by WeasyPrint.
 
-Choose from four templates, add and reorder sections, and adjust fonts, colors, spacing, bullets, dividers, and paper size. Fine-tune typography for the whole resume or individual sections, upload custom fonts, and save reusable design presets. Your resume content carries over when you switch templates. See [Using VitaCraft](#using-vitacraft).
+Choose from five templates, add and reorder sections, and adjust fonts, colors, spacing, bullets, dividers, and paper size. Fine-tune typography for the whole resume or individual sections, upload custom fonts, and save reusable design presets. Your resume content carries over when you switch templates. See [Using VitaCraft](#using-vitacraft).
 
 New resumes use Liberation Sans, Standard density and A4.
 
@@ -33,9 +33,11 @@ Choose **New resume** or **Import resume**. Edit the resume name in the header a
 
 Use **Add degree** in Education to enter the university, graduation year and grade. In Skills, use **Add skill row** for a two-column list. See [education and skills formatting](docs/formats.md#education-and-skills).
 
-Open **Design** to choose Classic Professional, Modern Minimal, Navy Sidebar or Technical. Adjust paper, density, typography, spacing, bullets and dividers. Under Typography, choose an element to adjust its text case and letter spacing. Use **Apply to** to target a section. The reset arrows restore inherited settings. **Reset all** restores the initial design and paper size.
+Open **Design** to choose Classic Professional, Modern Minimal, Navy Sidebar, Technical or Technical Profile. Adjust paper, density, typography, spacing, bullets and dividers. Under Typography, choose an element to adjust its text case and letter spacing. Use **Apply to** to target a section. The reset arrows restore inherited settings. **Reset all** restores the initial design and paper size.
 
 Classic Professional uses subtle section rules and left-aligned experience dates. Technical uses a centered header, uppercase section headings, and square bullets.
+
+Technical Profile pairs the role with a right-aligned date, then the company with a right-aligned location. It uses close-set bullets and more space before each section heading. Saved design overrides still apply when you switch templates.
 
 Navy Sidebar places contact details, Education and Skills sections on the left. The name, professional title, summary, experience, projects and custom sections appear on the right. Add separate contact lines in **Personal information**, or add a Skills section titled Languages or Tools to give it a separate heading in the sidebar.
 

@@ -44,4 +44,6 @@ The content editor maps academic labels onto the existing entry fields with an o
 
 Classic Professional uses the shared work heading layout with the title and employer together, followed by dates and location. Its template renders the existing experience fields directly.
 
+Technical Profile supplies its own work heading to the shared section renderer. It renders role and dates on the first row and company and location on the second, using the existing content fields and typography roles. The density manifest sets the default section spacing, and package CSS sets the bullet spacing.
+
 Navy Sidebar overrides the page content block and distributes the visible sections by kind. Contact, Education and Skills flow in the left grid track and the remaining sections flow in the right track. Each track preserves its section order. The stylesheet sets the sidebar background on each page and places structured education dates beneath the degree title.
