@@ -31,6 +31,8 @@ From the same checkout, use `docker compose down` to stop VitaCraft and retain t
 
 Choose **New resume** or **Import resume**. Edit the resume name in the header and use the sections to add content. Drag sections or use their arrow buttons. In narrow windows switch between editing and PDF preview. **Export PDF** downloads the current preview after autosave and rendering finish.
 
+Use inline Markdown in body text and highlight bullets. Type `**bold text**` for **bold text** or `*italic text*` for *italic text*.
+
 Use **Add degree** in Education to enter the university, graduation year and grade. In Skills, use **Add skill row** for a two-column list. See [education and skills formatting](docs/formats.md#education-and-skills).
 
 Open **Design** to choose Classic Professional, Modern Minimal, Navy Sidebar, Technical or Technical Profile. Adjust paper, density, typography, spacing, bullets and dividers. Under Typography, choose an element to adjust its text case and letter spacing. Use **Apply to** to target a section. The reset arrows restore inherited settings. **Reset all** restores the initial design and paper size.
