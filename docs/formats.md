@@ -84,6 +84,12 @@ The first column is bold. Inline Markdown works in either cell. Escape a literal
 
 Skills column alignment overrides Markdown when explicitly set to left or right. The setting is stored as skillAlign in presentation.sections. Use native JSON or YAML for full fidelity. Plain Markdown carries the rows but omits design overrides.
 
+## Projects
+
+Use **Project name** for the title and **Project type or organization** for context such as Personal Project or a client name. Dates and location are optional and share a line when both are present. Use **Project details** for supporting text such as a tech stack, methods, or materials, and **Highlights** for bullets.
+
+Existing project descriptions appear in **Project details**. All templates give the details paragraph extra space before the highlights when both are present. Blank details take up no space. Long details wrap at the width of the template.
+
 ## Classic Professional experience
 
 Use separate Job title, Dates, Company or organization, and Location fields. Classic puts the title and company on one line, with dates and location on a left-aligned line underneath. Older entries with combined text retain that text.

@@ -113,6 +113,7 @@ class Layout(Style):
     leading: float | None = Field(None, ge=1, le=2)
     margin: float | None = Field(None, ge=8, le=35)
     gap: float | None = Field(None, ge=0, le=40)
+    entryGap: float | None = Field(None, ge=0, le=40, exclude_if=lambda value: value is None)
     paragraph: float | None = Field(None, ge=0, le=24)
     divider: COLOR | None = None
     thickness: float | None = Field(None, ge=0, le=4)
@@ -168,6 +169,7 @@ def style_rules(design):
     rules = []
     layout = design.overrides
     for selector, prop, value, unit in [
+        ("body", "--entry-gap", layout.entryGap, "pt"),
         ("section p, li", "margin-bottom", layout.paragraph, "pt"),
         ("h2", "border-bottom-color", layout.divider, ""),
         ("h2", "border-bottom-width", layout.thickness, "pt"),

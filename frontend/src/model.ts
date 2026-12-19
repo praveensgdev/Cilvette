@@ -30,7 +30,12 @@ export type Design = {
   density: string;
   font: string;
   fallback: string;
-  overrides: Overrides & { margin?: number; leading?: number; gap?: number };
+  overrides: Overrides & {
+    margin?: number;
+    leading?: number;
+    gap?: number;
+    entryGap?: number;
+  };
   sections: Record<string, Overrides>;
   css: string;
 };

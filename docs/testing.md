@@ -40,6 +40,10 @@ In a fresh resume, check Classic Professional, Standard, Liberation Sans and A4.
 
 For Navy Sidebar, the synthetic pagination test checks both columns across pages, contact links, and hidden sections. Continuation pages keep the same column widths, so a sidebar with no remaining content leaves an empty navy stripe. Text extraction order depends on how the external reader interprets the two columns. Review imported text and saved color overrides after switching to the dark sidebar.
 
+The Projects rendering check covers each template with filled, empty, and whitespace-only details. It measures the separation from the first highlight and confirms the title retains its project type or organization. Long details wrap like body text, so their height depends on the font and column width.
+
+Entry gap checks measure the PDF positions of jobs, projects and degrees at the template default, zero and a custom spacing. They also check that changing entry gap preserves the gap before the next section. The control sets the margin between entries. Text line height and margins inside an entry also contribute to visible spacing.
+
 Technical Profile checks Experience row alignment, omission of empty rows, and its section and bullet spacing relative to Technical. Long fields wrap within each side of the row. Legacy entries with precombined fields print their text as saved.
 
 ## Phase 4 checks

@@ -32,10 +32,11 @@ const roles: Options = {
   grade: "Grade or honors",
   text: "Body text",
 };
-const ranges: [string, string, number, number, number, number][] = [
+const ranges: [string, string, number, number, number, number?][] = [
   ["margin", "Margins · mm", 8, 35, 0.1, 15],
   ["leading", "Line height", 1, 2, 0.05, 1.3],
   ["gap", "Section gap · pt", 0, 40, 0.5, 10],
+  ["entryGap", "Entry gap · pt", 0, 40, 0.5],
   ["paragraph", "Paragraph gap · pt", 0, 24, 0.5, 0],
   ["indent", "Bullet indent · pt", 8, 48, 0.5, 15],
   ["thickness", "Divider · pt", 0, 4, 0.1, 0.6],
@@ -489,8 +490,14 @@ export function DesignPanel({
       </details>
       <details>
         <summary>Spacing, dividers and bullets</summary>
-        {ranges.map(([key, label, min, max, step, initial]) =>
-          setting(
+        {ranges.map(([key, label, min, max, step, initial]) => {
+          const value =
+            layout[key] ??
+            density[key] ??
+            (key === "thickness" && template.id === "modern-minimal"
+              ? 0
+              : initial);
+          return setting(
             key,
             label,
             <Numeric
@@ -498,18 +505,13 @@ export function DesignPanel({
               min={min}
               max={max}
               step={step}
-              value={Number(
-                layout[key] ??
-                  density[key] ??
-                  (key === "thickness" && template.id === "modern-minimal"
-                    ? 0
-                    : initial),
-              )}
+              value={value == null ? undefined : Number(value)}
+              placeholder={initial == null ? "Template default" : undefined}
               change={(n) => change(key, n, true)}
             />,
             true,
-          ),
-        )}
+          );
+        })}
         {color(
           "divider",
           "Divider color",

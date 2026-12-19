@@ -5,7 +5,7 @@ import unittest
 import pdfplumber
 
 from vitacraft.design import SectionStyle, TEMPLATES, TypeStyle
-from vitacraft.render import Entry, Resume, load, render
+from vitacraft.render import Entry, Resume, Section, load, render
 
 
 def example():
@@ -60,6 +60,76 @@ class SectionTests(unittest.TestCase):
                         technical["Published"]["top"] - technical["Recorded"]["top"])
         self.assertGreater(profile["EXPERIENCE"]["top"] - profile["services."]["bottom"],
                            technical["EXPERIENCE"]["top"] - technical["services."]["bottom"])
+
+    def test_entry_gap_applies_to_jobs_projects_and_degrees(self):
+        doc = example()
+        doc.content.sections = [
+            Section(
+                id=kind, kind=kind, title=heading,
+                entries=[
+                    Entry(id=f"{kind}-{i}", title=f"{title}{i}", company="Example")
+                    for i in (1, 2)
+                ],
+            )
+            for kind, heading, title in (
+                ("work", "Experience", "Engineer"),
+                ("projects", "Projects", "Fieldnotes"),
+                ("education", "Education", "Degree"),
+            )
+        ]
+        for template in TEMPLATES:
+            with self.subTest(template=template):
+                doc.presentation.template = template
+                gaps = {}
+                for entry_gap in (None, 0, 4.5):
+                    doc.presentation.overrides.entryGap = entry_gap
+                    restored = Resume.model_validate_json(doc.model_dump_json())
+                    with pdfplumber.open(BytesIO(render(restored))) as pdf:
+                        tops = {word["text"].lower(): word["top"]
+                                for word in pdf.pages[0].extract_words()}
+                    gaps[entry_gap] = [
+                        tops[second] - tops[first]
+                        for first, second in (
+                            ("engineer1", "engineer2"),
+                            ("fieldnotes1", "fieldnotes2"),
+                            ("degree1", "degree2"),
+                            ("engineer2", "projects"),
+                        )
+                    ]
+                default = 11 if template == "modern-minimal" else 8
+                for i, expected in enumerate((default, default, 3, 0)):
+                    self.assertAlmostEqual(gaps[None][i] - gaps[0][i], expected, delta=0.1)
+                for i, expected in enumerate((4.5, 4.5, 4.5, 0)):
+                    self.assertAlmostEqual(gaps[4.5][i] - gaps[0][i], expected, delta=0.1)
+
+    def test_project_details_spacing_and_legacy_fields(self):
+        doc = example()
+        doc.content.sections = [
+            Section(id="projects", kind="projects", title="Projects", entries=[
+                Entry(id="project", title="Fieldnotes", company="Independent",
+                      highlights=["Catalogued field observations"]),
+            ]),
+        ]
+        entry = doc.content.sections[0].entries[0]
+        doc.presentation.sections.clear()
+        for template in TEMPLATES:
+            doc.presentation.template = template
+            gaps = []
+            for description in ("", "   ", "Mapping and photography"):
+                with self.subTest(template=template, description=description):
+                    entry.description = description
+                    restored = Resume.model_validate_json(doc.model_dump_json())
+                    with pdfplumber.open(BytesIO(render(restored))) as pdf:
+                        words = {word["text"]: word for word in pdf.pages[0].extract_words()}
+                    self.assertAlmostEqual(words["Fieldnotes"]["top"], words["Independent"]["top"], delta=1)
+                    gaps.append(words["Catalogued"]["top"] - words["Fieldnotes"]["top"])
+                    if description.strip():
+                        self.assertGreater(words["Mapping"]["top"], words["Fieldnotes"]["bottom"])
+                        self.assertGreater(words["Catalogued"]["top"] - words["Mapping"]["bottom"], 3)
+                    else:
+                        self.assertNotIn("Mapping", words)
+            self.assertAlmostEqual(gaps[0], gaps[1], delta=0.1)
+            self.assertGreater(gaps[2], gaps[0])
 
     def test_layouts(self):
         doc = example()

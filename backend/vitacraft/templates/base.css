@@ -8,8 +8,10 @@ h2 { border-bottom: 0.6pt solid #8fa3ab; padding-bottom: 2pt; margin-bottom: 5pt
 h3 { font-size: 11pt; }
 h2, h3, .date { break-after: avoid; }
 header, article, li { break-inside: avoid; }
-article + article { margin-top: 8pt; }
+article + article { margin-top: var(--entry-gap, 8pt); }
 .date { margin: 1pt 0 3pt; }
+.project-details { margin-top: 0.2em; }
+.project-details + ul { margin-top: 0.3em; }
 ul { padding-left: 15pt; }
 li + li { margin-top: 2pt; }
 p, li { orphans: 2; widows: 2; }
@@ -21,4 +23,4 @@ p, li { orphans: 2; widows: 2; }
 .academic > div { display: table-cell; vertical-align: top; }
 .academic h3 { display: inline; font-size: inherit; }
 :where(.academic) .date { width: 21%; padding-left: 6pt; text-align: right; font-weight: bold; font-size: inherit; }
-article.degree + article.degree { margin-top: 3pt; }
+article.degree + article.degree { margin-top: var(--entry-gap, 3pt); }

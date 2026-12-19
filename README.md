@@ -35,7 +35,11 @@ Use inline Markdown in body text and highlight bullets. Type `**bold text**` for
 
 Use **Add degree** in Education to enter the university, graduation year and grade. In Skills, use **Add skill row** for a two-column list. See [education and skills formatting](docs/formats.md#education-and-skills).
 
+In Projects, use **Add project**. Add an optional project type or organization, dates, location, and project details such as tools or methods. Use **Highlights** for bullet points. [Project formatting](docs/formats.md#projects)
+
 Open **Design** to choose Classic Professional, Modern Minimal, Navy Sidebar, Technical or Technical Profile. Adjust paper, density, typography, spacing, bullets and dividers. Under Typography, choose an element to adjust its text case and letter spacing. Use **Apply to** to target a section. The reset arrows restore inherited settings. **Reset all** restores the initial design and paper size.
+
+Under **Spacing, dividers and bullets**, use **Entry gap** to change the spacing between entries in the same section, including jobs, projects and degrees. **Section gap** sets the spacing before section headings.
 
 Classic Professional uses subtle section rules and left-aligned experience dates. Technical uses a centered header, uppercase section headings, and square bullets.
 

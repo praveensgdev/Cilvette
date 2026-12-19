@@ -12,4 +12,8 @@ Typography exposes text case and bounded letter spacing as typed element setting
 
 Navy Sidebar derives column placement at render time from the existing section kinds. A second Skills section can carry a label such as Languages. The template sets light text defaults for the navy column. Existing typography overrides still apply when changing templates.
 
+Projects maps the details input to the existing entry description. The shared print template adds spacing before the details and before any following highlights. Details use the existing body typography controls.
+
+Entry gap is a document-wide design override, independent of section gap. When unset, regular entries keep their template spacing and adjacent structured degrees keep their tighter spacing.
+
 Technical Profile is a separate template package. It reuses the Technical page header and the shared section renderer, supplies a two-row Experience heading, and sets its own density and bullet defaults.

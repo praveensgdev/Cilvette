@@ -416,7 +416,10 @@ function Editor({
   const index = sections.findIndex((item) => item.id === active);
   const selected = sections[index];
   const education = selected?.kind === "education";
+  const projects = selected?.kind === "projects";
+  const work = selected?.kind === "work";
   const skills = selected?.kind === "skills";
+  const entryLabel = education ? "degree" : projects ? "project" : "entry";
   const fields = education
     ? {
         title: "Degree or qualification",
@@ -427,11 +430,13 @@ function Editor({
         description: "Additional details",
       }
     : {
-        title: selected?.kind === "work" ? "Job title" : "Title",
-        company: "Company or organization",
-        dates: "Dates",
-        location: "Location",
-        description: "Description",
+        title: projects ? "Project name" : work ? "Job title" : "Title",
+        company: projects
+          ? "Project type or organization (optional)"
+          : "Company or organization",
+        dates: projects ? "Dates (optional)" : "Dates",
+        location: projects ? "Location (optional)" : "Location",
+        description: projects ? "Project details (optional)" : "Description",
         ...(selected?.entries.some((entry) => entry.grade)
           ? { grade: "Grade or honors" }
           : {}),
@@ -826,8 +831,7 @@ function Editor({
                     <fieldset key={entry.id}>
                       <div className="flex items-center">
                         <strong className="mr-auto">
-                          {entry.title ||
-                            (education ? "New degree" : "New entry")}
+                          {entry.title || `New ${entryLabel}`}
                         </strong>
                         <button
                           title="Move up"
@@ -872,7 +876,9 @@ function Editor({
                               placeholder={
                                 key === "grade"
                                   ? "e.g. CGPA 9.1/10 or First Class Honors"
-                                  : undefined
+                                  : projects && key === "description"
+                                    ? "e.g. tools, technologies, or methods"
+                                    : undefined
                               }
                               value={entry[key] ?? ""}
                               onChange={(e) =>
@@ -941,7 +947,7 @@ function Editor({
                     }
                   >
                     <Plus />
-                    {education ? "Add degree" : "Add entry"}
+                    Add {entryLabel}
                   </button>
                 )}
               </>

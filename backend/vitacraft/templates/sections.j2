@@ -37,6 +37,7 @@
   {% elif section.text %}<p style="white-space: pre-line">{{ section.text | md }}</p>{% endif %}
   {% for entry in section.entries %}
   {% set academic = section.kind == "education" and (entry.company or entry.location or entry.grade or entry.dates | length == 4) %}
+  {% set project = section.kind == "projects" %}
   <article{% if academic %} class="degree"{% endif %}>
     {% if academic %}
       {{ education(entry) }}
@@ -49,7 +50,9 @@
       {% endif %}
     {% if entry.grade %}<div class="grade">{{ entry.grade }}</div>{% endif %}
     {% endif %}
-    {% if entry.description %}<p>{{ entry.description | md }}</p>{% endif %}
+    {% if entry.description and (not project or entry.description | trim) %}
+    <p{% if project %} class="project-details"{% endif %}>{{ entry.description | md }}</p>
+    {% endif %}
     {% if entry.highlights %}
     <ul>{% for highlight in entry.highlights %}<li>{{ highlight | md }}</li>{% endfor %}</ul>
     {% endif %}
