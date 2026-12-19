@@ -27,8 +27,10 @@ def cases():
 
 def inventory():
     records = {}
-    for directory in (Path("fonts"), Path("/usr/share/fonts/truetype")):
-        for path in sorted(directory.rglob("*.ttf")):
+    for directory in (Path("fonts"), Path("/usr/share/fonts"), Path("/usr/share/texmf/fonts/opentype")):
+        for path in sorted(directory.rglob("*")):
+            if path.suffix not in {".ttf", ".otf"}:
+                continue
             with TTFont(path) as face:
                 records[path.name] = {
                     "version": face["name"].getDebugName(5),

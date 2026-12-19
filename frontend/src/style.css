@@ -82,15 +82,10 @@ p {
   letter-spacing: -0.7px;
   gap: 9px;
 }
-.brand i {
-  display: grid;
-  place-items: center;
-  background: var(--green);
-  color: white;
-  border-radius: 9px;
+.brand img {
   width: 32px;
   height: 32px;
-  font: bold italic 24px Georgia;
+  flex-shrink: 0;
 }
 .dashboard {
   max-width: 1160px;

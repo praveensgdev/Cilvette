@@ -91,16 +91,18 @@ function Numeric({
   min,
   max,
   step,
+  placeholder,
 }: {
-  value: number;
+  value?: number;
   change: (n: number) => void;
   label: string;
   min: number;
   max: number;
   step: number;
+  placeholder?: string;
 }) {
-  const [draft, setDraft] = useState(String(value));
-  useEffect(() => setDraft(String(value)), [value]);
+  const [draft, setDraft] = useState(String(value ?? ""));
+  useEffect(() => setDraft(String(value ?? "")), [value]);
   return (
     <input
       type="number"
@@ -109,12 +111,13 @@ function Numeric({
       min={min}
       max={max}
       step={step}
+      placeholder={placeholder}
       onChange={(e) => {
         setDraft(e.target.value);
         if (e.target.validity.valid && e.target.value)
           change(Number(e.target.value));
       }}
-      onBlur={() => setDraft(String(value))}
+      onBlur={() => setDraft(String(value ?? ""))}
     />
   );
 }
@@ -420,6 +423,30 @@ export function DesignPanel({
         )}
         {choose("weight", "Weight", { normal: "Regular", bold: "Bold" })}
         {choose("style", "Style", { normal: "Upright", italic: "Italic" })}
+        {choose("textTransform", "Text case", {
+          none: "As typed",
+          uppercase: "Uppercase",
+          lowercase: "Lowercase",
+          capitalize: "Capitalize words",
+        })}
+        {setting(
+          "letterSpacing",
+          "Letter spacing · pt",
+          <Numeric
+            key={scope + ":" + role}
+            label="Letter spacing · pt"
+            value={
+              typeof values.letterSpacing === "number"
+                ? values.letterSpacing
+                : undefined
+            }
+            min={0}
+            max={3.9}
+            step={0.1}
+            placeholder={String(inherited.letterSpacing ?? "Inherited")}
+            change={(n) => change("letterSpacing", n)}
+          />,
+        )}
         {role !== "grade" &&
           choose("align", "Alignment", {
             left: "Left",

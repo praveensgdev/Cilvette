@@ -22,6 +22,10 @@ The [template contract](template-spec.md) defines package discovery and renderin
 
 The editor stores per-resume settings with the same revision as content. Named presets store presentation and paper settings in SQLite. Uploads pass through the bounded job process and are stored by digest under /data/fonts. The renderer verifies the digest and serves only the faces selected for that job through an internal URL mapping. See [ADR 0003](decisions/0003-design.md).
 
+Fontconfig registers Latin Modern Roman, Lato and Open Sans from pinned Debian packages. The same backend catalog supplies the editor’s font choices and validates saved settings. See the [distribution inventory](../THIRD_PARTY_NOTICES.md) for notices.
+
+Text case and letter spacing are optional typography overrides. Resetting a field removes its CSS declaration at that scope so the renderer can use the inherited setting or template stylesheet.
+
 ## Phase 4 portability
 
 POST /api/import/{kind} accepts a raw file, dispatches the selected adapter in the bounded job process and returns an uncommitted v1 document, warning list and review source. The frontend keeps these in memory, disables autosave and reuses the structured editor, Design panel and preview. Confirmation uses the same UUID across retries and the existing revision-zero creation contract. POST /api/export/{kind} serializes a validated snapshot directly. See [interchange formats](formats.md) and [ADR 0004](decisions/0004-portability.md).
@@ -37,3 +41,5 @@ POST /api/reconstruct accepts raw PDF bytes and a bundled fallback family. The b
 ## Section-specific formatting
 
 The content editor maps academic labels onto the existing entry fields with an optional grade. The three templates share education and skills macros in sections.j2. Skills alignment is a section presentation setting. Education uses a shared layout based on the structured fields. Skills pipe rows use the existing safe inline Markdown renderer for each cell. See [section formats](formats.md#education-and-skills).
+
+Classic Professional uses the shared work heading layout with the title and employer together, followed by dates and location. Its template renders the existing experience fields directly.

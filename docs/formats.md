@@ -86,4 +86,4 @@ Skills column alignment overrides Markdown when explicitly set to left or right.
 
 ## Classic Professional experience
 
-Use separate Job title, Dates, Company or organization, and Location fields. Classic places the title on the left and dates on the right, with company and location together in italics underneath. Older entries with both company and location fields empty retain the original layout for their combined text.
+Use separate Job title, Dates, Company or organization, and Location fields. Classic puts the title and company on one line, with dates and location on a left-aligned line underneath. Older entries with combined text retain that text.

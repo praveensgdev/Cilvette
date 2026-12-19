@@ -1,4 +1,4 @@
-header { border-top: 3pt solid var(--accent); padding-top: 9pt; }
+header{ text-align: center; }
 h2 { text-transform: uppercase; letter-spacing: 1pt; border-bottom-color: var(--accent); }
 h3 { color: var(--accent); }
 .date { font-style: italic; }

@@ -1,6 +1,6 @@
 # VitaCraft
 
-Local-first resume editor with SQLite autosave, three templates and WeasyPrint. Phase 6 candidate 0.1.0-rc.2 is ready for local review. New resumes use Liberation Sans, Standard density and A4.
+Local-first resume editor with SQLite autosave, three templates and WeasyPrint. New resumes use Liberation Sans, Standard density and A4.
 
 ## Why I built VitaCraft
 
@@ -29,9 +29,11 @@ Choose **New resume** or **Import resume**. Edit the resume name in the header a
 
 Use **Add degree** in Education to enter the university, graduation year and grade. In Skills, use **Add skill row** for a two-column list. See [education and skills formatting](docs/formats.md#education-and-skills).
 
-Open **Design** to choose Classic Professional, Technical or Modern Minimal. Adjust paper, density, typography, spacing, bullets and dividers. Under Typography, use **Apply to** to target a section. The reset arrows restore inherited settings. **Reset all** restores the initial design and paper size.
+Open **Design** to choose Classic Professional, Technical or Modern Minimal. Adjust paper, density, typography, spacing, bullets and dividers. Under Typography, choose an element to adjust its text case and letter spacing. Use **Apply to** to target a section. The reset arrows restore inherited settings. **Reset all** restores the initial design and paper size.
 
-Use **Reusable presets** to save a design locally and apply it to another resume. Fonts accepts static Latin TTF and OTF files up to 5 MB per face. Back up the whole data volume to retain uploaded faces and presets together with resumes.
+Classic Professional uses subtle section rules and left-aligned experience dates. Technical uses a centered header, uppercase section headings, and square bullets.
+
+Use **Reusable presets** to save a design locally and apply it to another resume. **Design → Font family** includes Latin Modern Roman, Lato, and Open Sans. The Fonts panel accepts static Latin TTF and OTF files up to 5 MB per face. Back up the whole data volume to retain uploaded faces and presets together with resumes.
 
 Import VitaCraft JSON or YAML, JSON Resume, simple Markdown or text-based PDFs. Review and correct the draft before saving. Choose **Export file** for editable JSON, YAML or visible Markdown content. See [formats and mapping limits](docs/formats.md).
 

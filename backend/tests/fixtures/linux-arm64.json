@@ -102,5 +102,38 @@
       "101ac0b3e6a606c775f336f65935cfee43225e195f437dce7b2184040af5eeaa",
       "a4450c4a0b86f9b8eac2545b55a3a61752b1d91f077ead704f6d740438a1d8e4"
     ]
+  },
+  "latin-modern-roman": {
+    "pdf": "d44deb31d4ceefcdb98625d92f968644d052059bd9e520c195f279bf948832af",
+    "fonts": [
+      "JXQUGB+Latin-Modern-Roman,-Bold",
+      "TEIAXO+Latin-Modern-Roman,",
+      "YKSYYT+Latin-Modern-Roman,-Italic"
+    ],
+    "pages": [
+      "3e5b67d048343189f46c038b433a8a0edd22f6d6c68f087a6bb026267e80a7b1"
+    ]
+  },
+  "lato": {
+    "pdf": "6595131318c4df9ea8a88c3f5e1cb7788e07ed27fa464fe43e7e3ff96dc36251",
+    "fonts": [
+      "CUXTZP+Lato",
+      "MGTRVI+Lato-Italic",
+      "XAGEFI+Lato-Bold"
+    ],
+    "pages": [
+      "f46a0b8884e3f1f637ad5a6b4b957e04c382350f585533bd065c8424accf1c01"
+    ]
+  },
+  "open-sans": {
+    "pdf": "3964659a0ac5b4ec01af8969b7df077c5f944fc70727235d7afb611d05fe07b9",
+    "fonts": [
+      "EGTTAL+Open-Sans-Bold",
+      "OVPGPV+Open-Sans-Italic",
+      "UREGIQ+Open-Sans"
+    ],
+    "pages": [
+      "726fb1a9a1336671a15cbe781ac789d5f97bf9a1bf59934b333fd63521b3a614"
+    ]
   }
 }

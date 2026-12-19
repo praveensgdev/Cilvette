@@ -7,7 +7,12 @@ COPY frontend .
 RUN pnpm build && node notices.mjs
 FROM ghcr.io/astral-sh/uv:0.13.8@sha256:5cc1805e2426484abca4ad46ea783bab281fdb225fd82d8ce6d66a81254bac85 AS uv
 FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
-RUN apt-get update && apt-get install -y --no-install-recommends libpango-1.0-0=1.56.3-1 libpangoft2-1.0-0=1.56.3-1 fontconfig=2.15.0-2.3 libharfbuzz0b=10.2.0-1+deb13u1 libfreetype6=2.13.3+dfsg-1+deb13u2 fonts-liberation=1:2.1.5-3 fonts-crosextra-carlito=20230309-2 && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpango-1.0-0=1.56.3-1 libpangoft2-1.0-0=1.56.3-1 fontconfig=2.15.0-2.3 \
+    libharfbuzz0b=10.2.0-1+deb13u1 libfreetype6=2.13.3+dfsg-1+deb13u2 \
+    fonts-liberation=1:2.1.5-3 fonts-crosextra-carlito=20230309-2 \
+    fonts-lmodern=2.005-1 fonts-lato=2.015-1 fonts-open-sans=1.11-2 \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY backend/pyproject.toml backend/uv.lock ./
 RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv uv sync --no-cache --locked --no-install-project && uv pip list --format freeze > python-packages.txt && dpkg-query -W > debian-packages.txt

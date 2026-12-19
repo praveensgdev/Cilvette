@@ -37,7 +37,8 @@ const Preview = lazy(() =>
 const Reconstruction = lazy(() => import("./Reconstruction"));
 const brand = (
   <div className="brand">
-    <i>V</i>VitaCraft
+    <img src="/vitacraft-page-stack.png?v=3" width={32} height={32} alt="" />
+    VitaCraft
   </div>
 );
 type Row = {

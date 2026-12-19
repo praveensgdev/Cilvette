@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
 from vitacraft.api import app
-from vitacraft.design import Presentation, TEMPLATES
+from vitacraft.design import Presentation, TEMPLATES, TypeStyle
 from vitacraft.render import load, render
 
 
@@ -45,6 +45,9 @@ class DesignTests(unittest.TestCase):
         for css in ["@import 'x';", "p {color:url(file:///x);}", "</style>", "h2 { letter-spacing: 900pt; }"]:
             with self.assertRaises(ValidationError):
                 Presentation(css=css)
+        for fields in ({"letterSpacing": -0.1}, {"letterSpacing": 4}, {"textTransform": "invalid"}):
+            with self.assertRaises(ValidationError):
+                Presentation(overrides={"roles": {"heading": fields}})
         self.resume.presentation = Presentation(
             css="h2 { text-transform: uppercase; }",
             overrides={"roles": {"heading": {"size": 14}}},
@@ -54,6 +57,38 @@ class DesignTests(unittest.TestCase):
             sizes = {word["text"]: round(word["size"]) for word in words}
             self.assertEqual(sizes["PROFILE"], 16)
             self.assertEqual(sizes["EXPERIENCE"], 14)
+
+    def test_text_case_and_letter_spacing_reset(self):
+        self.resume.content.sections[0].title = "Overview"
+        self.resume.content.sections[1].title = "Employment"
+        original = self.resume.content.model_dump_json()
+        self.resume.presentation = Presentation(
+            template="technical",
+            overrides={"roles": {"heading": {"textTransform": "none", "letterSpacing": 0}}},
+            sections={"profile": {"roles": {"heading": {"textTransform": "lowercase", "letterSpacing": 2}}}},
+        )
+
+        def headings():
+            with pdfplumber.open(io.BytesIO(render(self.resume))) as pdf:
+                return {word["text"]: word["x1"] - word["x0"] for word in pdf.pages[0].extract_words()
+                        if word["text"].lower() in {"overview", "employment"}}
+
+        scoped = headings()
+        self.assertEqual(scoped.keys(), {"overview", "Employment"})
+        self.resume.presentation.sections.clear()
+        inherited = headings()
+        self.assertEqual(inherited.keys(), {"Overview", "Employment"})
+        self.assertEqual(scoped["Employment"], inherited["Employment"])
+        self.resume.presentation.overrides.roles.clear()
+        reset = headings()
+        self.assertEqual(reset.keys(), {"OVERVIEW", "EMPLOYMENT"})
+
+        self.resume.presentation.overrides.roles["heading"] = TypeStyle(textTransform="lowercase", letterSpacing=0)
+        unspaced = headings()
+        self.assertGreater(scoped["overview"], unspaced["overview"] + 5)
+        self.resume.presentation.overrides.roles["heading"] = TypeStyle(letterSpacing=0)
+        self.assertGreater(reset["OVERVIEW"], headings()["OVERVIEW"] + 3)
+        self.assertEqual(self.resume.content.model_dump_json(), original)
 
     def test_preset(self):
         payload = {"name": "Engineering", "presentation": {"template": "technical"}, "pdf": {"pageSize": "Letter"}}

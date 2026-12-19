@@ -20,6 +20,8 @@ Compare liberation-sans.pdf (control), source-sans-3.pdf, carlito.pdf, inter.pdf
 
 The Linux ARM64 [measurement record](../backend/tests/fixtures/linux-arm64.json) stores the actual PDF subset names, file SHA-256 and 120 dpi antialiased page hashes. The unit suite compares rendered pixels against that provisional record, inspects font streams, links, metadata, dimensions, type sizes, text order and bounds, exercises oversized entries, override precedence, invalid IDs and unsafe input, and compares repeated renders. Inspect intentional changes visually before replacing measured baselines. Viewer anti-aliasing can differ. Other architectures need their own checks.
 
+The synthetic A4 samples for Latin Modern Roman, Lato and Open Sans check embedded regular, bold and italic faces, selectable text and links. Glyph coverage and pagination still depend on the chosen font and resume content. Latin Modern Roman is used for text in WeasyPrint’s HTML and CSS renderer, so it follows that renderer’s layout and line breaking.
+
 An initial byte comparison differed. With SOURCE_DATE_EPOCH fixed, two independent Compose sample runs produced matching PDF and page hashes for all nine documents. This measurement applies to this image. Versions for Python libraries are in [pyproject.toml](../backend/pyproject.toml) and [uv.lock](../backend/uv.lock). The [Dockerfile](../Dockerfile) pins Python and uv image digests and principal rendering libraries. Live Debian repositories can retire exact packages. A snapshot mirror and multi-platform validation remain distribution work.
 
 ## Extraction trial
@@ -28,7 +30,7 @@ The extraction command reads the synthetic control and long PDFs and writes JSON
 
 ## License evidence
 
-See the [dependency review](research.md) for direct packages. fontTools 4.69.1 is MIT. The font [version and checksum manifest](../fonts/manifest.json) covers packaged files including bundled Debian faces. Inter and Source Sans 3 come from Google Fonts with their OFL texts in fonts. Debian fonts-liberation and fonts-crosextra-carlito retain copyright files in /usr/share/doc in the image. The font licenses are OFL 1.1. Debian packaging terms are separate. Include all runtime notices and audit the full image before distribution.
+See the [dependency review](research.md) for direct packages. fontTools 4.69.1 is MIT. The font [version and checksum manifest](../fonts/manifest.json) covers packaged files including bundled Debian faces. Inter and Source Sans 3 have OFL texts in fonts. The Debian font packages retain their copyright files in /usr/share/doc in the image. See the [distribution inventory](../THIRD_PARTY_NOTICES.md) for font licenses and notice locations. Include all runtime notices and audit the full image before distribution.
 
 ## Phase 3 checks
 

@@ -106,28 +106,20 @@ class SectionTests(unittest.TestCase):
         job.dates = "2021–Present"
         doc.presentation.overrides.roles.update(
             company=TypeStyle(size=11), location=TypeStyle(size=9))
-        for template in ("classic-professional", "technical", "modern-minimal"):
-            doc.presentation.template = template
-            with pdfplumber.open(BytesIO(render(doc))) as pdf:
-                page = pdf.pages[0]
-                words = {w["text"]: w for w in page.extract_words(extra_attrs=["fontname", "size"])}
-                title, company = words["Staff"], words["Example"]
-                if template == "classic-professional":
-                    date, location = words["2021–Present"], words["Bengaluru"]
-                    self.assertAlmostEqual(title["top"], date["top"], delta=2)
-                    self.assertGreater(date["x1"], page.width * 0.9)
-                    self.assertGreater(company["top"], title["top"] + 5)
-                    self.assertAlmostEqual(company["x0"], title["x0"], delta=1)
-                    self.assertAlmostEqual(company["top"], location["top"], delta=1)
-                    self.assertAlmostEqual(company["size"], 11, delta=0.1)
-                    self.assertAlmostEqual(location["size"], company["size"], delta=0.1)
-                    for word in (company, location):
-                        self.assertIn("Italic", word["fontname"])
-                        self.assertNotIn("Bold", word["fontname"])
-                else:
-                    self.assertAlmostEqual(title["top"], company["top"], delta=1)
+        with pdfplumber.open(BytesIO(render(doc))) as pdf:
+            words = {w["text"]: w for w in pdf.pages[0].extract_words(extra_attrs=["fontname", "size"])}
+            title, company = words["Staff"], words["Example"]
+            date, location = words["2021–Present"], words["Bengaluru"]
+            self.assertAlmostEqual(title["top"], company["top"], delta=1)
+            self.assertGreater(company["x0"], title["x1"])
+            self.assertGreater(date["top"], title["bottom"])
+            self.assertAlmostEqual(date["x0"], title["x0"], delta=1)
+            self.assertAlmostEqual(date["bottom"], location["bottom"], delta=1)
+            self.assertAlmostEqual(date["size"], 10, delta=0.1)
+            self.assertAlmostEqual(location["size"], 9, delta=0.1)
+            self.assertIn("Bold", company["fontname"])
 
-    def test_classic_dates_share_typography(self):
+    def test_classic_education_keeps_shared_date_layout(self):
         doc = example()
         job = doc.content.sections[1].entries[0]
         job.company = "Example Company"
@@ -138,9 +130,7 @@ class SectionTests(unittest.TestCase):
                 extra_attrs=["fontname", "size", "non_stroking_color"]
             ) if w["text"] == year][0] for year in ("2022", "2019")}
             experience, education = dates.values()
-            for field in ("fontname", "non_stroking_color"):
-                self.assertEqual(experience[field], education[field])
-            for field in ("size", "x1"):
-                self.assertAlmostEqual(experience[field], education[field], delta=0.1)
-            self.assertAlmostEqual(education["size"], 10, delta=0.1)
-            self.assertNotIn("Bold", education["fontname"])
+            self.assertLess(experience["x1"], page.width * 0.25)
+            self.assertGreater(education["x1"], page.width * 0.9)
+            self.assertNotIn("Bold", experience["fontname"])
+            self.assertIn("Bold", education["fontname"])
