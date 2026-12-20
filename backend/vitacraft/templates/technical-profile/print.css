@@ -10,3 +10,4 @@ li + li { margin-top: 0; }
 .work-heading-row > * { min-width: 0; }
 .work-heading-right { margin: 0 0 0 auto; max-width: 34%; text-align: right; }
 :where(.work-heading) .location { color: #43515a; }
+:where(.academic) .date { font-weight: normal; }
