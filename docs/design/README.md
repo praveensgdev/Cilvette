@@ -1,6 +1,6 @@
-# VitaCraft design boards
+# Cilvette design boards
 
-These are SVG review boards prepared for import into the VitaCraft Penpot file. Each board is a separate SVG. Fonts can substitute on systems without Inter or Source Sans 3. Resume pages in the boards are synthetic design stand-ins. Phase 2 displays the actual WeasyPrint output through PDF.js.
+These are SVG review boards prepared for import into the Cilvette Penpot file. Each board is a separate SVG. Fonts can substitute on systems without Inter or Source Sans 3. Resume pages in the boards are synthetic design stand-ins. Phase 2 displays the actual WeasyPrint output through PDF.js.
 
 | Board | Interaction |
 | --- | --- |

@@ -9,19 +9,19 @@ import pdfplumber
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from vitacraft.api import app
-from vitacraft.design import Presentation, TEMPLATES, TypeStyle
-from vitacraft.render import load, render
+from cilvette.api import app
+from cilvette.design import Presentation, TEMPLATES, TypeStyle
+from cilvette.render import load, render
 
 
 class DesignTests(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        settings = patch.dict(os.environ, VITACRAFT_DATA=directory.name)
+        settings = patch.dict(os.environ, CILVETTE_DATA=directory.name)
         settings.start()
         self.addCleanup(settings.stop)
-        self.client = TestClient(app, base_url="http://localhost", headers={"X-VitaCraft": "1"})
+        self.client = TestClient(app, base_url="http://localhost", headers={"X-Cilvette": "1"})
         self.resume = load(Path("tests/fixtures/short.json"))
 
     def test_packages(self):

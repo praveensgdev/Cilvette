@@ -1,7 +1,6 @@
 """Trusted print packages, bounded style properties and private font assets."""
 import hashlib
 import json
-import os
 import re
 from io import BytesIO
 from pathlib import Path
@@ -10,6 +9,8 @@ from typing import Annotated, Literal
 from fontTools.ttLib import TTFont
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from weasyprint.urls import URLFetcherResponse
+
+from .storage import data_root
 
 ROOT = Path(__file__).parent / "templates"
 FONTS = ["Liberation Sans", "Source Sans 3", "Carlito", "Inter", "Liberation Serif",
@@ -39,7 +40,7 @@ TEMPLATES = packages()
 
 
 def font_root():
-    return Path(os.getenv("VITACRAFT_DATA", "data")) / "fonts"
+    return data_root() / "fonts"
 
 
 def inspect_font(data):
@@ -71,7 +72,7 @@ def font_resources(names):
         data = (font_root() / f"{name}.font").read_bytes()
         if name != "vc-" + hashlib.sha256(data).hexdigest():
             raise ValueError("Font checksum mismatch")
-        url = f"vitacraft://font/{name}"
+        url = f"cilvette://font/{name}"
         assets[url] = data
         rules.append(f'@font-face {{font-family:"{name}";src:url("{url}");}}')
 

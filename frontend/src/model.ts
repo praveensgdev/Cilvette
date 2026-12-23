@@ -99,7 +99,7 @@ export async function request(
   signal?: AbortSignal,
 ) {
   const headers: Record<string, string> = {
-    "X-VitaCraft": "1",
+    "X-Cilvette": "1",
     "Content-Type":
       data instanceof File ? "application/octet-stream" : "application/json",
   };

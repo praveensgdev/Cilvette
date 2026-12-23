@@ -1,4 +1,4 @@
-# VitaCraft requirements
+# Cilvette requirements
 
 Build a private, offline resume editor for English and Latin-script documents. Preserve Unicode, selectable text, links, embedded faces and logical order. Use A4 by default and support Letter. Allow long resumes to flow naturally. Page targets are advisory.
 

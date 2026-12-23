@@ -4,8 +4,8 @@ import unittest
 
 import pdfplumber
 
-from vitacraft.design import SectionStyle, TEMPLATES, TypeStyle
-from vitacraft.render import Entry, Resume, Section, load, render
+from cilvette.design import SectionStyle, TEMPLATES, TypeStyle
+from cilvette.render import Entry, Resume, Section, load, render
 
 
 def example():

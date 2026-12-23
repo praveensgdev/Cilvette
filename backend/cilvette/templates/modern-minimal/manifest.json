@@ -1,11 +1,11 @@
 {
-  "id": "classic-professional",
+  "id": "modern-minimal",
   "version": 1,
   "contract": 1,
-  "author": "VitaCraft",
+  "author": "Cilvette",
   "license": "All rights reserved",
   "defaults": {
-    "color": "#213e49"
+    "color": "#23594d"
   },
   "density": {
     "compact": {
@@ -36,7 +36,7 @@
       "gap": 14
     }
   },
-  "title": "Classic Professional",
+  "title": "Modern Minimal",
   "layout": "single-column",
   "capabilities": [
     "typography",

@@ -12,4 +12,4 @@ New resumes default to Liberation Sans and Standard density. Font and density ar
 
 ## App identity
 
-The VitaCraft mark layers a mint page behind a folded forest-green page with an ivory V. Its transparent background lets it sit directly on the app header and browser tab. Both use `frontend/public/vitacraft-page-stack.png`.
+The app header and browser tab share `frontend/public/cilvette.svg`. An ivory serif C overlaps a mint serif V on a rounded deep forest-green square. The monogram uses vector paths so its appearance stays consistent without an installed font. Keep the monogram separate from the resume artwork and exported PDFs.

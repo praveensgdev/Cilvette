@@ -1,10 +1,10 @@
-# VitaCraft architecture review
+# Cilvette architecture review
 > Historical Phase 0 proposal. [Accepted amendments](decisions/0002-rendering-gate.md), [roadmap](roadmap.md) and [print design](design-system.md) supersede its status, naming, scope and defaults.
 
 
 **Phase 0 · 18 December 2026 · Approved with amendments**
 
-VitaCraft is the current application name. This review proposes a single local application with a versioned resume document, one WeasyPrint rendering path and a PDF.js viewer. The first engineering milestone is a repeatable PDF quality test. The first usable editor follows once that test passes.
+Cilvette is the current application name. This review proposes a single local application with a versioned resume document, one WeasyPrint rendering path and a PDF.js viewer. The first engineering milestone is a repeatable PDF quality test. The first usable editor follows once that test passes.
 
 Phase 1 was authorized under ADR 0002. The original Phase 0 analysis below records the proposal at the time of review.
 
@@ -290,7 +290,7 @@ Each adapter produces a candidate document, source locations, unmapped material 
 | Structured Markdown | Parse front matter, structural headings and metadata separately from prose. Report malformed blocks with line numbers. Arbitrary free-form documents require manual mapping. |
 | Text PDF | Validate signature and parser readability, enforce page and decompression limits in isolation, extract spans and links, group by coordinates, detect heading candidates and dates, and retain the original text for uncertain regions. Handle encrypted or scanned files with an explicit limitation. |
 
-**Proposed Markdown v1.** YAML front matter carries schemaVersion, name, basics, presentation and pdf. A level-two heading such as `## Experience {work:s1}` starts a section. A level-three heading such as `### Engineer {entry:e1}` starts an entry. A fenced `vitacraft-meta` YAML block immediately after a heading holds remaining typed fields. The work entry heading supplies position, the metadata supplies employer and dates, and a top-level list supplies highlights. A summary uses paragraphs. For other kinds, declare heading-to-field mappings in the schema and place fields without a unique prose mapping in metadata. Escape reserved heading syntax in prose. Reject contradictory metadata, duplicate IDs and ambiguous lists. Round-trip multiline text, punctuation, Unicode, custom sections and hidden styles before freezing the grammar. This grammar was superseded by simple content Markdown. No persisted documents have been found.
+**Proposed Markdown v1.** YAML front matter carries schemaVersion, name, basics, presentation and pdf. A level-two heading such as `## Experience {work:s1}` starts a section. A level-three heading such as `### Engineer {entry:e1}` starts an entry. A fenced `cilvette-meta` YAML block immediately after a heading holds remaining typed fields. The work entry heading supplies position, the metadata supplies employer and dates, and a top-level list supplies highlights. A summary uses paragraphs. For other kinds, declare heading-to-field mappings in the schema and place fields without a unique prose mapping in metadata. Escape reserved heading syntax in prose. Reject contradictory metadata, duplicate IDs and ambiguous lists. Round-trip multiline text, punctuation, Unicode, custom sections and hidden styles before freezing the grammar. This grammar was superseded by simple content Markdown. No persisted documents have been found.
 
 **PDF library decision.**
 
@@ -361,7 +361,7 @@ docs/
   operations/                     Install, upgrade, backup and recovery instructions
 backend/
   pyproject.toml, uv.lock         Python requirements and locked graph
-  src/vitacraft/
+  src/cilvette/
     main.py                       Application composition and static routes
     api/                          HTTP handlers, errors and request limits
     domain/                       Document types, validation and document migrations
@@ -409,7 +409,7 @@ For every engineering phase, done includes passing its gate, updating affected d
 
 | Status | Interpretation |
 | --- | --- |
-| Owner requirements | VitaCraft name, local-first single-user experience, mandatory WeasyPrint and actual PDF.js preview, conventional readable typography, three planned designs, portable content, Docker delivery, reserved rights and approval before implementation |
+| Owner requirements | Cilvette name, local-first single-user experience, mandatory WeasyPrint and actual PDF.js preview, conventional readable typography, three planned designs, portable content, Docker delivery, reserved rights and approval before implementation |
 | Explicitly agreed architecture | No separate approval of the earlier ADR or implementation plan appears in the workspace or conversation. The owner’s explicit constraints remain binding. |
 | Owner preferences adopted in proposal | React/TypeScript/Vite, shadcn/ui and Tailwind, FastAPI/Pydantic/Jinja, SQLite, uv, pnpm and one Compose application container |
 | Independent proposals | Editor MVP at Phase 2, Source Sans 3 and A4 Standard as starting defaults, stable section IDs, JSON rows, conditional writes, in-memory preview reuse, process-per-job deadlines, packaged templates and private registry candidate |
@@ -418,7 +418,7 @@ For every engineering phase, done includes passing its gate, updating affected d
 
 **Departures and unresolved details**
 
-- The owner subsequently confirmed VitaCraft for all identifiers.
+- The owner subsequently confirmed Cilvette for all identifiers.
 - The brief requests advanced CSS. Restricting supported declarations and initially shipping trusted templates only is a proposed scope limitation. Full arbitrary CSS or uploaded executable templates require a separately validated isolation model.
 - The initial SVGs span future phases. Dashboard import, extra templates and configuration export appear before their implementation gates. The mockups cannot establish PDF quality or completed feature behavior.
 - Earlier guidance suggested an online database backup as one option. For the whole application, the initial recovery procedure stops writes and captures files and database together.

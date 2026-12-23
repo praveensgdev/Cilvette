@@ -1,7 +1,9 @@
+name: cilvette
 services:
   app:
+    container_name: cilvette-app
     build: .
-    image: vitacraft:0.1.0-rc.2
+    image: cilvette:0.1.0-rc.2
     ports: ["127.0.0.1:8080:8080"]
     read_only: true
     tmpfs:
@@ -12,7 +14,10 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     volumes:
-      - vitacraft-data:/data
+      - cilvette-data:/data
 volumes:
-  vitacraft-data:
-    name: ${VITACRAFT_VOLUME:-${COMPOSE_PROJECT_NAME}_vitacraft-data}
+  cilvette-data:
+    name: ${CILVETTE_VOLUME:-cilvette-data}
+networks:
+  default:
+    name: cilvette-network

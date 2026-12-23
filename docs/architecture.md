@@ -1,4 +1,4 @@
-# VitaCraft architecture
+# Cilvette architecture
 
 The owner approved the [architecture review](architecture-review.md) subject to [ADR 0002](decisions/0002-rendering-gate.md). The [roadmap](roadmap.md) controls scope.
 
@@ -10,7 +10,7 @@ The editor uses TypeScript, Vite, pnpm, Tailwind and shadcn/ui. Separate revisio
 
 The React app uses Vite, Tailwind and a Radix dialog primitive for import review. FastAPI serves static files and localhost API calls. The browser creates a UUID and PUTs the full snapshot with If-Match 0 for creation and the last saved revision thereafter. The SQLite adapter atomically checks revisions and accepts identical retries. Duplication creates a separate snapshot. The mounted /data volume holds SQLite. The current workflow discards uploaded PDF bytes after extracting text.
 
-The FastAPI routes validate requests and translate storage results into HTTP responses. `vitacraft.storage` owns the SQLite connection, schema version, revision-conditional resume writes and preset queries. Import, export and rendering use their existing modules inside the same app container. The storage module accepts serialized snapshots and has no dependency on templates, rendering or FastAPI.
+The FastAPI routes validate requests and translate storage results into HTTP responses. `cilvette.storage` owns the SQLite connection, schema version, revision-conditional resume writes and preset queries. Import, export and rendering use their existing modules inside the same app container. The storage module accepts serialized snapshots and has no dependency on templates, rendering or FastAPI.
 
 Autosave runs after 500 ms idle and serializes pending changes. Preview requests start after 450 ms idle, abort superseded fetches and cancel obsolete PDF.js paints. Each accepted blob is tied to its source draft. Export is disabled while the draft is dirty or its preview is pending. The viewer paints pages to canvas. Selectable text and hyperlinks are in the exported PDF.
 
@@ -51,3 +51,7 @@ Classic Professional uses the shared work heading layout with the title and empl
 Technical Profile supplies its own work heading to the shared section renderer. It renders role and dates on the first row and company and location on the second, using the existing content fields and typography roles. The density manifest sets the default section spacing, and package CSS sets the bullet spacing.
 
 Navy Sidebar overrides the page content block and distributes the visible sections by kind. Contact, Education and Skills flow in the left grid track and the remaining sections flow in the right track. Each track preserves its section order. The stylesheet sets the sidebar background on each page and places structured education dates beneath the degree title.
+
+## Cilvette compatibility
+
+Cilvette preserves SQLite schema version 1, resume document formats, template IDs and private font identifiers. Both Compose files use project `cilvette`, container `cilvette-app`, network `cilvette-network` and default volume `cilvette-data` independently of the checkout directory. Set `CILVETTE_VOLUME` to select a Docker volume or `CILVETTE_DATA` to select a native data directory. Reload the editor after upgrading so write requests send `X-Cilvette`.

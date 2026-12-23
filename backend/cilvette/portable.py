@@ -44,7 +44,7 @@ def parse_yaml(source):
 
 def restore(raw, warnings):
     if type(raw.get("schemaVersion")) is not int or raw["schemaVersion"] != 1:
-        raise ImportIssue("Unsupported VitaCraft document version. Expected version 1.")
+        raise ImportIssue("Unsupported Cilvette document version. Expected version 1.")
     design = raw.get("presentation", {})
     registered = {font["id"] for font in catalog()}
     for group in [design, design.get("overrides", {}), *design.get("sections", {}).values()]:
@@ -167,7 +167,7 @@ def from_json_resume(raw, warnings):
               "languages":"Languages", "volunteer":"Volunteering", "interests":"Interests",
               "references":"References"}
     if not set(raw).intersection({"basics", *groups}):
-        raise ImportIssue("Expected VitaCraft v1 or JSON Resume fields.")
+        raise ImportIssue("Expected Cilvette v1 or JSON Resume fields.")
     for key, title in groups.items():
         if not raw.get(key):
             continue

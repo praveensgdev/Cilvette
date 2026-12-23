@@ -1,6 +1,6 @@
-# VitaCraft project guidance
+# Cilvette project guidance
 
-- Phase 5 is approved. Keep Phase 6 local until the owner approves pushing it. Work through the approved phases in order.
+- Phases 5 and 6 are approved for source control and implemented. Work through approved phases in order. Obtain separate owner approval before publishing distribution images.
 - Use WeasyPrint for PDF generation. Display its output with PDF.js. Keep templates native to HTML, CSS and Jinja2.
 - Keep structured resume content independent of template selection, design overrides and PDF settings.
 - Use synthetic fixtures. Keep personal resumes, source references, local data, Docker backups and custom fonts outside version control.

@@ -30,7 +30,7 @@ async def guard(request: Request, call_next):
         origin = request.headers.get("origin")
         if origin and origin != "http://" + request.headers["host"]:
             return Response(status_code=403)
-        if request.headers.get("x-vitacraft") != "1":
+        if request.headers.get("x-cilvette") != "1":
             return Response(status_code=403)
         limit = 5000000 if request.url.path in ("/api/reconstruct", "/api/extract", "/api/fonts", "/api/import/pdf") else 1000000 if request.url.path.startswith("/api/import/") else 256000
         size = request.headers.get("content-length", "0" if request.method == "DELETE" else "")
@@ -94,7 +94,7 @@ async def run_job(mode, data):
         raise HTTPException(503, "Renderer busy. Please retry.")
     try:
         process = await asyncio.create_subprocess_exec(
-            sys.executable, "-m", "vitacraft.job", mode,
+            sys.executable, "-m", "cilvette.job", mode,
             stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.DEVNULL)
         try:

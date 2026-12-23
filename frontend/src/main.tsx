@@ -37,8 +37,8 @@ const Preview = lazy(() =>
 const Reconstruction = lazy(() => import("./Reconstruction"));
 const brand = (
   <div className="brand">
-    <img src="/vitacraft-page-stack.png?v=3" width={32} height={32} alt="" />
-    VitaCraft
+    <img src="/cilvette.svg" width={32} height={32} alt="" />
+    Cilvette
   </div>
 );
 type Row = {
@@ -327,7 +327,7 @@ function FileExport({ doc }: { doc: Resume }) {
           {["json", "yaml", "md"].map((kind, i) => (
             <button className="outline" key={kind} onClick={() => save(kind)}>
               <Download />
-              {["VitaCraft JSON", "VitaCraft YAML", "Markdown"][i]}
+              {["Cilvette JSON", "Cilvette YAML", "Markdown"][i]}
               <small>
                 {i === 2 ? "Visible content only" : "Full configuration"}
               </small>

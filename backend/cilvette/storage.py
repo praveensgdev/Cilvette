@@ -1,4 +1,4 @@
-"""SQLite persistence for the local VitaCraft library."""
+"""SQLite persistence for the local Cilvette library."""
 
 import json
 import os
@@ -10,9 +10,13 @@ DATABASE_FILE = "resumes.sqlite"
 DATABASE_VERSION = 1
 
 
+def data_root():
+    return Path(os.getenv("CILVETTE_DATA") or "data")
+
+
 @contextmanager
 def database():
-    root = Path(os.getenv("VITACRAFT_DATA", "data"))
+    root = data_root()
     root.mkdir(exist_ok=True)
     connection = sqlite3.connect(root / DATABASE_FILE)
     connection.row_factory = sqlite3.Row
@@ -20,7 +24,7 @@ def database():
         with connection:
             version = connection.execute("PRAGMA user_version").fetchone()[0]
             if version > DATABASE_VERSION:
-                raise RuntimeError("Newer VitaCraft database. Use the matching image.")
+                raise RuntimeError("Newer Cilvette database. Use the matching image.")
             if version == 0:
                 connection.execute("BEGIN IMMEDIATE")
                 connection.execute("""CREATE TABLE IF NOT EXISTS resumes (

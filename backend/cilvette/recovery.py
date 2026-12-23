@@ -19,14 +19,14 @@ def digest(path):
 def check(root):
     db = root / DATABASE_FILE
     if not db.is_file():
-        raise ValueError("No VitaCraft database in volume")
+        raise ValueError("No Cilvette database in volume")
     with closing(sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)) as conn:
         if conn.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
             raise ValueError("SQLite integrity check failed")
         if conn.execute("PRAGMA foreign_key_check").fetchone():
             raise ValueError("Broken foreign key")
         if conn.execute("PRAGMA user_version").fetchone()[0] > DATABASE_VERSION:
-            raise ValueError("Use a newer VitaCraft image")
+            raise ValueError("Use a newer Cilvette image")
         conn.execute("SELECT id, revision, updated, document FROM resumes LIMIT 0")
         conn.execute("SELECT body FROM presets LIMIT 0")
     for path in (root / "fonts").glob("vc-*"):
@@ -76,5 +76,5 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     args = parser.parse_args()
     os.umask(0o077)
-    transfer(args.action, Path(os.environ["VITACRAFT_DATA"]).resolve(), args.archive)
+    transfer(args.action, Path(os.environ["CILVETTE_DATA"]).resolve(), args.archive)
     print("Completed", args.action)

@@ -1,9 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
 <rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8F4"/>
 <rect x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF"/>
-<rect x="32" y="13" width="28" height="28" rx="7" fill="#235442"/>
-<text x="46" y="32" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="middle">V</text>
-<text x="70" y="34" fill="#192921" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="start">VitaCraft</text>
+<g transform="translate(32 13) scale(0.4375)">
+  <rect width="64" height="64" rx="12" fill="#052D20"/>
+  <g transform="scale(0.1538461538) translate(-94 -52)">
+    <path fill="#A6EBC1" d="M225 210H324V211C303 215 295 221 302 239L358 381L407 251C417 226 411 215 389 211V210H465V211C444 217 434 228 424 248L351 417C347 425 343 431 340 434L259 239C252 221 243 216 225 212Z"/>
+    <path fill="#FAF6E8" d="M390 119L386 202H384C375 153 340 114 301 117C255 117 220 162 209 215C194 280 234 351 280 360C324 367 365 335 380 285H382C374 335 339 364 292 371C225 381 169 342 155 282C135 204 188 132 257 115C294 105 323 109 349 121C368 130 382 133 389 119Z"/>
+  </g>
+</g>
+<text x="70" y="34" fill="#192921" font-family="Inter, sans-serif" font-size="17" font-weight="700" text-anchor="start">Cilvette</text>
 <text x="150" y="38" fill="#51635A" font-family="Inter, sans-serif" font-size="14" font-weight="500" text-anchor="start">/   Your resumes   /   Product design</text>
 <text x="1168" y="38" fill="#235442" font-family="Inter, sans-serif" font-size="13" font-weight="600" text-anchor="end">Saved locally</text>
 <rect x="1190" y="14" width="98" height="36" rx="8" fill="#FFFFFF" stroke="#D9E2DB"/>

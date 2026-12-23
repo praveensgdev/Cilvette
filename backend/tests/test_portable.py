@@ -8,19 +8,19 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 from weasyprint import HTML
 
-from vitacraft.api import app
-from vitacraft.portable import import_result, parse
-from vitacraft.render import load, render, Resume
+from cilvette.api import app
+from cilvette.portable import import_result, parse
+from cilvette.render import load, render, Resume
 
 
 class Portability(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        env = patch.dict(os.environ, VITACRAFT_DATA=directory.name)
+        env = patch.dict(os.environ, CILVETTE_DATA=directory.name)
         env.start()
         self.addCleanup(env.stop)
-        self.client = TestClient(app, base_url="http://localhost", headers={"X-VitaCraft": "1"})
+        self.client = TestClient(app, base_url="http://localhost", headers={"X-Cilvette": "1"})
         self.doc = load(Path("tests/fixtures/short.json"))
 
     def test_native(self):

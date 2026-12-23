@@ -18,17 +18,17 @@ COPY backend/pyproject.toml backend/uv.lock ./
 RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv uv sync --no-cache --locked --no-install-project && uv pip list --format freeze > python-packages.txt && dpkg-query -W > debian-packages.txt
 ENV SOURCE_DATE_EPOCH=1767225600 PATH="/app/.venv/bin:$PATH" HOME=/tmp FONTCONFIG_FILE=/app/fonts.conf PYTHONDONTWRITEBYTECODE=1
 COPY fonts /app/fonts
-COPY backend/vitacraft vitacraft
+COPY backend/cilvette cilvette
 COPY backend/tests tests
 COPY backend/fonts.conf .
 COPY --from=frontend /ui/dist static
 RUN mkdir /data && chown 10001 /data
-ENV VITACRAFT_DATA=/data
-RUN python -m vitacraft.gallery
+ENV CILVETTE_DATA=/data
+RUN python -m cilvette.gallery
 USER 10001
-CMD ["uvicorn", "vitacraft.api:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]
+CMD ["uvicorn", "cilvette.api:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]
 COPY --from=frontend /ui/frontend-notices.txt .
 COPY THIRD_PARTY_NOTICES.md .
-LABEL org.opencontainers.image.title="VitaCraft" org.opencontainers.image.version="0.1.0-rc.2"
+LABEL org.opencontainers.image.title="Cilvette" org.opencontainers.image.version="0.1.0-rc.2"
 EXPOSE 8080
 HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 CMD ["python", "-c", "from urllib.request import urlopen;urlopen('http://127.0.0.1:8080/api/health',timeout=3)"]

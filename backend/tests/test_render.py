@@ -7,9 +7,9 @@ import pdfplumber
 from pydantic import ValidationError
 from pypdf import PdfReader
 
-from vitacraft.extract import extract
-from vitacraft.render import MANIFEST, Resume, deny_fetch, load, markdown, render
-from vitacraft.samples import cases, inventory
+from cilvette.extract import extract
+from cilvette.render import MANIFEST, Resume, deny_fetch, load, markdown, render
+from cilvette.samples import cases, inventory
 
 
 class RenderingTests(unittest.TestCase):
@@ -110,7 +110,7 @@ class RenderingTests(unittest.TestCase):
     def test_canonical_pages(self):
         import platform
         import tempfile
-        from vitacraft.verify import fingerprints
+        from cilvette.verify import fingerprints
 
         if platform.machine() != "aarch64":
             self.skipTest("Only Linux ARM64 page baselines have been measured")

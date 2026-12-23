@@ -2,14 +2,14 @@
 
 ## Design references
 
-| Reference | Observation and VitaCraft decision |
+| Reference | Observation and Cilvette decision |
 | --- | --- |
 | Harvard Mignone Center | Clear section names, conventional chronology and scannable achievement bullets suit a broad range of professions. Use that hierarchy for Classic. Use the examples as references only. [Harvard examples](https://careerservices.fas.harvard.edu/resources/bullet-point-resume-template/) |
 | Jake’s Resume | Compact, single-column chronology and aligned date metadata help scan early-career software experience. Technical can give projects and skills similar prominence with more generous type and leading. Upstream template is MIT. [Jake’s Resume](https://github.com/jakegut/resume) |
 | RenderCV | Theme variety and structured input make it useful for technical and academic users. Its separate content and design model is worth adopting conceptually. Its current repository is MIT and its typesetting engine is outside our rendering path. [RenderCV](https://github.com/rendercv/rendercv) |
 | Awesome CV | Accent headings and spaced entry blocks help establish hierarchy. Icon-heavy headers and colored details increase visual density. Modern Minimal can use whitespace and one restrained accent. Upstream template is LPPL-1.3c. [Awesome CV](https://github.com/posquit0/Awesome-CV) |
 | Reactive Resume | A self-hosted dashboard, structured editor and template switching are useful workflow references. Its larger collaboration and service model exceeds this MVP. The repository is MIT. [Reactive Resume](https://github.com/reactive-resume/reactive-resume) |
-| JSON Resume | Standard field names ease portability. Its theme ecosystem illustrates how styling can vary over common content. Use a versioned import adapter and keep VitaCraft presentation independent. The schema project is MIT. [Schema](https://jsonresume.org/schema) · [Schema source](https://github.com/jsonresume/resume-schema) |
+| JSON Resume | Standard field names ease portability. Its theme ecosystem illustrates how styling can vary over common content. Use a versioned import adapter and keep Cilvette presentation independent. The schema project is MIT. [Schema](https://jsonresume.org/schema) · [Schema source](https://github.com/jsonresume/resume-schema) |
 
 Implement original templates and interface design. Reuse upstream packages at their documented APIs, JSON Resume field conventions through an adapter, and only the shadcn/ui components needed for actual workflows.
 
@@ -51,4 +51,4 @@ Benchmark time, peak memory, recovered section order, link capture and heading c
 
 Compare Liberation Sans against a pinned Source Sans 3 release (OFL-1.1) with regular, semibold, bold and italic faces. Evaluate Noto Sans for configured script coverage and Liberation Serif 2.x for a future serif option. Exact font binaries, hashes, script coverage and embedding tests are Phase 1 release artifacts. Register each face with its actual weight and style and ship the corresponding license text. Verify missing glyph and fallback behavior with Fontconfig and the bundled font environment. [Source Sans 3](https://github.com/adobe-fonts/source-sans) · [Noto](https://notofonts.github.io/) · [Liberation Fonts](https://github.com/liberation-fonts/liberation-fonts)
 
-First-party VitaCraft materials carry reserved rights. Keep the GitHub repo and eventual image distribution private or access-controlled if visibility and sharing should require permission. Check actual repository visibility with the owner before any distribution. Maintain third-party notices separately, including the final image’s native package obligations. [GitHub licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
+First-party Cilvette materials carry reserved rights. Keep the GitHub repo and eventual image distribution private or access-controlled if visibility and sharing should require permission. Check actual repository visibility with the owner before any distribution. Maintain third-party notices separately, including the final image’s native package obligations. [GitHub licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)

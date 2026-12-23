@@ -7,19 +7,19 @@ from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
-from vitacraft.api import app
-from vitacraft.render import load
+from cilvette.api import app
+from cilvette.render import load
 
 
 class ApiTests(unittest.TestCase):
     def setUp(self):
         data = tempfile.TemporaryDirectory()
         self.addCleanup(data.cleanup)
-        config = patch.dict(os.environ, VITACRAFT_DATA=data.name)
+        config = patch.dict(os.environ, CILVETTE_DATA=data.name)
         config.start()
         self.addCleanup(config.stop)
         self.client = TestClient(app, base_url="http://localhost",
-                                 headers={"X-VitaCraft": "1"})
+                                 headers={"X-Cilvette": "1"})
         self.path = f"/api/resumes/{uuid4()}"
         self.document = load(Path("tests/fixtures/short.json")).model_dump()
 
@@ -45,6 +45,14 @@ class ApiTests(unittest.TestCase):
         self.assertIn("Sofía Müller", result.json()["text"])
         self.assertEqual(self.client.get("/api/resumes").json(), [])
         self.assertEqual(self.client.post("/api/extract", content=b"junk").status_code, 422)
+
+    def test_write_requires_app_header(self):
+        client = TestClient(app, base_url="http://localhost")
+        self.assertEqual(client.put(self.path, json=self.document).status_code, 403)
+        response = client.put(self.path, json=self.document,
+                              headers={"X-Cilvette": "1", "If-Match": "0"})
+        self.assertEqual(response.json()["revision"], 1)
+        self.assertEqual(self.client.get(self.path).json()["document"]["name"], self.document["name"])
 
     def test_guard(self):
         response = self.client.post("/api/render", json=self.document,

@@ -21,4 +21,6 @@ dist/
 !fonts/Inter-Italic.ttf
 !fonts/SourceSans3.ttf
 !fonts/SourceSans3-Italic.ttf
-backend/vitacraft/templates/*/thumbnail.png
+backend/cilvette/templates/*/thumbnail.png
+
+/generated_images/

@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
-image=${1:-vitacraft:0.1.0-rc.2}
-name="vc-test-$(python3 -c 'import uuid;print(uuid.uuid4().hex)')"
+image=${1:-cilvette:0.1.0-rc.2}
+name="cilvette-test-$(python3 -c 'import uuid;print(uuid.uuid4().hex)')"
 cleanup() {
   docker rm -f "$name" >/dev/null 2>&1 || true
   docker volume rm "$name-source" "$name-archive" "$name-copy" >/dev/null 2>&1 || true
@@ -19,7 +19,7 @@ probe() {
 probe source seed
 probe source restart
 docker run --rm --network none -v "$name-source:/source:ro" -v "$name-archive:/data" \
-  -e VITACRAFT_DATA=/source "$image" python -m vitacraft.recovery backup /data/test.zip
+  -e CILVETTE_DATA=/source "$image" python -m cilvette.recovery backup /data/test.zip
 docker run --rm --network none -v "$name-copy:/data" -v "$name-archive:/backup:ro" \
-  "$image" python -m vitacraft.recovery restore /backup/test.zip
+  "$image" python -m cilvette.recovery restore /backup/test.zip
 probe copy restored

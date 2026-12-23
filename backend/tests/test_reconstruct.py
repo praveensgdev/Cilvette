@@ -7,15 +7,15 @@ from fastapi.testclient import TestClient
 import pdfplumber
 from weasyprint import HTML
 
-from vitacraft.api import app
-from vitacraft.reconstruct import reconstruct
-from vitacraft.render import load, render
+from cilvette.api import app
+from cilvette.reconstruct import reconstruct
+from cilvette.render import load, render
 
 
 class LayoutTests(unittest.TestCase):
     def test_classic(self):
         original = render(load(Path("tests/fixtures/short.json")))
-        client = TestClient(app, base_url="http://localhost", headers={"X-VitaCraft":"1"})
+        client = TestClient(app, base_url="http://localhost", headers={"X-Cilvette":"1"})
         response = client.post("/api/reconstruct", content=original)
         self.assertEqual(response.status_code, 200, response.text[:150])
         result = response.json()
@@ -42,7 +42,7 @@ class LayoutTests(unittest.TestCase):
             self.assertEqual(pdf.pages[1].extract_text(), "Second")
 
     def test_invalid(self):
-        client = TestClient(app, base_url="http://localhost", headers={"X-VitaCraft":"1"})
+        client = TestClient(app, base_url="http://localhost", headers={"X-Cilvette":"1"})
         for path, data in [("", b"broken"), ("", HTML(string="").write_pdf()),
                            ("?fallback=invalid", b"broken")]:
             self.assertEqual(client.post("/api/reconstruct" + path, content=data).status_code, 422)

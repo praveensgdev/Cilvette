@@ -10,7 +10,7 @@ import httpx
 from pypdf import PdfReader
 
 assert os.getuid() == 10001
-client = httpx.Client(base_url="http://127.0.0.1:8080", timeout=45, headers={"X-VitaCraft": "1"})
+client = httpx.Client(base_url="http://127.0.0.1:8080", timeout=45, headers={"X-Cilvette": "1"})
 for _ in range(60):
     try:
         client.get("/api/health").raise_for_status()
@@ -19,7 +19,7 @@ for _ in range(60):
         time.sleep(1)
 else:
     raise RuntimeError("No response from server")
-assert "VitaCraft" in client.get("/").text
+assert "Cilvette" in client.get("/").text
 assert client.get("/api/missing").status_code == 404
 path = "/api/resumes/11000000-0000-4000-8000-000000000001"
 font = Path("/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf").read_bytes()

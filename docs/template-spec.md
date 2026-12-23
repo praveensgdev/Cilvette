@@ -6,7 +6,7 @@ Resolve defaults, density, global overrides and stable section ID overrides in o
 
 ## Package conventions
 
-Add a directory beneath backend/vitacraft/templates whose name matches its lowercase hyphenated ID. Provide manifest.json with title, version and contract 1, license, author, capabilities, defaults, layout and three density maps. Supply resume.html.j2 and print.css. The shared base.j2 and base.css implement chronological sections. Packages may override the header or the content block and use the shared section macro to preserve structured fields and style overrides. Docker generates thumbnail.png from the synthetic short fixture. Add a rendering case for a new template and rebuild the image.
+Add a directory beneath backend/cilvette/templates whose name matches its lowercase hyphenated ID. Provide manifest.json with title, version and contract 1, license, author, capabilities, defaults, layout and three density maps. Supply resume.html.j2 and print.css. The shared base.j2 and base.css implement chronological sections. Packages may override the header or the content block and use the shared section macro to preserve structured fields and style overrides. Docker generates thumbnail.png from the synthetic short fixture. Add a rendering case for a new template and rebuild the image.
 
 Packages can also override the scoped section content block and pass a work heading macro to the shared section renderer. The macro receives the existing entry. Preserve the typography selectors for role, date, company and location when changing their layout.
 

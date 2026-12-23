@@ -5,9 +5,9 @@ Run from the project root after building. Tests use a temporary SQLite database.
 ```sh
 docker compose run --rm app python -m unittest discover -s tests -v
 mkdir -p output
-docker compose run --rm -v "$PWD/output:/output" app timeout 60 python -m vitacraft.samples
-docker compose run --rm -v "$PWD/output:/output" app timeout 60 python -m vitacraft.extract
-docker compose run --rm -v "$PWD/output:/output" app timeout 60 python -m vitacraft.verify
+docker compose run --rm -v "$PWD/output:/output" app timeout 60 python -m cilvette.samples
+docker compose run --rm -v "$PWD/output:/output" app timeout 60 python -m cilvette.extract
+docker compose run --rm -v "$PWD/output:/output" app timeout 60 python -m cilvette.verify
 ```
 
 For browser verification create a synthetic resume, edit several fields quickly, wait for Saved locally and preview completion, switch pages, export and compare with the preview. Duplicate it, edit the copy, and reopen both after container replacement. In two tabs confirm stale edits offer save as copy. Check cancellation of import leaves the list intact. Verify an oversized document reports a recoverable error.
@@ -56,7 +56,7 @@ Run from the repository root on a clean Docker engine.
 
 ```sh
 docker compose build
-docker compose run --rm -e VITACRAFT_DATA=/tmp/check app python -m unittest discover -s tests -v
+docker compose run --rm -e CILVETTE_DATA=/tmp/check app python -m unittest discover -s tests -v
 sh tests/deployment/smoke.sh
 python3 distribution/package.py
 ```
